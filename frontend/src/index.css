@@ -1,16 +1,17 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
 @import "tailwindcss";
 
 @theme {
   --color-blanco: #ffffff;
   --color-tinta: #111111;
   --color-carbon: #2b2b2b;
-  --color-gris: #f6f6f6;
-  --color-gris-medio: #767676;
-  --color-borde: #e5e5e5;
+  --color-gris: #f2f2f0;
+  --color-gris-medio: #666664;
+  --color-borde: #dededb;
 
-  --font-titulo: 'Playfair Display', Georgia, serif;
-  --font-cuerpo: 'Inter', Helvetica, Arial, sans-serif;
+  --font-titulo: 'Bodoni Moda', 'Didot', Georgia, serif;
+  --font-cuerpo: 'Jost', 'Century Gothic', Helvetica, sans-serif;
+
+  --ease-salida: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
@@ -20,37 +21,87 @@
   }
 
   body {
-    @apply bg-blanco text-tinta font-cuerpo;
+    @apply bg-blanco text-tinta font-cuerpo text-base;
   }
 
   h1, h2, h3, h4 {
     @apply font-titulo;
+    text-wrap: balance;
+  }
+
+  button, select, summary {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: var(--color-tinta);
+    color: var(--color-blanco);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-tinta);
-    outline-offset: 2px;
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
   }
 }
 
 @layer components {
   .contenedor {
-    @apply mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10;
+    @apply mx-auto w-full max-w-[1520px] px-5 sm:px-8 lg:px-12;
+  }
+
+  .titulo-seccion {
+    @apply font-titulo text-[2.1rem] leading-[1.05] tracking-[-0.02em] sm:text-5xl lg:text-6xl;
   }
 
   .etiqueta {
-    @apply text-[11px] font-medium uppercase tracking-[0.22em];
+    @apply text-[15px] font-medium;
   }
 
   .boton-primario {
-    @apply inline-flex items-center justify-center gap-2 bg-tinta px-8 py-3 text-[11px] font-medium uppercase tracking-[0.22em] text-blanco transition-colors hover:bg-carbon;
+    @apply inline-flex min-h-12 items-center justify-center gap-2 bg-tinta px-7 py-3 text-center text-base font-medium text-blanco transition duration-200 hover:bg-carbon active:scale-[0.98];
   }
 
   .boton-secundario {
-    @apply inline-flex items-center justify-center gap-2 border border-tinta px-8 py-3 text-[11px] font-medium uppercase tracking-[0.22em] transition-colors hover:bg-tinta hover:text-blanco;
+    @apply inline-flex min-h-12 items-center justify-center gap-2 border border-tinta px-7 py-3 text-center text-base font-medium transition duration-200 hover:bg-tinta hover:text-blanco active:scale-[0.98];
+  }
+
+  .enlace {
+    @apply inline-flex items-center gap-2 text-base font-medium underline decoration-1 underline-offset-[6px] transition-[text-underline-offset] duration-200 hover:underline-offset-[10px];
   }
 
   .campo {
-    @apply w-full border border-borde bg-blanco px-4 py-3 text-sm outline-none transition-colors focus:border-tinta;
+    @apply w-full border border-borde bg-blanco px-4 py-3 text-base outline-none transition-colors focus:border-tinta;
+  }
+
+  .opcion {
+    @apply inline-flex min-h-11 min-w-12 items-center justify-center border border-borde px-4 py-2 text-center text-[15px] transition-colors hover:border-tinta;
+  }
+
+  .opcion[aria-pressed='true'],
+  .opcion[aria-selected='true'] {
+    @apply border-tinta bg-tinta text-blanco;
+  }
+
+  /* Las letras del nombre son ventanas: la foto se ve a través del trazo. */
+  .letra-ventana {
+    background-size: cover;
+    background-position: 50% 30%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    transition: background-position 900ms var(--ease-salida);
+  }
+
+  a:hover > .letra-ventana,
+  a:focus-visible > .letra-ventana {
+    background-position: 50% 62%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
   }
 }
