@@ -12,6 +12,13 @@ import NoEncontrado from './paginas/NoEncontrado';
 import Checkout from './paginas/Checkout';
 import Pedidos from './paginas/Pedidos';
 import Lookbook from './paginas/Lookbook';
+import Novedades from './paginas/Novedades';
+import Colecciones from './paginas/Colecciones';
+import Coleccion from './paginas/Coleccion';
+import Maleta from './paginas/Maleta';
+import Cuidados from './paginas/Cuidados';
+import Nosotros from './paginas/Nosotros';
+import Cuenta from './paginas/Cuenta';
 import CuentaProveedor from './contextos/CuentaProveedor';
 import FavoritosProveedor from './contextos/FavoritosProveedor';
 import CarritoProveedor from './contextos/CarritoProveedor';
@@ -31,6 +38,13 @@ export default function App() {
                   <Route path="catalogo" element={<Catalogo />} />
                   <Route path="producto/:id" element={<DetalleProducto />} />
                   <Route path="lookbook" element={<Lookbook />} />
+                  <Route path="novedades" element={<Novedades />} />
+                  <Route path="colecciones" element={<Colecciones />} />
+                  <Route path="colecciones/:slug" element={<Coleccion />} />
+                  <Route path="maleta" element={<Maleta />} />
+                  <Route path="cuidados" element={<Cuidados />} />
+                  <Route path="nosotros" element={<Nosotros />} />
+                  <Route path="cuenta" element={<Cuenta />} />
                   <Route path="favoritos" element={<Favoritos />} />
                   <Route path="checkout" element={<Checkout />} />
                   <Route path="pedidos" element={<Pedidos />} />
