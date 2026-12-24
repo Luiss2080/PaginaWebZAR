@@ -56,8 +56,8 @@ export default function Nosotros() {
           style={{ y: desplazamiento }}
           className="absolute inset-x-0 -top-[10%] h-[120%] w-full object-cover opacity-50"
         />
-        <p className="relative mx-auto flex h-full max-w-3xl items-center px-5 text-center font-titulo text-3xl leading-snug sm:text-4xl">
-          La prenda más sostenible es la que ya tienes. La segunda, la que vas a llevar cien veces.
+        <p className="relative mx-auto flex h-full max-w-3xl items-center px-5 text-center font-titulo text-3xl leading-snug sm:text-4xl"><span className="text-balance">
+          La prenda más sostenible es la que ya tienes. La segunda, la que vas a llevar cien veces.</span>
         </p>
       </section>
 
