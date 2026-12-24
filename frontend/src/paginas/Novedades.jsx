@@ -24,7 +24,7 @@ export default function Novedades() {
       <header className="contenedor flex flex-col justify-between gap-8 pb-10 pt-12 lg:flex-row lg:items-end lg:pt-16">
         <div>
           <h1 className="font-titulo text-[clamp(3rem,9vw,8.5rem)] leading-[0.95] tracking-[-0.04em]">Recién llegado</h1>
-          <p className="mt-5 max-w-xl text-lg sm:text-xl">
+          <p className="mt-8 max-w-xl text-lg sm:text-xl">
             {cargando ? 'Cargando las prendas nuevas…' : `${nuevas.length} prendas nuevas en la tienda. Lo que se agota no siempre vuelve.`}
           </p>
         </div>
