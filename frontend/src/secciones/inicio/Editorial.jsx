@@ -1,35 +1,34 @@
 import { Link } from 'react-router-dom';
+import Aparecer from '../../componentes/ui/Aparecer';
 
-const imagenEditorial =
-  'https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=1400&q=80';
+const foto = (id, ancho, alto) =>
+  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${ancho}&h=${alto}&q=80`;
 
 export default function Editorial() {
   return (
-    <section className="border-t border-borde">
-      <div className="grid lg:grid-cols-2">
-        <div className="order-2 flex flex-col justify-center px-6 py-16 lg:order-1 lg:px-20 lg:py-24">
-          <p className="etiqueta text-gris-medio">La campaña</p>
-          <h2 className="mt-3 max-w-md font-titulo text-3xl leading-tight sm:text-4xl">
-            Diseño atemporal, hecho para durar
-          </h2>
-          <p className="mt-5 max-w-md text-sm leading-relaxed text-gris-medio">
-            Tejidos naturales, patrones depurados y una paleta neutra que combina con todo. Piezas
-            pensadas para acompañarte temporada tras temporada.
-          </p>
-          <Link to="/catalogo" className="mt-8 self-start boton-secundario">
-            Descubrir la colección
-          </Link>
-        </div>
-
-        <div className="order-1 aspect-[4/3] bg-gris lg:order-2 lg:aspect-auto">
-          <img
-            src={imagenEditorial}
-            alt="Interior de tienda con la colección expuesta"
-            loading="lazy"
-            className="h-full w-full object-cover"
-          />
-        </div>
+    <section className="grid items-end gap-x-6 gap-y-10 pt-24 lg:grid-cols-12 lg:pt-40">
+      <div className="overflow-hidden bg-gris lg:col-span-7">
+        <img
+          src={foto('1488161628813-04466f872be2', 1500, 1200)}
+          alt="Hombre con cazadora de piel y pantalón tostado sentado ante una ventana redonda"
+          loading="lazy"
+          className="aspect-[5/4] w-full object-cover object-[50%_60%]"
+        />
       </div>
+      <Aparecer className="px-5 sm:px-8 lg:col-span-5 lg:pb-2 lg:pr-12">
+        <img
+          src={foto('1509551388413-e18d0ac5d495', 700, 900)}
+          alt="Mujer con jersey claro, falda de tul y mochila rosa"
+          loading="lazy"
+          className="hidden aspect-[4/5] w-[62%] object-cover lg:block"
+        />
+        <h2 className="titulo-seccion lg:mt-10">Un armario, tres días</h2>
+        <p className="mt-5 max-w-md text-lg leading-relaxed">
+          Oficina, fin de semana y lluvia. El lookbook muestra cómo cambia la misma ropa según lo que
+          la acompaña, con cada prenda a un toque.
+        </p>
+        <Link to="/lookbook" className="boton-primario mt-8">Abrir el lookbook</Link>
+      </Aparecer>
     </section>
   );
 }
