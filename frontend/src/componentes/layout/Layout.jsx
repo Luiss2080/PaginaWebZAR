@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { motion, useScroll, useSpring } from 'framer-motion';
 import { Outlet, useLocation } from 'react-router-dom';
 import Topbar from './Topbar';
 import Header from './Header';
@@ -11,6 +12,8 @@ import { suscribirRespaldo } from '../../servicios/api';
 export default function Layout() {
   const { pathname, search, hash } = useLocation();
   const categoria = new URLSearchParams(search).get('categoria');
+  const { scrollYProgress } = useScroll();
+  const avance = useSpring(scrollYProgress, { stiffness: 160, damping: 30 });
   const [respaldo, setRespaldo] = useState(false);
 
   useEffect(() => {
@@ -39,6 +42,7 @@ export default function Layout() {
       >
         Saltar al contenido
       </a>
+      <motion.span aria-hidden="true" style={{ scaleX: avance }} className="pointer-events-none fixed inset-x-0 top-0 z-[54] h-[3px] origin-left bg-vino" />
       <Topbar />
       <Header />
       {respaldo && (
@@ -46,9 +50,16 @@ export default function Layout() {
           Mostrando el catálogo local porque el servidor no responde.
         </p>
       )}
-      <main id="contenido" className="flex-1">
+      <motion.main
+        key={pathname}
+        id="contenido"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.45, ease: 'easeOut' }}
+        className="flex-1"
+      >
         <Outlet />
-      </main>
+      </motion.main>
       <Footer />
       <DrawerCarrito />
       <PanelBusqueda />
