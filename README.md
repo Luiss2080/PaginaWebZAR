@@ -7,7 +7,7 @@
   <img src="https://img.shields.io/badge/Vite-8-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite 8" />
   <img src="https://img.shields.io/badge/Tailwind-4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind 4" />
   <img src="https://img.shields.io/badge/PHP-MVC%20legado-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP MVC" />
-  <img src="https://img.shields.io/badge/tests%20unitarios-36%20OK-brightgreen?style=for-the-badge" alt="36 tests unitarios" />
+  <img src="https://img.shields.io/badge/tests%20unitarios-48%20OK-brightgreen?style=for-the-badge" alt="48 tests unitarios" />
   <p>
     <a href="#-inicio-rápido">Inicio rápido</a> ·
     <a href="#-características">Características</a> ·
@@ -18,28 +18,32 @@
 </div>
 
 **PaginaWebZAR** es una tienda de moda de demostración. La interfaz activa es una SPA (`frontend/`) que funciona sola con un catálogo local de respaldo, o conectada a una API JSON escrita en PHP sobre MySQL (`multishop_db`) que persiste carrito, favoritos, sesión y pedidos. En la raíz sigue además una app **PHP MVC heredada** (plantilla Bootstrap "MultiShop") que se conserva como backend.
-**No es** una tienda en producción: no hay pasarela de pago, ni panel de administración, ni afiliación con ninguna marca real (la estética imita a una tienda de moda editorial y el nombre "ZARA" del logotipo de la interfaz es solo de demostración).
+**No es** una tienda en producción: no hay pasarela de pago, ni panel de administración, ni afiliación con ninguna marca real (la interfaz usa la marca propia **ZAR**; los datos de contacto son de ejemplo).
 
 ## 🎬 Vista rápida
 
-Capturas reales de la SPA en modo respaldo local (`npm run build` + `vite preview`), 1280×800:
+Capturas reales de la SPA con el catálogo local, 1280×800:
 
-| Inicio | Catálogo con filtros | Detalle de producto |
-|:---:|:---:|:---:|
-| <img src="docs/screenshots/inicio.png" alt="Página de inicio de la tienda con banner y categorías" width="300" /> | <img src="docs/screenshots/catalogo.png" alt="Catálogo con filtros por categoría, marca y talla y rejilla de 16 productos" width="300" /> | <img src="docs/screenshots/producto.png" alt="Ficha de detalle de un producto" width="300" /> |
+| Inicio | Catálogo con filtros | Detalle de producto | Lookbook |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/screenshots/inicio.png" alt="Página de inicio de la tienda con banner y categorías" width="300" /> | <img src="docs/screenshots/catalogo.png" alt="Catálogo con filtros por categoría, prenda y talla" width="300" /> | <img src="docs/screenshots/producto.png" alt="Ficha de detalle de un producto" width="300" /> | <img src="docs/screenshots/lookbook.png" alt="Lookbook con tres días de ropa" width="300" /> |
 
 ## ✨ Características
 
 | Característica | Detalle |
 |:---|:---|
-| Catálogo con filtros | Filtra por categoría, marca, talla, color y rango de precio, y ordena por novedad o precio (`filtrarProductos` en `frontend/src/servicios/api.js`). 16 productos en el respaldo local. |
+| Catálogo con filtros | Filtra por categoría, marca, talla, color y rango de precio, y ordena por novedad o precio (`filtrarProductos` en `frontend/src/servicios/api.js`). La búsqueda ignora tildes. |
+| Arma tu conjunto | Tres piezas que se cambian con flechas, se eligen por talla y se añaden juntas al carrito (`utils/look.js`). |
+| Buscador de talla | Pecho, cintura y cadera dan la talla y su equivalencia europea (`utils/tallas.js`). |
+| Ayuda con cálculo | Coste de envío y fecha límite de devolución calculados al momento (`secciones/ayuda/`). |
+| Lookbook | Tres capítulos con prendas del catálogo que se pueden comprar (`paginas/Lookbook.jsx`). |
 | Carrito, favoritos y búsqueda | Contextos con `useReducer` (`CarritoProveedor`, `FavoritosProveedor`, `BusquedaProveedor`), drawer de carrito y panel de búsqueda. |
 | Cuenta de usuario | Login y registro (`CuentaProveedor`); con la API activa la contraseña se guarda con `password_hash`. |
-| Checkout e historial | Páginas `Checkout` y `Pedidos`; con API activa crea `orders` + `order_items` desde el carrito de la BD. |
+| Checkout e historial | Páginas `Checkout` y `Pedidos`; con API activa crea `orders` + `order_items`; sin ella el pedido se guarda en el navegador. |
 | Doble modo de datos | Sin `frontend/.env` usa el catálogo local; con `VITE_API_BASE` consume `/api/...` y, si falla o viene vacío, cae al respaldo local y avisa (`estaUsandoRespaldo`). |
 | API JSON en PHP | `productos`, `categorias`, `marcas`, `buscar`, `carrito`, `favoritos`, `cuenta`, `pedidos` (`app/controllers/ApiControlador.php`), con consultas preparadas. |
 | Accesibilidad | Gestión de foco en overlays y menús (`utils/enfoque.js`, `servicios/accesibilidad.js`). |
-| Desarrollo con SDD | Constitución (`docs/constitution.md`) y 5 specs en `specs/` (tienda, datos dinámicos, checkout, pruebas, pruebas de API). |
+| Desarrollo con SDD | Constitución (`docs/constitution.md`) y 7 specs en `specs/`, de la tienda inicial a la transformación editorial. |
 | App PHP heredada | MVC propio (`app/core/App.php` enruta a `Inicio/Productos/Carrito/Pago/Usuario/Paginas`) sobre la plantilla Bootstrap + Owl Carousel de `public/`. |
 
 ## 🏗️ Arquitectura
@@ -67,7 +71,7 @@ app/                 Backend PHP: core/, controllers/ (incluye ApiControlador), 
 config/              app.php y database.php (credenciales locales)
 database/            schema.sql, multishop_db.sql y migrations/002_catalogo_dinamico.sql
 scripts/             migracion_catalogo.php, pruebas_api.mjs, limpiar_pruebas.php
-specs/               Especificaciones SDD 001 a 005
+specs/               Especificaciones SDD 001 a 007
 docs/                constitution.md, assets/, screenshots/
 public/              Assets de la plantilla heredada (Bootstrap, Owl Carousel)
 ```
@@ -106,13 +110,13 @@ No pude ejecutar estos pasos con MySQL al preparar este README; están tomados d
 
 ```bash
 cd frontend
-npm test            # node --test: 36 tests unitarios, todos pasan
+npm test            # node --test: 48 tests unitarios, todos pasan
 npm run lint        # oxlint
 npm run build       # build de producción (verificado)
 npm run test:api    # integración de la API PHP: 19 pruebas, requieren PHP + MySQL
 ```
 
-- Las 36 pruebas unitarias cubren reductores del carrito/favoritos, catálogo, capa `api.js`, foco y formato de precios.
+- Las 48 pruebas unitarias cubren reductores del carrito/favoritos, catálogo, capa `api.js`, foco, formato, conjuntos, tallas y plazos.
 - `npm run test:api` (`scripts/pruebas_api.mjs`) arranca el servidor PHP, recorre catálogo, carrito, favoritos, login y pedidos, y limpia sus datos. No se ejecutó en esta revisión (sin MySQL).
 - No hay CI configurado (no existe `.github/workflows`).
 
