@@ -1,114 +1,78 @@
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { TIENDA } from '../../datos/tienda';
 
 const columnas = [
   {
     titulo: 'Comprar',
     enlaces: [
-      { etiqueta: 'Novedades', to: '/catalogo' },
-      { etiqueta: 'Mujer', to: '/catalogo?categoria=mujer' },
-      { etiqueta: 'Hombre', to: '/catalogo?categoria=hombre' },
-      { etiqueta: 'Niños', to: '/catalogo?categoria=ninos' },
-      { etiqueta: 'Accesorios', to: '/catalogo?categoria=accesorios' },
+      ['Novedades', '/catalogo'],
+      ['Mujer', '/catalogo?categoria=mujer'],
+      ['Hombre', '/catalogo?categoria=hombre'],
+      ['Niños', '/catalogo?categoria=ninos'],
+      ['Accesorios', '/catalogo?categoria=accesorios'],
+      ['Lookbook', '/lookbook'],
     ],
   },
   {
     titulo: 'Ayuda',
     enlaces: [
-      { etiqueta: 'Envíos', to: '/pagina/envios' },
-      { etiqueta: 'Devoluciones', to: '/pagina/devoluciones' },
-      { etiqueta: 'Guía de tallas', to: '/pagina/tallas' },
-      { etiqueta: 'Contacto', to: '/pagina/contacto' },
+      ['Envíos', '/pagina/envios'],
+      ['Devoluciones', '/pagina/devoluciones'],
+      ['Encontrar mi talla', '/pagina/tallas'],
+      ['Contacto', '/pagina/contacto'],
     ],
   },
   {
-    titulo: 'Legal',
+    titulo: 'Tu cuenta',
     enlaces: [
-      { etiqueta: 'Términos', to: '/pagina/terminos' },
-      { etiqueta: 'Privacidad', to: '/pagina/privacidad' },
+      ['Mis pedidos', '/pedidos'],
+      ['Favoritos', '/favoritos'],
+      ['Términos', '/pagina/terminos'],
+      ['Privacidad', '/pagina/privacidad'],
     ],
   },
 ];
 
 export default function Footer() {
-  const [email, setEmail] = useState('');
-  const [estado, setEstado] = useState('inactivo');
-
-  const enviar = (evento) => {
-    evento.preventDefault();
-    const valido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
-    setEstado(valido ? 'ok' : 'error');
-    if (valido) setEmail('');
-  };
-
   return (
-    <footer className="border-t border-borde bg-blanco">
-      <div className="contenedor grid gap-12 py-16 lg:grid-cols-[1.2fr_2fr]">
+    <footer className="overflow-hidden bg-tinta text-blanco">
+      <div className="contenedor grid gap-14 pb-14 pt-20 lg:grid-cols-[1.1fr_1.6fr] lg:pt-28">
         <div>
-          <Link to="/" className="font-titulo text-3xl font-semibold tracking-[0.28em]">
-            ZARA
-          </Link>
-          <p className="mt-6 max-w-sm text-sm leading-relaxed text-gris-medio">
-            Colecciones de temporada para mujer, hombre y niños. Diseño atemporal, materiales
-            duraderos y envíos a todo el país.
+          <p className="max-w-md font-titulo text-3xl leading-tight sm:text-4xl">
+            ¿Dudas con una talla o un pedido?
           </p>
-
-          <form onSubmit={enviar} className="mt-8 max-w-sm" noValidate>
-            <label htmlFor="newsletter" className="etiqueta">
-              Recibe las novedades
-            </label>
-            <div className="mt-3 flex border-b border-tinta">
-              <input
-                id="newsletter"
-                type="email"
-                value={email}
-                onChange={(evento) => {
-                  setEmail(evento.target.value);
-                  setEstado('inactivo');
-                }}
-                placeholder="tu@correo.com"
-                className="w-full bg-transparent py-2 text-sm outline-none placeholder:text-gris-medio"
-              />
-              <button type="submit" className="etiqueta whitespace-nowrap px-2">
-                Suscribirme
-              </button>
-            </div>
-            {estado === 'ok' && (
-              <p className="mt-2 text-xs text-tinta">Gracias, te hemos añadido a la lista.</p>
-            )}
-            {estado === 'error' && (
-              <p className="mt-2 text-xs text-gris-medio">Introduce un correo válido.</p>
-            )}
-          </form>
+          <p className="mt-4 text-blanco/75">{TIENDA.horario}</p>
+          <a href={`mailto:${TIENDA.correo}`} className="enlace mt-6">
+            {TIENDA.correo}
+          </a>
         </div>
-
-        <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
+        <div className="grid grid-cols-2 gap-10 sm:grid-cols-3">
           {columnas.map((columna) => (
-            <div key={columna.titulo}>
-              <h2 className="etiqueta">{columna.titulo}</h2>
-              <ul className="mt-5 flex flex-col gap-3">
-                {columna.enlaces.map((enlace) => (
-                  <li key={enlace.to}>
-                    <Link
-                      to={enlace.to}
-                      className="text-sm text-gris-medio transition-colors hover:text-tinta"
-                    >
-                      {enlace.etiqueta}
+            <nav key={columna.titulo} aria-label={columna.titulo}>
+              <h2 className="font-cuerpo text-lg font-medium">{columna.titulo}</h2>
+              <ul className="mt-4 flex flex-col gap-2.5 text-blanco/75">
+                {columna.enlaces.map(([texto, ruta]) => (
+                  <li key={ruta}>
+                    <Link to={ruta} className="transition-colors hover:text-blanco">
+                      {texto}
                     </Link>
                   </li>
                 ))}
               </ul>
-            </div>
+            </nav>
           ))}
         </div>
       </div>
-
-      <div className="border-t border-borde">
-        <div className="contenedor flex flex-col items-center justify-between gap-2 py-6 text-xs text-gris-medio sm:flex-row">
-          <p>© {new Date().getFullYear()} ZARA. Todos los derechos reservados.</p>
-          <p>Demo sin pasarela de pago real.</p>
-        </div>
+      <div className="contenedor flex flex-col gap-1 text-sm text-blanco/75 sm:flex-row sm:justify-between">
+        <p>© {new Date().getFullYear()} {TIENDA.nombre}</p>
+        <p>Tienda de demostración: el pago es simulado. Fotografías de Unsplash.</p>
       </div>
+      <p
+        aria-hidden="true"
+        className="-mb-[7vw] mt-6 select-none text-center font-black leading-none tracking-[-0.05em] text-[44vw]"
+      >
+        {TIENDA.nombre}.
+      </p>
     </footer>
   );
 }
