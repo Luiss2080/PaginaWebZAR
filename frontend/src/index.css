@@ -8,6 +8,7 @@
   --color-gris-medio: #67615a;
   --color-arena: #ddd0bd;
   --color-vino: #7a2e35;
+  --color-whatsapp: #128c4a;
   --color-borde: #e0dbd3;
 
   --font-titulo: 'Bodoni Moda', 'Didot', Georgia, serif;
@@ -103,6 +104,8 @@
 
 @keyframes entrar-derecha { from { transform: translateX(100%); } }
 @keyframes entrar-izquierda { from { transform: translateX(-100%); } }
+@keyframes onda { 0%, 55% { opacity: 0; transform: scale(1); } 60% { opacity: 0.6; } 100% { opacity: 0; transform: scale(1.45); } }
+.onda { animation: onda 3.2s ease-out infinite; }
 .panel-derecho { animation: entrar-derecha 320ms var(--ease-salida); }
 .panel-izquierdo { animation: entrar-izquierda 320ms var(--ease-salida); }
 
