@@ -13,7 +13,7 @@ export default function ProductoCard({ producto, grande = false }) {
           src={principal}
           alt={producto.nombre}
           loading="lazy"
-          className="absolute inset-0 h-full w-full object-cover"
+          className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-salida group-hover:scale-105"
         />
         {detalle && (
           <img
@@ -24,7 +24,7 @@ export default function ProductoCard({ producto, grande = false }) {
           />
         )}
         {descuento > 0 && (
-          <span className="absolute bottom-0 left-0 bg-blanco px-3 py-1.5 text-[15px] font-medium">
+          <span className="absolute bottom-0 left-0 bg-vino px-3 py-1.5 text-[15px] font-medium text-blanco">
             −{descuento}%
           </span>
         )}
