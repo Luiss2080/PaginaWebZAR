@@ -65,7 +65,7 @@ function Boton({ lado, color, etiqueta, alPulsar, children }) {
       whileHover={{ scale: 1.06 }}
       whileTap={{ scale: 0.94 }}
       transition={{ duration: 0.22 }}
-      className={`group fixed bottom-3 z-40 flex h-14 w-14 items-center justify-center rounded-full text-blanco shadow-[0_12px_34px_rgb(20_18_16/0.3)] sm:bottom-6 sm:h-16 sm:w-16 ${lado} ${color}`}
+      className={`group fixed bottom-3 z-40 flex h-14 w-14 items-center justify-center rounded-full text-blanco ring-2 ring-blanco/80 shadow-[0_12px_34px_rgb(20_18_16/0.3)] sm:bottom-6 sm:h-16 sm:w-16 ${lado} ${color}`}
     >
       {children}
     </motion.button>
