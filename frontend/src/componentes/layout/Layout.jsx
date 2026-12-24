@@ -5,6 +5,7 @@ import Header from './Header';
 import Footer from './Footer';
 import DrawerCarrito from '../ui/DrawerCarrito';
 import PanelBusqueda from '../ui/PanelBusqueda';
+import Atencion from '../atencion/Atencion';
 import { suscribirRespaldo } from '../../servicios/api';
 
 export default function Layout() {
@@ -51,6 +52,7 @@ export default function Layout() {
       <Footer />
       <DrawerCarrito />
       <PanelBusqueda />
+      <Atencion />
     </div>
   );
 }
