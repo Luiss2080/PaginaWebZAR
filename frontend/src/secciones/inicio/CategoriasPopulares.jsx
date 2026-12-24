@@ -34,12 +34,12 @@ export default function CategoriasPopulares() {
               >
                 <span
                   aria-hidden="true"
-                  className="letra-ventana block text-[39vw] font-black leading-[0.98]"
+                  className="letra-ventana block text-[35vw] font-black sm:text-[39vw] leading-[0.98]"
                   style={{ backgroundImage: `url(${imagen})` }}
                 >
                   {signo}
                 </span>
-                <span className="text-[15px] font-medium underline-offset-8 group-hover:underline sm:text-xl lg:-mt-[2vw]">
+                <span className="text-[13px] font-medium underline-offset-8 group-hover:underline sm:text-xl lg:-mt-[2vw]">
                   {categoria.nombre}
                 </span>
               </Link>
