@@ -64,6 +64,7 @@ export default function Checkout() {
     return (
       <div className="contenedor">
         <EstadoVacio
+          nivel="h1"
           titulo="Pedido confirmado"
           mensaje={`Tu número de pedido es ${numeroPedido}. Lo tienes guardado en Mis pedidos.`}
         >
@@ -84,6 +85,7 @@ export default function Checkout() {
     return (
       <div className="contenedor">
         <EstadoVacio
+          nivel="h1"
           titulo="Inicia sesión para continuar"
           mensaje="Necesitas una cuenta para confirmar el pedido. Tu carrito se conserva."
         >
@@ -99,6 +101,7 @@ export default function Checkout() {
     return (
       <div className="contenedor">
         <EstadoVacio
+          nivel="h1"
           titulo="Tu carrito está vacío"
           mensaje="Añade prendas antes de tramitar el pedido."
         >

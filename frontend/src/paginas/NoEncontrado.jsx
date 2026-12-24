@@ -11,6 +11,7 @@ export default function NoEncontrado() {
   return (
     <div className="contenedor">
       <EstadoVacio
+        nivel="h1"
         titulo="Página no encontrada"
         mensaje="La página que buscas no existe o ha cambiado de dirección."
       >
