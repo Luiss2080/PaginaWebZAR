@@ -5,12 +5,14 @@ const columnas = [
   {
     titulo: 'Comprar',
     enlaces: [
-      ['Novedades', '/catalogo'],
+      ['Novedades', '/novedades'],
+      ['Colecciones', '/colecciones'],
       ['Mujer', '/catalogo?categoria=mujer'],
       ['Hombre', '/catalogo?categoria=hombre'],
       ['Niños', '/catalogo?categoria=ninos'],
       ['Accesorios', '/catalogo?categoria=accesorios'],
       ['Lookbook', '/lookbook'],
+      ['Maleta de viaje', '/maleta'],
     ],
   },
   {
@@ -19,12 +21,15 @@ const columnas = [
       ['Envíos', '/pagina/envios'],
       ['Devoluciones', '/pagina/devoluciones'],
       ['Encontrar mi talla', '/pagina/tallas'],
+      ['Cuidado de prendas', '/cuidados'],
       ['Contacto', '/pagina/contacto'],
+      ['Nosotros', '/nosotros'],
     ],
   },
   {
     titulo: 'Tu cuenta',
     enlaces: [
+      ['Mi cuenta', '/cuenta'],
       ['Mis pedidos', '/pedidos'],
       ['Favoritos', '/favoritos'],
       ['Términos', '/pagina/terminos'],
