@@ -1,3 +1,4 @@
+import { AnimatePresence, motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Trash2, X } from 'lucide-react';
 import { useCarrito } from '../../contextos/contextos';
@@ -11,11 +12,22 @@ export default function DrawerCarrito() {
     useCarrito();
   const contenedorRef = useOverlayAccesible(abierto, cerrar);
 
-  if (!abierto) return null;
   const falta = faltaParaEnvioGratis(subtotal);
 
   return (
-    <div className="fixed inset-0 z-[60]" role="dialog" aria-modal="true" aria-label="Carrito de compra">
+    <AnimatePresence>
+      {abierto && (
+    <motion.div
+      key="carrito"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.25 }}
+      className="fixed inset-0 z-[60]"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Carrito de compra"
+    >
       <button
         type="button"
         aria-label="Cerrar carrito"
@@ -23,10 +35,14 @@ export default function DrawerCarrito() {
         className="absolute inset-0 h-full w-full cursor-default bg-tinta/50"
       />
 
-      <aside
+      <motion.aside
         ref={contenedorRef}
         tabIndex={-1}
-        className="panel-derecho absolute right-0 top-0 flex h-full w-full max-w-lg flex-col bg-blanco outline-none"
+        initial={{ x: '100%' }}
+        animate={{ x: 0 }}
+        exit={{ x: '100%' }}
+        transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+        className="absolute right-0 top-0 flex h-full w-full max-w-lg flex-col bg-blanco outline-none"
       >
         <header className="flex items-center justify-between px-6 py-5">
           <h2 className="font-titulo text-3xl">Carrito ({totalUnidades})</h2>
@@ -65,8 +81,15 @@ export default function DrawerCarrito() {
               </div>
             </div>
             <ul className="flex-1 overflow-y-auto px-6">
+              <AnimatePresence initial={false}>
               {lineas.map((linea) => (
-                <li key={linea.idLinea} className="flex gap-4 py-4">
+                <motion.li
+                  key={linea.idLinea}
+                  layout
+                  exit={{ opacity: 0, x: 40 }}
+                  transition={{ duration: 0.28 }}
+                  className="flex gap-4 py-4"
+                >
                   <img
                     src={linea.imagen}
                     alt={linea.nombre}
@@ -95,8 +118,9 @@ export default function DrawerCarrito() {
                       <span className="text-lg">{formatearPrecio(linea.precio * linea.cantidad)}</span>
                     </div>
                   </div>
-                </li>
+                </motion.li>
               ))}
+              </AnimatePresence>
             </ul>
 
             <footer className="bg-gris px-6 py-6">
@@ -120,7 +144,9 @@ export default function DrawerCarrito() {
             </footer>
           </>
         )}
-      </aside>
-    </div>
+      </motion.aside>
+    </motion.div>
+      )}
+    </AnimatePresence>
   );
 }
