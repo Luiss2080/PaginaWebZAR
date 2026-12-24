@@ -1,3 +1,4 @@
+import { MotionConfig } from 'framer-motion';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import Layout from './componentes/layout/Layout';
 import Inicio from './paginas/Inicio';
@@ -10,6 +11,7 @@ import Estatica from './paginas/Estatica';
 import NoEncontrado from './paginas/NoEncontrado';
 import Checkout from './paginas/Checkout';
 import Pedidos from './paginas/Pedidos';
+import Lookbook from './paginas/Lookbook';
 import CuentaProveedor from './contextos/CuentaProveedor';
 import FavoritosProveedor from './contextos/FavoritosProveedor';
 import CarritoProveedor from './contextos/CarritoProveedor';
@@ -17,6 +19,7 @@ import BusquedaProveedor from './contextos/BusquedaProveedor';
 
 export default function App() {
   return (
+    <MotionConfig reducedMotion="user">
     <BrowserRouter>
       <CuentaProveedor>
         <FavoritosProveedor>
@@ -27,6 +30,7 @@ export default function App() {
                   <Route index element={<Inicio />} />
                   <Route path="catalogo" element={<Catalogo />} />
                   <Route path="producto/:id" element={<DetalleProducto />} />
+                  <Route path="lookbook" element={<Lookbook />} />
                   <Route path="favoritos" element={<Favoritos />} />
                   <Route path="checkout" element={<Checkout />} />
                   <Route path="pedidos" element={<Pedidos />} />
@@ -41,5 +45,6 @@ export default function App() {
         </FavoritosProveedor>
       </CuentaProveedor>
     </BrowserRouter>
+    </MotionConfig>
   );
 }
