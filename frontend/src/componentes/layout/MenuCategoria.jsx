@@ -7,7 +7,7 @@ export default function MenuCategoria({ categoria, alNavegar }) {
   const zonas = categoria.slug === 'accesorios' ? [] : ZONAS;
 
   return (
-    <div className="absolute inset-x-0 top-full border-b border-borde bg-blanco">
+    <div className="panel-superior absolute inset-x-0 top-full border-b border-borde bg-blanco">
       <div className="contenedor grid grid-cols-[1fr_1fr_1.2fr] items-center gap-12 py-10">
         <div>
           <p className="font-titulo text-5xl tracking-[-0.02em]">{categoria.nombre}</p>
@@ -37,7 +37,7 @@ export default function MenuCategoria({ categoria, alNavegar }) {
           </li>
         </ul>
         <Link to={base} onClick={alNavegar} className="block h-56 overflow-hidden bg-gris">
-          <img src={categoria.imagen} alt="" className="h-full w-full object-cover object-[50%_25%]" />
+          <img src={categoria.imagen} alt="" className="h-full w-full object-cover object-[50%_25%] transition-transform duration-700 ease-salida hover:scale-105" />
         </Link>
       </div>
     </div>

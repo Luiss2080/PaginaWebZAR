@@ -37,7 +37,7 @@ export default function PanelBusqueda() {
       <div
         ref={contenedorRef}
         tabIndex={-1}
-        className="absolute inset-x-0 top-0 max-h-[85vh] overflow-y-auto bg-blanco outline-none"
+        className="panel-superior absolute inset-x-0 top-0 max-h-[85vh] overflow-y-auto bg-blanco outline-none"
       >
         <div className="contenedor py-8">
           <div className="flex items-center justify-between gap-6">

@@ -10,7 +10,7 @@ export default function MenuCuenta({ usuario, cerrarSesion }) {
   const cerrar = () => setAbierto(false);
   const ref = useCierreExterior(abierto, cerrar);
   const opciones = usuario
-    ? [['/pedidos', 'Mis pedidos'], ['/favoritos', 'Mis favoritos']]
+    ? [['/cuenta', 'Mi cuenta'], ['/pedidos', 'Mis pedidos'], ['/favoritos', 'Mis favoritos']]
     : [['/login', 'Iniciar sesión'], ['/registro', 'Crear cuenta']];
 
   return (
@@ -29,7 +29,7 @@ export default function MenuCuenta({ usuario, cerrarSesion }) {
         <User size={21} strokeWidth={1.6} />
       </button>
       {abierto && (
-        <div className="absolute right-0 top-full mt-3 w-60 bg-blanco py-3 shadow-[0_12px_40px_rgb(0_0_0/0.14)]">
+        <div className="panel-superior absolute right-0 top-full mt-3 w-60 bg-blanco py-3 shadow-[0_12px_40px_rgb(0_0_0/0.14)]">
           {usuario && <p className="px-5 pb-2 font-medium">Hola, {usuario.nombre}</p>}
           {opciones.map(([ruta, texto]) => (
             <Link key={ruta} to={ruta} onClick={cerrar} className={claseOpcion}>
