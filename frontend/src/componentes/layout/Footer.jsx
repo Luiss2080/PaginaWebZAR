@@ -69,7 +69,7 @@ export default function Footer() {
       </div>
       <p
         aria-hidden="true"
-        className="-mb-[7vw] mt-6 select-none text-center font-black leading-none tracking-[-0.05em] text-[44vw]"
+        className="-mb-[6vw] mt-6 select-none text-center font-black leading-none tracking-[-0.05em] text-[40vw]"
       >
         {TIENDA.nombre}.
       </p>
