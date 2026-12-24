@@ -11,9 +11,10 @@
   <p>
     <a href="#-inicio-rápido">Inicio rápido</a> ·
     <a href="#-características">Características</a> ·
-    <a href="#-arquitectura">Arquitectura</a> ·
+    <a href="#️-arquitectura">Arquitectura</a> ·
     <a href="#-pruebas">Pruebas</a> ·
-    <a href="#-lo-que-todavía-no-existe">Limitaciones</a>
+    <a href="#-lo-que-todavía-no-existe">Limitaciones</a> ·
+    <a href="#-contribuir">Contribuir</a>
   </p>
 </div>
 
@@ -32,12 +33,29 @@ Capturas reales de la SPA en modo respaldo local (`npm run build` + `vite previe
 
 En estas capturas, a 1366×820 y 390×844, las fotos remotas del catálogo se sustituyeron por una ilustración neutra de percha. Los datos del cliente son ficticios. Pulsa una imagen para verla en grande.
 
-| | |
-|:---:|:---:|
-| <a href="docs/screenshots/catalogo-filtrado.png"><img src="docs/screenshots/catalogo-filtrado.png" alt="Catálogo filtrado por Mujer y ordenado por precio, con cinco productos" width="420" /></a><br /><sub>Categoría Mujer ordenada de menor a mayor precio</sub> | <a href="docs/screenshots/carrito-lateral.png"><img src="docs/screenshots/carrito-lateral.png" alt="Panel lateral del carrito con dos prendas y subtotal" width="420" /></a><br /><sub>Carrito lateral con cantidades y subtotal</sub> |
-| <a href="docs/screenshots/favoritos.png"><img src="docs/screenshots/favoritos.png" alt="Página de favoritos con tres prendas" width="420" /></a><br /><sub>Favoritos guardados</sub> | <a href="docs/screenshots/busqueda.png"><img src="docs/screenshots/busqueda.png" alt="Panel de búsqueda con el resultado Camisa de popelín" width="420" /></a><br /><sub>Búsqueda en vivo</sub> |
-| <a href="docs/screenshots/checkout.png"><img src="docs/screenshots/checkout.png" alt="Formulario de envío con datos ficticios y resumen del pedido" width="420" /></a><br /><sub>Checkout con pago simulado</sub> | <a href="docs/screenshots/pedido-confirmado.png"><img src="docs/screenshots/pedido-confirmado.png" alt="Mensaje de pedido confirmado con un número DEMO" width="420" /></a><br /><sub>Confirmación en modo local, con número `DEMO-…`</sub> |
-| <a href="docs/screenshots/movil.png"><img src="docs/screenshots/movil.png" alt="Ficha de producto en pantalla de móvil" width="200" /></a><br /><sub>Ficha de producto en el móvil</sub> |  |
+<table>
+  <tr>
+    <td align="center" valign="top" width="100%"><a href="docs/screenshots/catalogo-filtrado.png"><img src="docs/screenshots/catalogo-filtrado.png" width="100%" alt="Catálogo filtrado por Mujer y ordenado por precio, con cinco productos" /></a><br /><sub>Categoría Mujer ordenada de menor a mayor precio</sub></td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="50%"><a href="docs/screenshots/carrito-lateral.png"><img src="docs/screenshots/carrito-lateral.png" width="100%" alt="Panel lateral del carrito con dos prendas y subtotal" /></a><br /><sub>Carrito lateral con cantidades y subtotal</sub></td>
+    <td align="center" valign="top" width="50%"><a href="docs/screenshots/favoritos.png"><img src="docs/screenshots/favoritos.png" width="100%" alt="Página de favoritos con tres prendas" /></a><br /><sub>Favoritos guardados</sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="50%"><a href="docs/screenshots/busqueda.png"><img src="docs/screenshots/busqueda.png" width="100%" alt="Panel de búsqueda con el resultado Camisa de popelín" /></a><br /><sub>Búsqueda en vivo</sub></td>
+    <td align="center" valign="top" width="50%"><a href="docs/screenshots/checkout.png"><img src="docs/screenshots/checkout.png" width="100%" alt="Formulario de envío con datos ficticios y resumen del pedido" /></a><br /><sub>Checkout con pago simulado</sub></td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="74%"><a href="docs/screenshots/pedido-confirmado.png"><img src="docs/screenshots/pedido-confirmado.png" width="100%" alt="Mensaje de pedido confirmado con un número DEMO" /></a><br /><sub>Confirmación en modo local, con número <code>DEMO-…</code></sub></td>
+    <td align="center" valign="top" width="26%"><a href="docs/screenshots/movil.png"><img src="docs/screenshots/movil.png" width="100%" alt="Ficha de producto en pantalla de móvil" /></a><br /><sub>Ficha de producto en el móvil</sub></td>
+  </tr>
+</table>
 
 ## ✨ Características
 
@@ -143,6 +161,10 @@ npm run test:api    # integración de la API PHP: 19 pruebas, requieren PHP + My
 - Documentación anterior que afirmaba controladores `HomeController`/`CheckoutController`, rutas `/auth/*`, reseñas, reportes, correos, Discord o wiki: **no existen en el código** y se retiraron.
 - Sin CI, sin pruebas E2E y sin despliegue documentado.
 - Dos copias de librerías en `public/lib` y `public/libs`.
+
+## 🤝 Contribuir
+
+¡Las contribuciones son bienvenidas! Para errores o ideas, abre un [issue](../../issues/new). Para cambios de código, haz un fork, crea una rama y envía un pull request explicando qué cambia y cómo lo probaste.
 
 ## 📄 Licencia
 
