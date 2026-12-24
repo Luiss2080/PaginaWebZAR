@@ -142,6 +142,10 @@ export const productos = [
   prenda(29, 'Pantalón recto', 'hombre', 'zar', 39.95, null, '98% algodón, 2% elastano',
     'Pantalón de cinco bolsillos y pierna recta en sarga oscura con un punto de elasticidad.',
     par('1624378439575-d8705ad7ae80', 0.5, 0.15), ['28', '30', '32', '34', '36'], [color('Azul noche', '#262c37')], 'd'),
+  prenda(30, 'Vaquero de cinco bolsillos', 'hombre', 'zar-basicos', 34.95, 41.95, '99% algodón, 1% elastano',
+    'Vaquero de corte recto en cuatro lavados, del azul claro al casi negro.',
+    par('1604176354204-9268737828e4', 0.55, 0.45), ['28', '30', '32', '34', '36'],
+    [color('Azul claro', '#8fb0dc'), color('Azul medio', '#3f5f9b'), color('Azul oscuro', '#232a3c')], 'n'),
 
   prenda(40, 'Impermeable con capucha', 'ninos', 'zar', 39.95, 49.95, '100% poliéster recubierto',
     'Impermeable hasta la rodilla con capucha y costuras selladas. Se seca con un paño.',
