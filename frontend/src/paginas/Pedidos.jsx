@@ -40,7 +40,7 @@ export default function Pedidos() {
   if (!usuario) {
     return (
       <div className="contenedor">
-        <EstadoVacio
+        <EstadoVacio nivel="h1"
           titulo="Inicia sesión"
           mensaje="Inicia sesión para consultar tus pedidos."
         >
