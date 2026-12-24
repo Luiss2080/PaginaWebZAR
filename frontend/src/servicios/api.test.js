@@ -80,3 +80,9 @@ test('buscar encuentra por nombre', async () => {
   const resultados = await buscar('abrigo');
   assert.ok(resultados.some((producto) => producto.nombre.toLowerCase().includes('abrigo')));
 });
+
+test('buscar ignora tildes y el orden de las palabras', async () => {
+  const resultados = await buscar('algodon camiseta');
+  assert.ok(resultados.length > 0);
+  assert.ok(resultados.some((producto) => producto.nombre === 'Camiseta de algodón'));
+});

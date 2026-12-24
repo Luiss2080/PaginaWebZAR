@@ -3,6 +3,7 @@ import {
   productos as productosLocales,
 } from '../datos/catalogo.js';
 import { zonaDe } from '../utils/look.js';
+import { normalizar } from '../utils/texto.js';
 
 const API_ACTIVA = import.meta.env?.VITE_API_BASE !== undefined;
 const BASE = (import.meta.env?.VITE_API_BASE || '').replace(/\/$/, '');
@@ -65,11 +66,18 @@ function ordenar(lista, orden) {
   }
 }
 
+function coincide(producto, termino) {
+  const { nombre, marca, categoria, descripcion, composicion } = producto;
+  const texto = normalizar(`${nombre} ${marca} ${categoria} ${descripcion} ${composicion ?? ''}`);
+  return normalizar(termino).split(/\s+/).every((palabra) => texto.includes(palabra));
+}
+
 export function filtrarProductos(lista, filtros = {}) {
-  const { categoria, zona, marcas = [], tallas = [], colores = [], precioMin, precioMax, orden } =
+  const { q, categoria, zona, marcas = [], tallas = [], colores = [], precioMin, precioMax, orden } =
     filtros;
   let resultado = lista;
 
+  if (q) resultado = resultado.filter((p) => coincide(p, q));
   if (categoria) resultado = resultado.filter((p) => p.categoria === categoria);
   if (zona) resultado = resultado.filter((p) => zonaDe(p) === zona);
   if (marcas.length) {
@@ -144,14 +152,9 @@ export async function obtenerMarcas() {
 }
 
 export async function buscar(termino) {
-  const texto = String(termino || '').trim().toLowerCase();
+  const texto = String(termino || '').trim();
   if (texto.length < 2) return [];
-  const lista = await cargarProductos();
-  return lista
-    .filter((p) =>
-      `${p.nombre} ${p.marca} ${p.categoria} ${p.descripcion}`.toLowerCase().includes(texto),
-    )
-    .slice(0, 8);
+  return filtrarProductos(await cargarProductos(), { q: texto }).slice(0, 8);
 }
 
 export const apiActiva = API_ACTIVA;

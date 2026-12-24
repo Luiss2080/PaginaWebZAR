@@ -1,3 +1,5 @@
+import { normalizar } from './texto.js';
+
 // Zona del cuerpo que cubre cada prenda. Se deduce del nombre porque la API no envía
 // ese dato y el armador de conjuntos debe funcionar igual con las dos fuentes.
 const REGLAS = [
@@ -5,12 +7,6 @@ const REGLAS = [
   ['inferior', /pantal|falda|vaqueros?$|jeans|bermuda|leggings/],
   ['superior', /camis|jersey|sudadera|americana|blazer|cazadora|chaqueta|abrigo|poncho|gabardina|impermeable|blusa/],
 ];
-
-const normalizar = (texto) =>
-  String(texto ?? '')
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '');
 
 export function zonaDe(producto) {
   if (producto.categoria === 'accesorios') return 'complemento';
