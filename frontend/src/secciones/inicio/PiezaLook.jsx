@@ -11,7 +11,7 @@ export default function PiezaLook({ nombre, pieza, cuantas, talla, alMover, alEl
 
   return (
     <article>
-      <div className="relative aspect-[4/5] overflow-hidden bg-carbon">
+      <div className="relative aspect-[4/5] overflow-hidden bg-carbon lg:aspect-[10/11]">
         <AnimatePresence initial={false}>
           <motion.img
             key={pieza.id}

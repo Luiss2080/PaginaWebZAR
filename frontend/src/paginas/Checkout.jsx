@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useCarrito, useCuenta } from '../contextos/contextos';
 import { apiActiva, crearPedido } from '../servicios/api';
+import { guardarPedidoLocal } from '../servicios/pedidosLocales';
 import { calcularEnvio, formatearPrecio } from '../utils/formato';
 import { useSeo } from '../utils/seo';
 import EstadoVacio from '../componentes/ui/EstadoVacio';
@@ -49,7 +50,7 @@ export default function Checkout() {
         const datos = await crearPedido(campos);
         setNumeroPedido(datos.pedido.numero);
       } else {
-        setNumeroPedido(`DEMO-${Date.now().toString().slice(-6)}`);
+        setNumeroPedido(guardarPedidoLocal({ lineas, envio, total }).numero);
       }
       await vaciar();
     } catch (error) {
@@ -63,8 +64,8 @@ export default function Checkout() {
     return (
       <div className="contenedor">
         <EstadoVacio
-          titulo="¡Pedido confirmado!"
-          mensaje={`Tu número de pedido es ${numeroPedido}. Te hemos enviado un correo con los detalles.`}
+          titulo="Pedido confirmado"
+          mensaje={`Tu número de pedido es ${numeroPedido}. Lo tienes guardado en Mis pedidos.`}
         >
           <div className="flex flex-col gap-3 sm:flex-row">
             <Link to="/pedidos" className="boton-primario">
@@ -119,15 +120,15 @@ export default function Checkout() {
         ]}
       />
 
-      <h1 className="font-titulo text-3xl sm:text-4xl">Tramitar pedido</h1>
+      <h1 className="font-titulo text-5xl tracking-[-0.03em] sm:text-6xl">Tramitar pedido</h1>
 
       <form
         onSubmit={confirmar}
         noValidate
-        className="mt-10 grid gap-12 pb-20 lg:grid-cols-[1fr_360px]"
+        className="mt-10 grid gap-12 pb-20 lg:grid-cols-[1fr_420px] lg:gap-20"
       >
         <div className="space-y-5">
-          <h2 className="etiqueta text-gris-medio">Dirección de envío</h2>
+          <h2 className="font-titulo text-3xl">Dirección de envío</h2>
 
           <Campo
             id="nombre"
@@ -198,24 +199,24 @@ export default function Checkout() {
           )}
         </div>
 
-        <aside className="h-max border border-borde p-6">
-          <h2 className="etiqueta">Resumen</h2>
+        <aside className="h-max bg-gris p-6 sm:p-8 lg:sticky lg:top-28">
+          <h2 className="font-titulo text-3xl">Resumen</h2>
           <ul className="mt-5 space-y-4">
             {lineas.map((linea) => (
               <li key={linea.idLinea} className="flex gap-3">
-                <img src={linea.imagen} alt={linea.nombre} className="h-16 w-12 object-cover" />
-                <div className="flex-1 text-sm">
+                <img src={linea.imagen} alt={linea.nombre} className="h-24 w-[72px] object-cover" />
+                <div className="flex-1">
                   <p className="leading-snug">{linea.nombre}</p>
-                  <p className="text-xs text-gris-medio">
+                  <p className="text-[15px] text-gris-medio">
                     {linea.talla} · {linea.color} · x{linea.cantidad}
                   </p>
                 </div>
-                <span className="text-sm">{formatearPrecio(linea.precio * linea.cantidad)}</span>
+                <span>{formatearPrecio(linea.precio * linea.cantidad)}</span>
               </li>
             ))}
           </ul>
 
-          <dl className="mt-6 space-y-2 border-t border-borde pt-4 text-sm">
+          <dl className="mt-6 space-y-2 border-t border-borde pt-4">
             <div className="flex justify-between">
               <dt className="text-gris-medio">Subtotal</dt>
               <dd>{formatearPrecio(subtotal)}</dd>
@@ -224,7 +225,7 @@ export default function Checkout() {
               <dt className="text-gris-medio">Envío</dt>
               <dd>{envio === 0 ? 'Gratis' : formatearPrecio(envio)}</dd>
             </div>
-            <div className="flex justify-between border-t border-borde pt-2 text-base">
+            <div className="flex justify-between border-t border-borde pt-3 text-xl">
               <dt>Total</dt>
               <dd>{formatearPrecio(total)}</dd>
             </div>
@@ -237,7 +238,7 @@ export default function Checkout() {
           >
             {enviando ? 'Procesando…' : 'Confirmar pedido'}
           </button>
-          <p className="mt-3 text-xs text-gris-medio">
+          <p className="mt-3 text-[15px] text-gris-medio">
             Pago simulado: no se realizará ningún cargo real.
           </p>
         </aside>
@@ -245,6 +246,15 @@ export default function Checkout() {
     </div>
   );
 }
+
+const AUTOCOMPLETAR = {
+  nombre: 'name',
+  direccion: 'street-address',
+  ciudad: 'address-level2',
+  codigoPostal: 'postal-code',
+  pais: 'country-name',
+  telefono: 'tel',
+};
 
 function Campo({ id, etiqueta, valor, onChange, error, tipo = 'text' }) {
   return (
@@ -258,9 +268,10 @@ function Campo({ id, etiqueta, valor, onChange, error, tipo = 'text' }) {
         value={valor}
         onChange={(evento) => onChange(id, evento.target.value)}
         className="campo mt-2"
+        autoComplete={AUTOCOMPLETAR[id]}
         aria-invalid={Boolean(error)}
       />
-      {error && <p className="mt-1 text-xs text-tinta">{error}</p>}
+      {error && <p className="mt-1.5 text-[15px]">{error}</p>}
     </div>
   );
 }
