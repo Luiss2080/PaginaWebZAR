@@ -34,7 +34,7 @@ export default function BannerPrincipal() {
           combinar entre sí durante todo el año.
         </motion.p>
         <motion.div {...entrada(2)} className="mt-9 flex flex-col gap-3 sm:flex-row">
-          <Link to="/catalogo" className="boton-primario">Ver novedades</Link>
+          <Link to="/novedades" className="boton-primario">Ver novedades</Link>
           <a href="#arma-tu-look" className="boton-secundario">Armar un conjunto</a>
         </motion.div>
         <motion.ul {...entrada(3)} className="mt-12 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-x-8">
