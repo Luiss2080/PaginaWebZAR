@@ -1,3 +1,5 @@
+import { abrirWhatsapp } from '../utils/whatsapp';
+import LogoWhatsapp from '../componentes/atencion/LogoWhatsapp';
 import { NavLink, useParams } from 'react-router-dom';
 import { PAGINAS_AYUDA } from '../datos/ayuda';
 import { tituloPagina } from '../datos/tienda';
@@ -39,6 +41,11 @@ export default function Estatica() {
         {Herramienta && (
           <div className="self-start bg-gris p-6 sm:p-10">
             <Herramienta key={slug} />
+            {slug === 'contacto' && (
+              <button type="button" onClick={() => abrirWhatsapp('Hola, tengo una consulta: ')} className="boton-secundario mt-4 w-full gap-3">
+                <LogoWhatsapp className="h-5 w-5 text-whatsapp" /> Prefiero WhatsApp
+              </button>
+            )}
           </div>
         )}
         <dl className={`grid gap-8 ${Herramienta ? '' : 'sm:grid-cols-2 lg:gap-x-20 lg:gap-y-12'}`}>
