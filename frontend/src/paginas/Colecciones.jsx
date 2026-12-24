@@ -21,7 +21,7 @@ export default function Colecciones() {
 
   return (
     <div className="grid lg:min-h-[calc(100svh-112px)] lg:grid-cols-[1.15fr_1fr]">
-      <div className="flex flex-col justify-center px-5 py-14 sm:px-8 lg:py-16 lg:pl-12 lg:pr-10 xl:pl-[max(3rem,calc((100vw-1520px)/2+3rem))]">
+      <div className="flex flex-col justify-center px-5 py-14 sm:px-8 lg:pb-28 lg:pt-10 lg:pl-12 lg:pr-10 xl:pl-[max(3rem,calc((100vw-1520px)/2+3rem))]">
         <h1 className="text-lg font-normal sm:text-xl">
           <span className="font-cuerpo">Cuatro colecciones, un mismo armario</span>
         </h1>
@@ -37,10 +37,10 @@ export default function Colecciones() {
                 to={`/colecciones/${item.slug}`}
                 onMouseEnter={() => setActiva(indice)}
                 onFocus={() => setActiva(indice)}
-                className="group block py-4 lg:py-5"
+                className="group block py-4 lg:py-3.5"
               >
                 <img src={item.imagen} alt="" className="mb-4 aspect-[4/3] w-full object-cover object-[50%_30%] lg:hidden" />
-                <span className={`block font-titulo text-[clamp(2.6rem,6vw,6rem)] leading-none tracking-[-0.035em] transition-[opacity,translate] duration-500 ease-salida lg:group-hover:translate-x-4 ${indice === activa ? '' : 'lg:opacity-35'}`}>
+                <span className={`block font-titulo text-[clamp(2.6rem,5vw,5rem)] leading-none tracking-[-0.035em] transition-[opacity,translate] duration-500 ease-salida lg:group-hover:translate-x-4 ${indice === activa ? '' : 'lg:opacity-35'}`}>
                   {item.nombre}
                 </span>
                 <span className="mt-2 block text-lg text-gris-medio">{datosDe(item) || ' '}</span>
