@@ -2,6 +2,7 @@ import {
   categorias as categoriasLocales,
   productos as productosLocales,
 } from '../datos/catalogo.js';
+import { zonaDe } from '../utils/look.js';
 
 const API_ACTIVA = import.meta.env?.VITE_API_BASE !== undefined;
 const BASE = (import.meta.env?.VITE_API_BASE || '').replace(/\/$/, '');
@@ -65,11 +66,12 @@ function ordenar(lista, orden) {
 }
 
 export function filtrarProductos(lista, filtros = {}) {
-  const { categoria, marcas = [], tallas = [], colores = [], precioMin, precioMax, orden } =
+  const { categoria, zona, marcas = [], tallas = [], colores = [], precioMin, precioMax, orden } =
     filtros;
   let resultado = lista;
 
   if (categoria) resultado = resultado.filter((p) => p.categoria === categoria);
+  if (zona) resultado = resultado.filter((p) => zonaDe(p) === zona);
   if (marcas.length) {
     resultado = resultado.filter((p) => marcas.includes(p.marca));
   }

@@ -15,6 +15,12 @@ test('filtrarProductos por marca', () => {
   assert.ok(resultado.every((producto) => producto.marca === 'zar-basicos'));
 });
 
+test('filtrarProductos por zona', () => {
+  const resultado = filtrarProductos(productos, { categoria: 'mujer', zona: 'inferior' });
+  assert.ok(resultado.length > 0);
+  assert.ok(resultado.every((producto) => /falda|pantal/i.test(producto.nombre)));
+});
+
 test('filtrarProductos por talla', () => {
   const resultado = filtrarProductos(productos, { tallas: ['XS'] });
   assert.ok(resultado.length > 0);
