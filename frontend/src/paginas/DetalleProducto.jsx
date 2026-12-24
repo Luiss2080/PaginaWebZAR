@@ -17,7 +17,7 @@ export default function DetalleProducto() {
   const { productos } = useProductos({});
 
   useSeo(
-    producto ? `${producto.nombre} — ZARA` : 'Producto — ZARA',
+    producto ? `${producto.nombre} — ZAR` : 'Producto — ZAR',
     producto ? producto.descripcion : undefined,
   );
 

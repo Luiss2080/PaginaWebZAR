@@ -12,7 +12,7 @@ export default function Login() {
   const [password, setPassword] = useState('');
   const [errores, setErrores] = useState({});
 
-  useSeo('Iniciar sesión — ZARA', 'Accede a tu cuenta ZARA para gestionar favoritos y pedidos.');
+  useSeo('Iniciar sesión — ZAR', 'Accede a tu cuenta ZAR para gestionar favoritos y pedidos.');
 
   const enviar = async (evento) => {
     evento.preventDefault();

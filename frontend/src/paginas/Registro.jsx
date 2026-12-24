@@ -14,7 +14,7 @@ export default function Registro() {
   const [confirmar, setConfirmar] = useState('');
   const [errores, setErrores] = useState({});
 
-  useSeo('Crear cuenta — ZARA', 'Regístrate en ZARA para guardar favoritos y agilizar tus compras.');
+  useSeo('Crear cuenta — ZAR', 'Regístrate en ZAR para guardar favoritos y agilizar tus compras.');
 
   const enviar = async (evento) => {
     evento.preventDefault();

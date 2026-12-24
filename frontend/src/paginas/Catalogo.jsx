@@ -57,7 +57,7 @@ export default function Catalogo() {
 
   const nombreCategoria = categorias.find((cat) => cat.slug === filtros.categoria)?.nombre;
   useSeo(
-    nombreCategoria ? `${nombreCategoria} — ZARA` : 'Catálogo — ZARA',
+    nombreCategoria ? `${nombreCategoria} — ZAR` : 'Catálogo — ZAR',
     'Explora el catálogo con filtros por categoría, marca, talla, color y precio.',
   );
 

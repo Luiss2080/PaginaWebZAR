@@ -11,7 +11,7 @@ export default function Favoritos() {
   const { ids } = useFavoritos();
   const { productos, cargando } = useProductos({});
 
-  useSeo('Favoritos — ZARA', 'Tu lista de deseos: las prendas que has guardado.');
+  useSeo('Favoritos — ZAR', 'Tu lista de deseos: las prendas que has guardado.');
 
   const favoritos = productos.filter((producto) =>
     ids.some((id) => String(id) === String(producto.id)),

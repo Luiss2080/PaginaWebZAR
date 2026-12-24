@@ -60,7 +60,7 @@ export default function Estatica() {
   const contenido = contenidos[slug];
 
   useSeo(
-    contenido ? `${contenido.titulo} — ZARA` : undefined,
+    contenido ? `${contenido.titulo} — ZAR` : undefined,
     contenido?.parrafos?.[0],
   );
 

@@ -4,7 +4,7 @@ import { useSeo } from '../utils/seo';
 
 export default function NoEncontrado() {
   useSeo(
-    'Página no encontrada — ZARA',
+    'Página no encontrada — ZAR',
     'La página que buscas no existe o ha cambiado de dirección.',
   );
 

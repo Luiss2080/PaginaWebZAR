@@ -25,7 +25,7 @@ export default function Checkout() {
   const [enviando, setEnviando] = useState(false);
   const [numeroPedido, setNumeroPedido] = useState(null);
 
-  useSeo('Tramitar pedido — ZARA', 'Confirma tu pedido y la dirección de envío.');
+  useSeo('Tramitar pedido — ZAR', 'Confirma tu pedido y la dirección de envío.');
 
   const envio = calcularEnvio(subtotal);
   const total = subtotal + envio;

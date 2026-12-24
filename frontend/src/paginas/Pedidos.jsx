@@ -19,7 +19,7 @@ export default function Pedidos() {
   const { usuario } = useCuenta();
   const [pedidos, setPedidos] = useState(null);
 
-  useSeo('Mis pedidos — ZARA', 'Consulta el historial y el estado de tus pedidos.');
+  useSeo('Mis pedidos — ZAR', 'Consulta el historial y el estado de tus pedidos.');
 
   useEffect(() => {
     if (!apiActiva || !usuario) return undefined;
