@@ -31,7 +31,7 @@ export default function FormularioContacto() {
               type="button"
               aria-pressed={motivo === opcion}
               onClick={() => setMotivo(opcion)}
-              className="opcion bg-blanco"
+              className="opcion"
             >
               {opcion}
             </button>

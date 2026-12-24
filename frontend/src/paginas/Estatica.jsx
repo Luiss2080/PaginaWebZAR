@@ -63,7 +63,7 @@ export default function Estatica() {
           <NavLink
             key={clave}
             to={`/pagina/${clave}`}
-            className={({ isActive }) => `opcion ${isActive ? 'border-tinta bg-tinta text-blanco' : ''}`}
+            className={({ isActive }) => (isActive ? 'opcion opcion-activa' : 'opcion')}
           >
             {titulo}
           </NavLink>

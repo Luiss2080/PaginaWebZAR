@@ -74,11 +74,12 @@
   }
 
   .opcion {
-    @apply inline-flex min-h-11 min-w-12 items-center justify-center border border-borde px-4 py-2 text-center text-[15px] transition-colors hover:border-tinta;
+    @apply inline-flex min-h-11 min-w-12 items-center justify-center border border-borde bg-blanco px-4 py-2 text-center text-[15px] text-tinta transition-colors hover:border-tinta;
   }
 
   .opcion[aria-pressed='true'],
-  .opcion[aria-selected='true'] {
+  .opcion[aria-selected='true'],
+  .opcion-activa {
     @apply border-tinta bg-tinta text-blanco;
   }
 

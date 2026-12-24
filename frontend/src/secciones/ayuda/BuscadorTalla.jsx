@@ -33,7 +33,7 @@ export default function BuscadorTalla({ tipoInicial = 'mujer', alElegir }) {
                 setTipo(valor);
                 setMedidas({});
               }}
-              className="opcion bg-blanco"
+              className="opcion"
             >
               {texto}
             </button>

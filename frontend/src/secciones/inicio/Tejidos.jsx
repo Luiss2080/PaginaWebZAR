@@ -51,7 +51,7 @@ export default function Tejidos() {
                 aria-controls="panel-tejido"
                 tabIndex={activo === indice ? 0 : -1}
                 onClick={() => setActivo(indice)}
-                className="opcion bg-blanco"
+                className="opcion"
               >
                 {opcion.nombre}
               </button>
