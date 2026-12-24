@@ -93,7 +93,7 @@ export default function Cuidados() {
         </div>
         <div className="mt-14 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-xl text-lg">¿Prefieres empezar por el tejido? En la portada puedes ver cada uno de cerca y qué prendas lo llevan.</p>
-          <Link to="/" className="boton-secundario">Ver los tejidos</Link>
+          <Link to="/#tejidos" className="boton-secundario">Ver los tejidos</Link>
         </div>
       </section>
     </>

@@ -16,7 +16,7 @@ export default function Tejidos() {
   };
 
   return (
-    <section className="mt-28 bg-gris lg:mt-44">
+    <section id="tejidos" className="mt-28 scroll-mt-16 bg-gris lg:mt-44">
       <div className="grid lg:grid-cols-2">
         <div className="relative aspect-square overflow-hidden bg-borde lg:aspect-auto lg:min-h-[720px]">
           <AnimatePresence initial={false}>
