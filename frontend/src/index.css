@@ -102,10 +102,22 @@
   }
 }
 
+/* La línea del menú crece desde la izquierda. */
+.subraya { position: relative; }
+.subraya::after { content: ''; position: absolute; inset-inline: 0; bottom: 1.15rem; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform 320ms var(--ease-salida); }
+.subraya:hover::after, .subraya-activa::after { transform: scaleX(1); }
+@keyframes latido { 0% { transform: scale(0.4); } 60% { transform: scale(1.2); } }
+.latido { animation: latido 350ms ease-out; }
+
 @keyframes entrar-derecha { from { transform: translateX(100%); } }
 @keyframes entrar-izquierda { from { transform: translateX(-100%); } }
 @keyframes onda { 0%, 55% { opacity: 0; transform: scale(1); } 60% { opacity: 0.6; } 100% { opacity: 0; transform: scale(1.45); } }
 .onda { animation: onda 3.2s ease-out infinite; }
+@keyframes cinta { to { transform: translateX(-50%); } }
+.cinta { animation: cinta 60s linear infinite; }
+.cinta:hover { animation-play-state: paused; }
+@keyframes bajar { from { transform: translateY(-24px); opacity: 0; } }
+.panel-superior { animation: bajar 320ms var(--ease-salida); }
 .panel-derecho { animation: entrar-derecha 320ms var(--ease-salida); }
 .panel-izquierdo { animation: entrar-izquierda 320ms var(--ease-salida); }
 

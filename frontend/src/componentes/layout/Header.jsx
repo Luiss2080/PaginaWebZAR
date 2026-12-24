@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Heart, Menu, Search, ShoppingBag } from 'lucide-react';
 import { useCategorias } from '../../servicios/hooks';
@@ -17,13 +17,21 @@ export default function Header() {
   const [menuMovil, setMenuMovil] = useState(false);
   const [activa, setActiva] = useState(null);
 
+  const [bajo, setBajo] = useState(false);
+
+  useEffect(() => {
+    const mirar = () => setBajo(window.scrollY > 40);
+    window.addEventListener('scroll', mirar, { passive: true });
+    return () => window.removeEventListener('scroll', mirar);
+  }, []);
+
   const cerrarPanel = () => setActiva(null);
   const categoriaActiva = categorias.find((categoria) => categoria.slug === activa);
 
   return (
     <>
       <header
-        className="sticky top-0 z-50 bg-blanco"
+        className={`sticky top-0 z-50 bg-blanco transition-shadow duration-300 ${bajo ? 'shadow-[0_1px_0_var(--color-borde)]' : ''}`}
         onMouseLeave={cerrarPanel}
         onKeyDown={(evento) => evento.key === 'Escape' && cerrarPanel()}
         onBlur={(evento) => !evento.currentTarget.contains(evento.relatedTarget) && cerrarPanel()}
@@ -47,9 +55,7 @@ export default function Header() {
                   onMouseEnter={() => setActiva(categoria.slug)}
                   onFocus={() => setActiva(categoria.slug)}
                   onClick={cerrarPanel}
-                  className={`py-6 text-base underline-offset-[8px] hover:underline ${
-                    activa === categoria.slug ? 'underline' : ''
-                  }`}
+                  className={`subraya py-6 text-base ${activa === categoria.slug ? 'subraya-activa' : ''}`}
                 >
                   {categoria.nombre}
                 </Link>
@@ -57,9 +63,16 @@ export default function Header() {
               <Link
                 to="/lookbook"
                 onMouseEnter={cerrarPanel}
-                className="py-6 text-base underline-offset-[8px] hover:underline"
+                className="subraya py-6 text-base"
               >
                 Lookbook
+              </Link>
+              <Link
+                to="/colecciones"
+                onMouseEnter={cerrarPanel}
+                className="subraya hidden py-6 text-base xl:block"
+              >
+                Colecciones
               </Link>
             </nav>
           </div>
@@ -91,7 +104,7 @@ export default function Header() {
               className="relative -mr-2 p-2 transition-opacity hover:opacity-60"
             >
               <ShoppingBag size={21} strokeWidth={1.6} />
-              {totalUnidades > 0 && <Contador valor={totalUnidades} />}
+              {totalUnidades > 0 && <Contador key={totalUnidades} valor={totalUnidades} />}
             </button>
           </div>
         </div>
@@ -118,7 +131,7 @@ function Contador({ valor }) {
   return (
     <span
       aria-live="polite"
-      className="absolute right-0 top-0 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-tinta px-1 text-[11px] font-medium text-blanco"
+      className="latido absolute right-0 top-0 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-tinta px-1 text-[11px] font-medium text-blanco"
     >
       {valor}
     </span>
