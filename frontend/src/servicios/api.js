@@ -36,6 +36,7 @@ function normalizarProducto(producto) {
     nombre: producto.nombre ?? producto.name ?? '',
     slug: producto.slug ?? '',
     descripcion: producto.descripcion ?? producto.description ?? '',
+    composicion: producto.composicion ?? '',
     precio: Number(producto.precio ?? producto.price ?? 0),
     precioAnterior:
       producto.precioAnterior ?? producto.old_price ?? producto.precio_anterior ?? null,
