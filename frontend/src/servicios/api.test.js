@@ -10,9 +10,9 @@ test('filtrarProductos por categoría', () => {
 });
 
 test('filtrarProductos por marca', () => {
-  const resultado = filtrarProductos(productos, { marcas: ['nike'] });
+  const resultado = filtrarProductos(productos, { marcas: ['zar-basicos'] });
   assert.ok(resultado.length > 0);
-  assert.ok(resultado.every((producto) => producto.marca === 'nike'));
+  assert.ok(resultado.every((producto) => producto.marca === 'zar-basicos'));
 });
 
 test('filtrarProductos por talla', () => {
@@ -49,7 +49,7 @@ test('filtrarProductos ordena por precio ascendente y descendente', () => {
 });
 
 test('filtrarProductos sin coincidencias devuelve array vacío', () => {
-  const resultado = filtrarProductos(productos, { categoria: 'mujer', marcas: ['nike'] });
+  const resultado = filtrarProductos(productos, { categoria: 'mujer', marcas: ['zar-basicos'] });
   assert.deepEqual(resultado, []);
 });
 
