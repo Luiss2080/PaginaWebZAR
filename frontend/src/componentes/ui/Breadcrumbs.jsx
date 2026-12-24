@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 export default function Breadcrumbs({ items }) {
   return (
     <nav aria-label="Migas de pan" className="py-6">
-      <ol className="flex flex-wrap items-center gap-2 text-xs text-gris-medio">
+      <ol className="flex flex-wrap items-center gap-2 text-[15px] text-gris-medio">
         {items.map((item, indice) => (
           <li key={`${item.label}-${indice}`} className="flex items-center gap-2">
             {item.to ? (

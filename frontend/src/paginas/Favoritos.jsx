@@ -21,7 +21,7 @@ export default function Favoritos() {
     <div className="contenedor">
       <Breadcrumbs items={[{ label: 'Inicio', to: '/' }, { label: 'Favoritos' }]} />
 
-      <h1 className="font-titulo text-3xl sm:text-4xl">Favoritos</h1>
+      <h1 className="font-titulo text-5xl tracking-[-0.03em] sm:text-6xl">Favoritos</h1>
 
       <div className="pb-20 pt-10">
         {cargando && <SkeletonGrilla cantidad={4} />}

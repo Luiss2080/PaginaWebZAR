@@ -39,9 +39,9 @@ export default function Registro() {
 
   return (
     <div className="contenedor flex justify-center py-20">
-      <div className="w-full max-w-sm">
-        <h1 className="font-titulo text-3xl">Crear cuenta</h1>
-        <p className="mt-2 text-sm text-gris-medio">
+      <div className="w-full max-w-md">
+        <h1 className="font-titulo text-5xl tracking-[-0.03em] sm:text-6xl">Crear cuenta</h1>
+        <p className="mt-4 text-lg">
           Regístrate para guardar favoritos y agilizar tus compras.
         </p>
 
@@ -53,12 +53,13 @@ export default function Registro() {
             <input
               id="nombre"
               type="text"
+              autoComplete="name"
               value={nombre}
               onChange={(evento) => setNombre(evento.target.value)}
               className="campo mt-2"
               aria-invalid={Boolean(errores.nombre)}
             />
-            {errores.nombre && <p className="mt-1 text-xs text-tinta">{errores.nombre}</p>}
+            {errores.nombre && <p className="mt-1 text-[15px]">{errores.nombre}</p>}
           </div>
 
           <div>
@@ -68,12 +69,13 @@ export default function Registro() {
             <input
               id="email-registro"
               type="email"
+              autoComplete="email"
               value={email}
               onChange={(evento) => setEmail(evento.target.value)}
               className="campo mt-2"
               aria-invalid={Boolean(errores.email)}
             />
-            {errores.email && <p className="mt-1 text-xs text-tinta">{errores.email}</p>}
+            {errores.email && <p className="mt-1 text-[15px]">{errores.email}</p>}
           </div>
 
           <div>
@@ -83,12 +85,13 @@ export default function Registro() {
             <input
               id="password-registro"
               type="password"
+              autoComplete="new-password"
               value={password}
               onChange={(evento) => setPassword(evento.target.value)}
               className="campo mt-2"
               aria-invalid={Boolean(errores.password)}
             />
-            {errores.password && <p className="mt-1 text-xs text-tinta">{errores.password}</p>}
+            {errores.password && <p className="mt-1 text-[15px]">{errores.password}</p>}
           </div>
 
           <div>
@@ -98,16 +101,17 @@ export default function Registro() {
             <input
               id="confirmar"
               type="password"
+              autoComplete="new-password"
               value={confirmar}
               onChange={(evento) => setConfirmar(evento.target.value)}
               className="campo mt-2"
               aria-invalid={Boolean(errores.confirmar)}
             />
-            {errores.confirmar && <p className="mt-1 text-xs text-tinta">{errores.confirmar}</p>}
+            {errores.confirmar && <p className="mt-1 text-[15px]">{errores.confirmar}</p>}
           </div>
 
           {errores.general && (
-            <p role="alert" className="text-xs text-tinta">
+            <p role="alert" className="text-[15px]">
               {errores.general}
             </p>
           )}
@@ -117,7 +121,7 @@ export default function Registro() {
           </button>
         </form>
 
-        <p className="mt-6 text-sm text-gris-medio">
+        <p className="mt-6 text-gris-medio">
           ¿Ya tienes cuenta?{' '}
           <Link to="/login" className="text-tinta underline underline-offset-4">
             Iniciar sesión

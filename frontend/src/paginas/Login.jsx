@@ -35,9 +35,9 @@ export default function Login() {
 
   return (
     <div className="contenedor flex justify-center py-20">
-      <div className="w-full max-w-sm">
-        <h1 className="font-titulo text-3xl">Iniciar sesión</h1>
-        <p className="mt-2 text-sm text-gris-medio">
+      <div className="w-full max-w-md">
+        <h1 className="font-titulo text-5xl tracking-[-0.03em] sm:text-6xl">Iniciar sesión</h1>
+        <p className="mt-4 text-lg">
           Accede para gestionar tus favoritos y pedidos.
         </p>
 
@@ -49,12 +49,13 @@ export default function Login() {
             <input
               id="email"
               type="email"
+              autoComplete="email"
               value={email}
               onChange={(evento) => setEmail(evento.target.value)}
               className="campo mt-2"
               aria-invalid={Boolean(errores.email)}
             />
-            {errores.email && <p className="mt-1 text-xs text-tinta">{errores.email}</p>}
+            {errores.email && <p className="mt-1 text-[15px]">{errores.email}</p>}
           </div>
 
           <div>
@@ -64,16 +65,17 @@ export default function Login() {
             <input
               id="password"
               type="password"
+              autoComplete="current-password"
               value={password}
               onChange={(evento) => setPassword(evento.target.value)}
               className="campo mt-2"
               aria-invalid={Boolean(errores.password)}
             />
-            {errores.password && <p className="mt-1 text-xs text-tinta">{errores.password}</p>}
+            {errores.password && <p className="mt-1 text-[15px]">{errores.password}</p>}
           </div>
 
           {errores.general && (
-            <p role="alert" className="text-xs text-tinta">
+            <p role="alert" className="text-[15px]">
               {errores.general}
             </p>
           )}
@@ -83,7 +85,7 @@ export default function Login() {
           </button>
         </form>
 
-        <p className="mt-6 text-sm text-gris-medio">
+        <p className="mt-6 text-gris-medio">
           ¿No tienes cuenta?{' '}
           <Link to="/registro" className="text-tinta underline underline-offset-4">
             Crear una
