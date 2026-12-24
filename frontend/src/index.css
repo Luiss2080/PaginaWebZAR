@@ -98,6 +98,11 @@
   }
 }
 
+@keyframes entrar-derecha { from { transform: translateX(100%); } }
+@keyframes entrar-izquierda { from { transform: translateX(-100%); } }
+.panel-derecho { animation: entrar-derecha 320ms var(--ease-salida); }
+.panel-izquierdo { animation: entrar-izquierda 320ms var(--ease-salida); }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.001ms !important;

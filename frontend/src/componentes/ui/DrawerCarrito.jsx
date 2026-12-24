@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { Trash2, X } from 'lucide-react';
 import { useCarrito } from '../../contextos/contextos';
 import { useOverlayAccesible } from '../../servicios/accesibilidad';
-import { formatearPrecio } from '../../utils/formato';
+import { faltaParaEnvioGratis, formatearPrecio, MINIMO_ENVIO_GRATIS } from '../../utils/formato';
 import SelectorCantidad from './SelectorCantidad';
 import EstadoVacio from './EstadoVacio';
 
@@ -12,6 +12,7 @@ export default function DrawerCarrito() {
   const contenedorRef = useOverlayAccesible(abierto, cerrar);
 
   if (!abierto) return null;
+  const falta = faltaParaEnvioGratis(subtotal);
 
   return (
     <div className="fixed inset-0 z-[60]" role="dialog" aria-modal="true" aria-label="Carrito de compra">
@@ -19,16 +20,16 @@ export default function DrawerCarrito() {
         type="button"
         aria-label="Cerrar carrito"
         onClick={cerrar}
-        className="absolute inset-0 h-full w-full cursor-default bg-tinta/40"
+        className="absolute inset-0 h-full w-full cursor-default bg-tinta/50"
       />
 
       <aside
         ref={contenedorRef}
         tabIndex={-1}
-        className="absolute right-0 top-0 flex h-full w-full max-w-md flex-col bg-blanco outline-none"
+        className="panel-derecho absolute right-0 top-0 flex h-full w-full max-w-lg flex-col bg-blanco outline-none"
       >
-        <header className="flex items-center justify-between border-b border-borde px-6 py-5">
-          <h2 className="etiqueta">Carrito ({totalUnidades})</h2>
+        <header className="flex items-center justify-between px-6 py-5">
+          <h2 className="font-titulo text-3xl">Carrito ({totalUnidades})</h2>
           <button
             type="button"
             onClick={cerrar}
@@ -50,27 +51,40 @@ export default function DrawerCarrito() {
           </EstadoVacio>
         ) : (
           <>
+            <div className="px-6 pb-4">
+              <p aria-live="polite">
+                {falta > 0
+                  ? `Te faltan ${formatearPrecio(falta)} para el envío gratis`
+                  : 'Tu pedido tiene envío gratis'}
+              </p>
+              <div className="mt-2 h-1.5 overflow-hidden bg-borde" aria-hidden="true">
+                <div
+                  className="h-full origin-left bg-tinta transition-transform duration-300"
+                  style={{ transform: `scaleX(${Math.min(1, subtotal / MINIMO_ENVIO_GRATIS)})` }}
+                />
+              </div>
+            </div>
             <ul className="flex-1 overflow-y-auto px-6">
               {lineas.map((linea) => (
-                <li key={linea.idLinea} className="flex gap-4 border-b border-borde py-5">
+                <li key={linea.idLinea} className="flex gap-4 py-4">
                   <img
                     src={linea.imagen}
                     alt={linea.nombre}
-                    className="h-28 w-20 flex-none object-cover"
+                    className="h-36 w-28 flex-none bg-gris object-cover"
                   />
                   <div className="flex flex-1 flex-col">
                     <div className="flex justify-between gap-4">
-                      <p className="text-sm leading-snug">{linea.nombre}</p>
+                      <p className="text-lg leading-snug">{linea.nombre}</p>
                       <button
                         type="button"
                         onClick={() => quitar(linea.idLinea)}
                         aria-label={`Quitar ${linea.nombre}`}
-                        className="text-gris-medio transition-colors hover:text-tinta"
+                        className="-mr-2 -mt-1 self-start p-2 text-gris-medio transition-colors hover:text-tinta"
                       >
-                        <Trash2 size={16} />
+                        <Trash2 size={18} />
                       </button>
                     </div>
-                    <p className="mt-1 text-xs text-gris-medio">
+                    <p className="mt-1 text-gris-medio">
                       {linea.talla} · {linea.color}
                     </p>
                     <div className="mt-auto flex items-center justify-between pt-3">
@@ -78,20 +92,20 @@ export default function DrawerCarrito() {
                         valor={linea.cantidad}
                         onCambiar={(cantidad) => cambiarCantidad(linea.idLinea, cantidad)}
                       />
-                      <span className="text-sm">{formatearPrecio(linea.precio * linea.cantidad)}</span>
+                      <span className="text-lg">{formatearPrecio(linea.precio * linea.cantidad)}</span>
                     </div>
                   </div>
                 </li>
               ))}
             </ul>
 
-            <footer className="border-t border-borde px-6 py-6">
-              <div className="flex items-center justify-between text-sm">
-                <span className="etiqueta">Subtotal</span>
-                <span className="text-base">{formatearPrecio(subtotal)}</span>
+            <footer className="bg-gris px-6 py-6">
+              <div className="flex items-center justify-between text-xl">
+                <span>Subtotal</span>
+                <span>{formatearPrecio(subtotal)}</span>
               </div>
-              <p className="mt-1 text-xs text-gris-medio">
-                Gastos de envío calculados en el siguiente paso.
+              <p className="mt-1 text-gris-medio">
+                {falta > 0 ? 'El envío se suma en el siguiente paso.' : 'Envío incluido.'}
               </p>
               <Link to="/checkout" onClick={cerrar} className="boton-primario mt-5 w-full">
                 Tramitar pedido
@@ -99,7 +113,7 @@ export default function DrawerCarrito() {
               <button
                 type="button"
                 onClick={vaciar}
-                className="mt-3 w-full text-xs uppercase tracking-[0.2em] text-gris-medio transition-colors hover:text-tinta"
+                className="mt-3 min-h-11 w-full text-gris-medio transition-colors hover:text-tinta"
               >
                 Vaciar carrito
               </button>
