@@ -28,6 +28,17 @@ Capturas reales de la SPA en modo respaldo local (`npm run build` + `vite previe
 |:---:|:---:|:---:|
 | <img src="docs/screenshots/inicio.png" alt="Página de inicio de la tienda con banner y categorías" width="300" /> | <img src="docs/screenshots/catalogo.png" alt="Catálogo con filtros por categoría, marca y talla y rejilla de 16 productos" width="300" /> | <img src="docs/screenshots/producto.png" alt="Ficha de detalle de un producto" width="300" /> |
 
+### 📱 Más capturas
+
+En estas capturas, a 1366×820 y 390×844, las fotos remotas del catálogo se sustituyeron por una ilustración neutra de percha. Los datos del cliente son ficticios. Pulsa una imagen para verla en grande.
+
+| | |
+|:---:|:---:|
+| <a href="docs/screenshots/catalogo-filtrado.png"><img src="docs/screenshots/catalogo-filtrado.png" alt="Catálogo filtrado por Mujer y ordenado por precio, con cinco productos" width="420" /></a><br /><sub>Categoría Mujer ordenada de menor a mayor precio</sub> | <a href="docs/screenshots/carrito-lateral.png"><img src="docs/screenshots/carrito-lateral.png" alt="Panel lateral del carrito con dos prendas y subtotal" width="420" /></a><br /><sub>Carrito lateral con cantidades y subtotal</sub> |
+| <a href="docs/screenshots/favoritos.png"><img src="docs/screenshots/favoritos.png" alt="Página de favoritos con tres prendas" width="420" /></a><br /><sub>Favoritos guardados</sub> | <a href="docs/screenshots/busqueda.png"><img src="docs/screenshots/busqueda.png" alt="Panel de búsqueda con el resultado Camisa de popelín" width="420" /></a><br /><sub>Búsqueda en vivo</sub> |
+| <a href="docs/screenshots/checkout.png"><img src="docs/screenshots/checkout.png" alt="Formulario de envío con datos ficticios y resumen del pedido" width="420" /></a><br /><sub>Checkout con pago simulado</sub> | <a href="docs/screenshots/pedido-confirmado.png"><img src="docs/screenshots/pedido-confirmado.png" alt="Mensaje de pedido confirmado con un número DEMO" width="420" /></a><br /><sub>Confirmación en modo local, con número `DEMO-…`</sub> |
+| <a href="docs/screenshots/movil.png"><img src="docs/screenshots/movil.png" alt="Ficha de producto en pantalla de móvil" width="200" /></a><br /><sub>Ficha de producto en el móvil</sub> |  |
+
 ## ✨ Características
 
 | Característica | Detalle |
@@ -124,6 +135,8 @@ npm run test:api    # integración de la API PHP: 19 pruebas, requieren PHP + My
 
 ## 🚧 Lo que todavía no existe
 
+- La confirmación dice «Te hemos enviado un correo», pero la app **no envía ningún correo**.
+- En modo local el pedido no se guarda: «Mis pedidos» sigue vacío después de confirmar.
 - Pasarela de pagos real: el checkout solo registra el pedido.
 - Panel de administración; el README anterior lo mencionaba como "próximamente".
 - Autenticación, perfil y recuperación de contraseña en la app PHP heredada (la sesión real vive en la API JSON usada por la SPA).
