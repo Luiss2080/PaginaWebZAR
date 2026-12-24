@@ -2,11 +2,13 @@
 
 @theme {
   --color-blanco: #ffffff;
-  --color-tinta: #111111;
-  --color-carbon: #2b2b2b;
-  --color-gris: #f2f2f0;
-  --color-gris-medio: #666664;
-  --color-borde: #dededb;
+  --color-tinta: #141210;
+  --color-carbon: #35302b;
+  --color-gris: #f5f2ed;
+  --color-gris-medio: #67615a;
+  --color-arena: #ddd0bd;
+  --color-vino: #7a2e35;
+  --color-borde: #e0dbd3;
 
   --font-titulo: 'Bodoni Moda', 'Didot', Georgia, serif;
   --font-cuerpo: 'Jost', 'Century Gothic', Helvetica, sans-serif;
