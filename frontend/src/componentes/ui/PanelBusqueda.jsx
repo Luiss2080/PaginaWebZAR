@@ -6,6 +6,8 @@ import { useOverlayAccesible } from '../../servicios/accesibilidad';
 import { buscar } from '../../servicios/api';
 import { formatearPrecio } from '../../utils/formato';
 
+const SUGERENCIAS = ['abrigo', 'vaquero', 'vestido', 'sudadera', 'bolso', 'piel'];
+
 export default function PanelBusqueda() {
   const { abierta, termino, cerrar, cambiarTermino } = useBusqueda();
   const [resultados, setResultados] = useState([]);
@@ -29,7 +31,7 @@ export default function PanelBusqueda() {
         type="button"
         aria-label="Cerrar búsqueda"
         onClick={cerrar}
-        className="absolute inset-0 h-full w-full cursor-default bg-tinta/40"
+        className="absolute inset-0 h-full w-full cursor-default bg-tinta/50"
       />
 
       <div
@@ -43,8 +45,9 @@ export default function PanelBusqueda() {
               type="search"
               value={termino}
               onChange={(evento) => cambiarTermino(evento.target.value)}
-              placeholder="Buscar prendas, categorías o marcas…"
-              className="w-full border-b border-tinta bg-transparent pb-3 text-xl outline-none placeholder:text-gris-medio"
+              placeholder="¿Qué buscas?"
+              aria-label="Buscar prendas"
+              className="w-full border-b border-tinta bg-transparent pb-3 font-titulo text-3xl outline-none sm:text-5xl placeholder:text-gris-medio"
             />
             <button
               type="button"
@@ -58,13 +61,22 @@ export default function PanelBusqueda() {
 
           <div className="mt-8">
             {termino.trim().length < 2 && (
-              <p className="text-sm text-gris-medio">
-                Escribe al menos 2 caracteres para ver resultados.
-              </p>
+              <div className="flex flex-wrap gap-2">
+                {SUGERENCIAS.map((sugerencia) => (
+                  <button
+                    key={sugerencia}
+                    type="button"
+                    onClick={() => cambiarTermino(sugerencia)}
+                    className="opcion"
+                  >
+                    {sugerencia}
+                  </button>
+                ))}
+              </div>
             )}
 
             {termino.trim().length >= 2 && resultados.length === 0 && (
-              <p className="text-sm text-gris-medio">
+              <p className="text-lg">
                 No hay resultados para “{termino}”. Prueba con otra palabra.
               </p>
             )}
@@ -82,12 +94,21 @@ export default function PanelBusqueda() {
                           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                         />
                       </div>
-                      <p className="mt-2 text-sm">{producto.nombre}</p>
-                      <p className="text-sm text-gris-medio">{formatearPrecio(producto.precio)}</p>
+                      <p className="mt-2">{producto.nombre}</p>
+                      <p className="text-gris-medio">{formatearPrecio(producto.precio)}</p>
                     </Link>
                   </li>
                 ))}
               </ul>
+            )}
+            {resultados.length > 0 && (
+              <Link
+                to={`/catalogo?q=${encodeURIComponent(termino.trim())}`}
+                onClick={cerrar}
+                className="boton-secundario mt-8"
+              >
+                Ver todo en el catálogo
+              </Link>
             )}
           </div>
         </div>

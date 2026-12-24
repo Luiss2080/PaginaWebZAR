@@ -4,7 +4,7 @@ import { normalizar } from './texto.js';
 // ese dato y el armador de conjuntos debe funcionar igual con las dos fuentes.
 const REGLAS = [
   ['entera', /vestido|mono|conjunto|pijama|traje/],
-  ['inferior', /pantal|falda|vaqueros?$|jeans|bermuda|leggings/],
+  ['inferior', /pantal|falda|vaqueros?\b|jeans|bermuda|leggings/],
   ['superior', /camis|jersey|sudadera|americana|blazer|cazadora|chaqueta|abrigo|poncho|gabardina|impermeable|blusa/],
 ];
 

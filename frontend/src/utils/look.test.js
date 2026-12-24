@@ -9,6 +9,7 @@ test('zonaDe reconoce cada zona por el nombre', () => {
   assert.equal(de('Vestido camisero vaquero'), 'entera');
   assert.equal(de('Falda plisada midi'), 'inferior');
   assert.equal(de('Pantalón recto'), 'inferior');
+  assert.equal(de('Vaquero de cinco bolsillos'), 'inferior');
   assert.equal(de('Camisa de rayas'), 'superior');
   assert.equal(de('Cazadora vaquera'), 'superior');
   assert.equal(de('Bolso trenzado', 'accesorios'), 'complemento');
