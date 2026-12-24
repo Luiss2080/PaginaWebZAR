@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { useCarrito } from '../../contextos/contextos';
 import { TABLAS } from '../../utils/tallas';
 import { calcularDescuento, formatearPrecio } from '../../utils/formato';
+import { abrirWhatsapp } from '../../utils/whatsapp';
+import LogoWhatsapp from '../atencion/LogoWhatsapp';
 import BotonFavorito from '../ui/BotonFavorito';
 import SelectorCantidad from '../ui/SelectorCantidad';
 import DatosProducto from './DatosProducto';
@@ -101,7 +103,16 @@ export default function CompraProducto({ producto }) {
         <button type="button" onClick={anadir} className="boton-primario flex-1">Añadir al carrito</button>
       </div>
       <p role="alert" className="mt-3 min-h-6">{error}</p>
-      <BotonFavorito producto={producto} conEtiqueta className="min-h-11" />
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
+        <BotonFavorito producto={producto} conEtiqueta className="min-h-11" />
+        <button
+          type="button"
+          onClick={() => abrirWhatsapp(`Hola, quiero consultar por «${producto.nombre}»${talla ? `, talla ${talla}` : ''} (${formatearPrecio(producto.precio)}).`)}
+          className="inline-flex min-h-11 items-center gap-2 underline-offset-4 hover:underline"
+        >
+          <LogoWhatsapp className="h-5 w-5 text-whatsapp" /> Consultar por WhatsApp
+        </button>
+      </div>
 
       <DatosProducto producto={producto} />
 
