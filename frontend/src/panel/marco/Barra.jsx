@@ -32,6 +32,7 @@ export default function Barra({ actual, abrirMenu, abrirBuscador }) {
           <div className="absolute right-0 top-full mt-3 w-72 bg-[color:var(--p-carta)] p-2 shadow-[0_18px_50px_rgb(0_0_0/0.2)]" tabIndex={-1}>
             <p className="px-3 py-2 font-semibold">{total ? 'Por atender' : 'Todo al día'}</p>
             {!total && <p className="px-3 pb-3 text-[color:var(--p-gris)]">No hay nada pendiente.</p>}
+            <Link to={`${raiz}/avisos`} onClick={() => setAvisos(false)} className="p-boton claro fino m-2 !flex">Abrir el centro de avisos</Link>
             {pendientes.map(([clave, texto, consulta]) => (
               <Link key={clave} to={`${raiz}/${clave}${consulta}`} onClick={() => setAvisos(false)} className="flex items-center justify-between gap-3 px-3 py-2.5 hover:bg-[color:var(--p-suave)]">{texto}<span className="p-cuenta">{contadores[clave]}</span></Link>
             ))}
