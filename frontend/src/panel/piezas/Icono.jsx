@@ -37,6 +37,14 @@ const TRAZOS = {
   alerta: 'M12 4l9 16H3zM12 10v4M12 17h.01',
   enlace: 'M8 5H5v14h14v-3M13 5h6v6M19 5l-9 9',
   tienda: 'M4 10v10h16V10M3 10l2-6h14l2 6zM9 20v-6h6v6',
+  menos: 'M5 12h14',
+  recibo: 'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6',
+  balance: 'M4 20h16M6 16l4-5 4 3 5-8M15 6h4v4',
+  tareas: 'M4 6l2 2 3-3M4 13l2 2 3-3M12 7h8M12 14h8M12 20h8M5 20h.01',
+  tablero: 'M4 4h4v16H4zM10 4h4v10h-4zM16 4h4v13h-4z',
+  calendario: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01',
+  candado: 'M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0v3',
+  caja: 'M4 12h16v8H4zM6 12l1-7h7l1 7M10 16h4M9 8h3',
   dinero: 'M4 7h16v11H4zM12 15a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM7 10h.01M17 15h.01',
 };
 

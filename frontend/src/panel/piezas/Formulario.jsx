@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { usePanel } from '../contexto';
+import Interruptor from './Interruptor';
 
 /** Formulario dirigido por la lista de campos. Los errores del servidor se muestran junto a su campo. */
 export default function Formulario({ campos, inicial, guardar, cancelar, boton = 'Guardar' }) {
@@ -54,13 +55,7 @@ function Control({ campo, valor, error, poner }) {
   const { opciones } = usePanel();
   const comun = { id: `campo-${campo.clave}`, className: 'p-campo', value: valor, 'aria-invalid': Boolean(error), 'aria-describedby': error ? `error-${campo.clave}` : undefined, onChange: (e) => poner(e.target.value) };
   if (campo.tipo === 'si') {
-    return (
-      <label className="flex min-h-[42px] cursor-pointer items-center gap-3 md:mt-7">
-        <input id={comun.id} type="checkbox" role="switch" checked={valor} onChange={(e) => poner(e.target.checked)} className="peer sr-only" />
-        <span aria-hidden="true" className="relative h-6 w-11 flex-none rounded-full bg-[color:var(--p-borde)] transition-colors after:absolute after:left-[3px] after:top-[3px] after:h-[18px] after:w-[18px] after:rounded-full after:bg-white after:transition-transform peer-checked:bg-[color:var(--p-acento)] peer-checked:after:translate-x-5 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2" />
-        <span className="font-medium">{campo.titulo}</span>
-      </label>
-    );
+    return <div className="md:mt-7"><Interruptor id={comun.id} valor={valor} poner={poner}>{campo.titulo}</Interruptor></div>;
   }
   if (campo.tipo === 'largo') return <textarea rows={5} {...comun} />;
   if (campo.tipo === 'lista') {

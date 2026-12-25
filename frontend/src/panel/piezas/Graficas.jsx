@@ -72,6 +72,29 @@ export function Barras({ filas, clave, formato }) {
   );
 }
 
+/** Dos series por grupo, con lectura al pasar el cursor o enfocar. La tabla de la página lleva todas las cifras. */
+export function Columnas({ grupos, series, formato }) {
+  const [activo, setActivo] = useState(null);
+  const techo = tope(Math.max(...grupos.flatMap((g) => g.valores)));
+  const grupo = activo === null ? null : grupos[activo];
+  return (
+    <div>
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+        <ul className="flex gap-5">{series.map(([nombre, color]) => <li key={nombre} className="flex items-center gap-2"><i className="h-3 w-3" style={{ background: color }} />{nombre}</li>)}</ul>
+        <p role="status" className="min-h-[1.5em] text-[color:var(--p-gris)]">{grupo ? <><b className="font-semibold text-[color:var(--p-tinta)] first-letter:uppercase">{grupo.nombre}</b>: {series.map(([nombre], i) => `${nombre.toLowerCase()} ${formato(grupo.valores[i])}`).join(', ')}</> : `Tope del gráfico: ${formato(techo)}`}</p>
+      </div>
+      <div className="p-columnas" onPointerLeave={() => setActivo(null)}>
+        {grupos.map((g, i) => (
+          <button key={g.clave} type="button" aria-label={`${g.nombre}: ${series.map(([nombre], n) => `${nombre} ${formato(g.valores[n])}`).join(', ')}`} onPointerEnter={() => setActivo(i)} onFocus={() => setActivo(i)} onBlur={() => setActivo(null)}>
+            <span>{g.valores.map((v, n) => <i key={series[n][0]} style={{ height: `${(v / techo) * 100}%`, background: series[n][1], animationDelay: `${i * 35}ms` }} />)}</span>
+            {g.corto}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 /** Reparto por estado. La leyenda lleva nombre y cifra: el color nunca va solo. */
 export function Dona({ partes, centro, alElegir }) {
   const total = partes.reduce((suma, p) => suma + p.cantidad, 0);
