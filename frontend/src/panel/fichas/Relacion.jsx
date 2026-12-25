@@ -1,6 +1,9 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { pares } from '../campos';
 import { usePanel } from '../contexto';
+import { ETIQUETAS } from '../modulos';
+import { Enlaces } from './Operacion';
 import { dinero, fecha } from '../formato';
 import { Insignia, Valor } from '../piezas/Basicas';
 
@@ -14,11 +17,18 @@ export function TablaPedidos({ pedidos, vacio, ruta = 'pedidos' }) {
   );
 }
 
-export function FichaCliente({ registro, relacionados: { pedidos, resenas } }) {
+export function FichaCliente({ registro, relacionados: { pedidos, resenas, apartados }, accion }) {
   const { raiz } = usePanel();
+  const anotar = (cambio, aviso) => accion('nota', { nota_interna: registro.nota_interna, etiqueta: registro.etiqueta, ...cambio }, aviso);
   return (
     <>
       <section className="p-carta overflow-x-auto"><h2 className="mb-4">Pedidos</h2><TablaPedidos pedidos={pedidos} vacio="Todavía no ha comprado." /></section>
+      {apartados.length > 0 && <Enlaces titulo="Apartados sin entregar" clave="apartados" filas={apartados} texto="numero" importe="total" debajo={(a) => `Límite: ${fecha(a.vence)}`} />}
+      <section className="p-carta">
+        <h2 className="mb-4">Cómo atenderle</h2>
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Etiqueta">{[['', 'Sin etiqueta'], ...pares(ETIQUETAS)].map(([clave, texto]) => <button key={clave} type="button" className="p-pestana !bg-[color:var(--p-suave)] aria-pressed:!bg-[color:var(--p-marca)]" aria-pressed={(registro.etiqueta ?? '') === clave} onClick={() => anotar({ etiqueta: clave }, 'Etiqueta guardada')}>{texto}</button>)}</div>
+        <Nota key={registro.nota_interna} titulo="Nota interna" ayuda="Tallas, gustos o acuerdos. Solo la ve el equipo." inicial={registro.nota_interna} guardar={(nota_interna) => anotar({ nota_interna }, 'Nota guardada')} />
+      </section>
       <section className="p-carta">
         <h2 className="mb-4">Opiniones</h2>
         {!resenas?.length ? <p className="text-[color:var(--p-gris)]">No ha escrito reseñas.</p> : <ul className="grid gap-3">{resenas.map((r) => <li key={r.id} className="flex flex-wrap items-center gap-3"><Link className="font-semibold hover:underline" to={`${raiz}/resenas/${r.id}`}>{r.prenda}</Link><Valor tipo="nota" valor={r.nota} /><Insignia estado={r.estado} /></li>)}</ul>}
