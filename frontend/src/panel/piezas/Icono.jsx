@@ -45,6 +45,9 @@ const TRAZOS = {
   calendario: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01',
   candado: 'M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0v3',
   caja: 'M4 12h16v8H4zM6 12l1-7h7l1 7M10 16h4M9 8h3',
+  libro: 'M5 4h13v16H7a2 2 0 0 1-2-2zM5 18a2 2 0 0 1 2-2h11M9 8h5',
+  documento: 'M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6',
+  proveedor: 'M4 20V9l8-5 8 5v11M9 20v-7h6v7M9 9.5h6',
   dinero: 'M4 7h16v11H4zM12 15a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM7 10h.01M17 15h.01',
 };
 
