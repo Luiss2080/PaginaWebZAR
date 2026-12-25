@@ -1,19 +1,19 @@
 import { useState } from 'react';
 import { fecha, tope } from '../formato';
 
-const ANCHO = 760;
-const ALTO = 250;
+const ALTO = 330;
 const PIE = 28;
 const MARGEN = 62;
 
 /** Área de una sola serie con lectura al pasar el cursor o con las flechas del teclado. */
 export function Area({ puntos, clave, formato, titulo }) {
   const [activo, setActivo] = useState(null);
+  const [ANCHO] = useState(() => (window.innerWidth < 700 ? 430 : 760));
   const techo = tope(Math.max(...puntos.map((p) => Number(p[clave]))));
   const x = (i) => MARGEN + (i * (ANCHO - MARGEN - 12)) / Math.max(1, puntos.length - 1);
   const y = (v) => 14 + (1 - v / techo) * (ALTO - PIE - 14);
   const linea = puntos.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(p[clave]).toFixed(1)}`).join('');
-  const paso = Math.max(1, Math.ceil(puntos.length / 6));
+  const paso = Math.max(1, Math.ceil(puntos.length / (ANCHO < 700 ? 4 : 6)));
   const mover = (evento) => {
     const caja = evento.currentTarget.getBoundingClientRect();
     const px = ((evento.clientX - caja.left) / caja.width) * ANCHO;
