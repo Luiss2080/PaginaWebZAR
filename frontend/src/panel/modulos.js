@@ -1,10 +1,13 @@
 // Qué muestra y qué edita cada módulo. Las claves coinciden con las de la API del panel.
 import { ESTADO, FECHA, pares } from './campos';
 import { gestion } from './gestion';
+import { caja } from './modulosCaja';
+import { operacion } from './operacion';
 
 export const PAGOS = { pending: 'Por cobrar', paid: 'Pagado', failed: 'Rechazado', refunded: 'Devuelto' };
 export const PAGO_MOSTRADOR = { efectivo: 'Efectivo', tarjeta: 'Tarjeta', bizum: 'Bizum' };
 export const METODOS = { paypal: 'PayPal', 'contra-reembolso': 'Contra reembolso', ...PAGO_MOSTRADOR };
+export const ETIQUETAS = { preferente: 'Preferente', mayorista: 'Compra por cantidad', atencion: 'Atender con cuidado' };
 const CANALES = { web: 'Web', mostrador: 'Mostrador' };
 const TIPOS_CUPON = { percent: 'Porcentaje', amount: 'Importe fijo', shipping: 'Envío gratis' };
 const ROLES = { admin: 'Administración', manager: 'Encargado' };
@@ -14,7 +17,7 @@ const VIGENCIA = [
 ];
 
 export const modulos = {
-  ...gestion,
+  ...gestion, ...caja, ...operacion,
   pedidos: {
     titulo: 'Pedidos', singular: 'pedido', detalle: 'Ventas, pagos y entregas', icono: 'bolsa', grupo: 'Ventas', nombre: 'numero',
     encabezado: ['Pedidos de la', 'tienda'], subtitulo: 'Prepara, envía y cobra cada compra desde su ficha.', busca: 'Número, cliente, correo o dirección',
@@ -75,9 +78,10 @@ export const modulos = {
     campos: [{ clave: 'nombre', titulo: 'Nombre', obligatorio: true, maximo: 100 }], vacio: 'Agrega la primera marca.',
   },
   clientes: {
-    titulo: 'Clientes', soloVer: true, singular: 'cliente', detalle: 'Compradores y su historial', icono: 'personas', grupo: 'Relación', nombre: 'nombre', persona: true, debajo: 'correo',
-    encabezado: ['Clientes y su', 'historial'], subtitulo: 'Quién compra, cuánto y cada cuánto.', busca: 'Nombre, correo o teléfono', estados: ['frecuente', 'comprador', 'sin_compras', 'bloqueado'], orden: ['fecha', 'desc'], porFecha: true,
+    titulo: 'Clientes', singular: 'cliente', detalle: 'Compradores y su historial', icono: 'personas', grupo: 'Relación', nombre: 'nombre', persona: true, debajo: 'correo',
+    encabezado: ['Clientes y su', 'historial'], subtitulo: 'Quién compra, cuánto y cada cuánto.', busca: 'Nombre, correo o teléfono', estados: ['frecuente', 'comprador', 'sin_compras', 'bloqueado'], orden: ['fecha', 'desc'], porFecha: true, filtros: [{ clave: 'etiqueta', titulo: 'Etiqueta', opciones: pares(ETIQUETAS) }],
     columnas: [{ clave: 'nombre', titulo: 'Cliente', orden: 'nombre' }, { clave: 'telefono', titulo: 'Teléfono' }, { clave: 'pedidos', titulo: 'Pedidos', tipo: 'numero', orden: 'pedidos' }, { clave: 'gastado', titulo: 'Comprado', tipo: 'dinero', orden: 'gastado' }, ESTADO, { ...FECHA, titulo: 'Desde', tipo: 'fecha' }],
+    datos: [{ clave: 'correo', titulo: 'Correo' }, { clave: 'telefono', titulo: 'Teléfono' }, { clave: 'etiqueta', titulo: 'Etiqueta', textos: ETIQUETAS }, { clave: 'pedidos', titulo: 'Pedidos', tipo: 'numero' }, { clave: 'gastado', titulo: 'Comprado', tipo: 'dinero' }, { ...FECHA, titulo: 'Desde', tipo: 'fecha' }],
     campos: [{ clave: 'nombres', titulo: 'Nombres', obligatorio: true }, { clave: 'apellidos', titulo: 'Apellidos' }, { clave: 'telefono', titulo: 'Teléfono', maximo: 20 }, { clave: 'activo', titulo: 'Puede comprar', tipo: 'si', defecto: true }],
     vacio: 'Las cuentas se crean desde la tienda.',
   },
@@ -122,12 +126,13 @@ export const modulos = {
   auditoria: {
     titulo: 'Auditoría', singular: 'registro', detalle: 'Quién hizo qué y cuándo', icono: 'registro', grupo: 'Administración', nombre: 'persona', persona: true, solo: 'admin',
     encabezado: ['Registro de', 'actividad'], subtitulo: 'Todo cambio del panel queda aquí y no se puede borrar.', busca: 'Persona, acción o detalle', estados: ['altas', 'cambios', 'bajas', 'ingresos'], orden: ['fecha', 'desc'], porFecha: true,
-    filtros: [{ clave: 'entidad', titulo: 'Módulo', opciones: ['pedidos', 'devoluciones', 'prendas', 'inventario', 'cupones', 'resenas', 'mensajes', 'gastos', 'balance', 'tareas', 'comunicados', 'equipo', 'permisos', 'ajustes'].map((c) => [c, c === 'resenas' ? 'reseñas' : c]) }],
+    filtros: [{ clave: 'entidad', titulo: 'Módulo', opciones: ['pedidos', 'apartados', 'caja', 'devoluciones', 'prendas', 'inventario', 'compras', 'proveedores', 'clientes', 'cupones', 'resenas', 'mensajes', 'movimientos', 'gastos', 'balance', 'tareas', 'reuniones', 'incidencias', 'documentos', 'comunicados', 'equipo', 'permisos', 'ajustes'].map((c) => [c, c === 'resenas' ? 'reseñas' : c]) }],
     columnas: [{ clave: 'persona', titulo: 'Persona', orden: 'persona' }, { clave: 'accion', titulo: 'Acción', textos: {} }, { clave: 'entidad', titulo: 'Módulo' }, { clave: 'detalle', titulo: 'Detalle', tipo: 'largo' }, ESTADO, FECHA], vacio: 'Los cambios aparecerán aquí.',
   },
 };
 
-export const acciones = { crear: 'Creado', editar: 'Editado', eliminar: 'Eliminado', ocultar: 'Ocultada', estado: 'Cambio de estado', pago: 'Cambio de pago', ajustar: 'Movimiento de existencias', responder: 'Respuesta', nota: 'Nota interna', pagar: 'Pago registrado', repetir: 'Repetido', cerrar: 'Mes cerrado', reabrir: 'Mes reabierto', vender: 'Venta en mostrador', ingreso: 'Ingreso', ingreso_fallido: 'Ingreso rechazado' };
+export const acciones = { crear: 'Creado', editar: 'Editado', eliminar: 'Eliminado', ocultar: 'Ocultada', estado: 'Cambio de estado', pago: 'Cambio de pago', ajustar: 'Movimiento de existencias', responder: 'Respuesta', nota: 'Nota interna', pagar: 'Pago registrado', repetir: 'Repetido', cerrar: 'Cierre', reabrir: 'Mes reabierto', vender: 'Venta en mostrador',
+  mover: 'Movimiento de caja', abonar: 'Abono', entregar: 'Entregado', anular: 'Anulado', prorrogar: 'Nueva fecha límite', linea: 'Prenda añadida', quitar: 'Prenda quitada', renovar: 'Renovado', comentar: 'Seguimiento', asistencia: 'Asistencia', acuerdo: 'Acuerdo', cancelar: 'Suspendida', desbloquear: 'Acceso desbloqueado', ingreso: 'Ingreso', ingreso_fallido: 'Ingreso rechazado' };
 modulos.auditoria.columnas[1].textos = acciones;
 
 export const estados = {
@@ -138,5 +143,8 @@ export const estados = {
   activa: ['Activa', 'ok'], pausada: ['Pausada', ''], activo: ['Activo', 'ok'], inactivo: ['Inactivo', 'mal'], pausado: ['Pausado', ''], programado: ['Programado', 'curso'], vencido: ['Vencido', 'mal'], retirado: ['Dado de baja', ''],
   en_uso: ['Con prendas', 'ok'], sin_prendas: ['Sin prendas', ''], frecuente: ['Frecuente', 'ok'], comprador: ['Una compra', 'curso'], sin_compras: ['Sin compras', ''], bloqueado: ['Bloqueado', 'mal'],
   por_pagar: ['Por pagar', 'espera'], pagado: ['Pagado', 'ok'], pendiente: ['Pendiente', 'espera'], en_curso: ['En curso', 'curso'], hecha: ['Hecha', 'ok'], fijado: ['Fijado', 'otro'], publicado: ['Publicado', 'ok'],
+  abierta: ['Abierta', 'espera'], cerrada: ['Cerrada', 'ok'], apartado: ['Apartado', 'curso'], listo: ['Listo para entregar', 'ok'], entregado: ['Entregado', 'ok'], cancelado: ['Anulado', 'mal'], vigente: ['Vigente', 'ok'], anulado: ['Anulado', 'mal'], por_vencer: ['Por vencer', 'espera'], sin_vencimiento: ['Sin vencimiento', ''],
+  borrador: ['Borrador', ''], pedida: ['Pedida', 'espera'], recibida: ['Recibida', 'ok'], cancelada: ['Cancelada', 'mal'], resuelta: ['Resuelta', 'ok'], descartada: ['Descartada', ''],
+  programada: ['Programada', 'curso'], realizada: ['Realizada', 'ok'], suspendida: ['Suspendida', 'mal'], ingreso: ['Ingreso', 'ok'], egreso: ['Egreso', 'espera'],
   altas: ['Alta', 'ok'], cambios: ['Cambio', 'curso'], bajas: ['Baja', 'mal'], ingresos: ['Ingreso', ''],
 };

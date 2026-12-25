@@ -2,7 +2,11 @@ import { pedirPanel } from '../servicios/api';
 import { acciones, estados, modulos } from './modulos';
 import { fichas } from './fichas';
 import { prepararPaso } from './fichas/pasosPedido';
-import { PRIORIDADES } from './gestion';
+import { PRIORIDADES, RUBROS } from './gestion';
+import { tableroCompras, tableroIncidencias } from './operacion';
+
+const HORAS = Object.fromEntries(Array.from({ length: 24 }, (_, h) => [h, `${String(h).padStart(2, '0')}:00`]));
+const SEMANA = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
 
 export const configuracion = {
   raiz: '/panel',
@@ -16,10 +20,10 @@ export const configuracion = {
   paginas: {
     inicio: { titulo: 'Inicio', detalle: 'Cómo va la tienda', icono: 'inicio' },
     avisos: { titulo: 'Avisos', detalle: 'Lo que espera respuesta', icono: 'campana' },
-    agenda: { titulo: 'Agenda', detalle: 'Vencimientos del mes', icono: 'calendario', soloVer: true },
+    agenda: { titulo: 'Agenda', detalle: 'Reuniones y vencimientos', icono: 'calendario', soloVer: true },
     informes: { titulo: 'Informes', detalle: 'Ventas, prendas y clientes', icono: 'grafico', soloVer: true },
     mostrador: { titulo: 'Mostrador', detalle: 'Vender en la tienda', icono: 'caja' },
-    tablero: { titulo: 'Tablero', detalle: 'El trabajo por etapas', icono: 'tablero', con: ['pedidos', 'tareas'] },
+    tablero: { titulo: 'Tablero', detalle: 'El trabajo por etapas', icono: 'tablero', con: ['pedidos', 'compras', 'tareas', 'incidencias'] },
     balance: { titulo: 'Balance', detalle: 'Resultado y cierre del mes', icono: 'balance', solo: 'admin' },
     permisos: { titulo: 'Permisos', detalle: 'Qué ve cada rol', icono: 'candado', solo: 'admin' },
     ajustes: { titulo: 'Ajustes', detalle: 'Datos y reglas de la tienda', icono: 'ajustes', solo: 'admin' },
@@ -27,18 +31,20 @@ export const configuracion = {
   },
   secciones: [
     { titulo: 'General', detalle: 'Resumen e informes', icono: 'inicio', items: ['inicio', 'avisos', 'agenda', 'informes'] },
-    { titulo: 'Ventas', detalle: 'Pedidos y entregas', icono: 'bolsa', items: ['mostrador', 'tablero', 'pedidos', 'devoluciones', 'zonas'] },
+    { titulo: 'Ventas', detalle: 'Pedidos y entregas', icono: 'bolsa', items: ['mostrador', 'tablero', 'pedidos', 'apartados', 'devoluciones', 'zonas'] },
     { titulo: 'Catálogo', detalle: 'Prendas y existencias', icono: 'prenda', items: ['prendas', 'inventario', 'categorias', 'marcas'] },
+    { titulo: 'Abastecimiento', detalle: 'Compras y proveedores', icono: 'proveedor', items: ['compras', 'proveedores'] },
     { titulo: 'Relación', detalle: 'Clientes y opiniones', icono: 'personas', items: ['clientes', 'resenas', 'mensajes', 'suscriptores'] },
     { titulo: 'Promoción', detalle: 'Cupones y anuncios', icono: 'cupon', items: ['cupones', 'anuncios'] },
-    { titulo: 'Dinero', detalle: 'Gastos y resultado', icono: 'dinero', items: ['gastos', 'balance'] },
-    { titulo: 'Organización', detalle: 'Trabajo del equipo', icono: 'tareas', items: ['tareas', 'comunicados'] },
+    { titulo: 'Dinero', detalle: 'Caja, libro y resultado', icono: 'dinero', items: ['caja', 'libro', 'movimientos', 'gastos', 'balance'] },
+    { titulo: 'Organización', detalle: 'Trabajo del equipo', icono: 'tareas', items: ['tareas', 'reuniones', 'incidencias', 'documentos', 'comunicados'] },
     { titulo: 'Administración', detalle: 'Equipo y ajustes', icono: 'ajustes', items: ['equipo', 'permisos', 'auditoria', 'ajustes'] },
   ],
-  avisosDe: [['pedidos', 'Pedidos por preparar', '?estado=pending'], ['devoluciones', 'Devoluciones por responder', '?estado=requested'], ['resenas', 'Reseñas por aprobar', '?estado=pending'], ['mensajes', 'Mensajes sin leer', '?estado=new'], ['inventario', 'Variantes por agotarse', '?estado=baja'], ['gastos', 'Gastos vencidos', '?estado=vencido'], ['tareas', 'Tareas pendientes', '?estado=pendiente']],
-  buscarEn: [['pedidos', 'pedidos', 'bolsa'], ['prendas', 'prendas', 'prenda'], ['clientes', 'clientes', 'personas']],
+  avisosDe: [['pedidos', 'Pedidos por preparar', '?estado=pending'], ['devoluciones', 'Devoluciones por responder', '?estado=requested'], ['resenas', 'Reseñas por aprobar', '?estado=pending'], ['mensajes', 'Mensajes sin leer', '?estado=new'], ['inventario', 'Variantes por agotarse', '?estado=baja'], ['gastos', 'Gastos vencidos', '?estado=vencido'], ['tareas', 'Tareas pendientes', '?estado=pendiente'],
+    ['apartados', 'Apartados vencidos', '?estado=vencido'], ['compras', 'Compras por recibir', '?estado=pedida'], ['documentos', 'Documentos por vencer', '?orden=vence&sentido=asc'], ['incidencias', 'Incidencias abiertas', '?estado=abierta']],
+  buscarEn: [['pedidos', 'pedidos', 'bolsa'], ['prendas', 'prendas', 'prenda'], ['clientes', 'clientes', 'personas'], ['apartados', 'apartados', 'etiqueta'], ['proveedores', 'proveedores', 'proveedor']],
   accesoRapido: { texto: 'Vender', ruta: 'mostrador' },
-  accesos: ['mostrador', 'tablero', 'inventario', 'gastos'],
+  accesos: ['mostrador', 'caja', 'apartados', 'inventario'],
   tablero: {
     pedidos: {
       etapas: ['pending', 'processing', 'shipped', 'delivered'], consulta: 'orden=fecha&sentido=desc', preparar: prepararPaso,
@@ -48,6 +54,7 @@ export const configuracion = {
       etapas: ['pendiente', 'en_curso', 'hecha'], consulta: 'orden=vence&sentido=asc',
       tarjeta: { titulo: 'titulo', datos: [{ clave: 'responsable', titulo: 'Responsable' }, { clave: 'vence', titulo: 'Vence', tipo: 'fecha' }, { clave: 'prioridad', titulo: 'Prioridad', textos: Object.fromEntries(Object.entries(PRIORIDADES).map(([k, v]) => [k, `Prioridad ${v.toLowerCase()}`])) }] },
     },
+    compras: tableroCompras, incidencias: tableroIncidencias,
   },
   coloresPedido: { pending: '#c07a10', processing: '#2a5f9e', shipped: '#e28a5e', delivered: '#1f8a6f', cancelled: '#a02a3c' },
   informes: {
@@ -60,6 +67,10 @@ export const configuracion = {
     pagos: { titulo: 'Métodos de pago', detalle: 'Cómo prefieren pagar', nombre: 'Método', unidades: 'Pedidos', icono: 'dinero' },
     cupones: { titulo: 'Uso de cupones', detalle: 'Descuento entregado por código', nombre: 'Cupón', unidades: 'Pedidos', importe: 'Descuento', icono: 'cupon' },
     inventario: { titulo: 'Valor del inventario', detalle: 'Existencias actuales a precio de venta', nombre: 'Prenda', importe: 'Valor', icono: 'tienda', fijo: true },
+    horas: { titulo: 'Ventas por hora', detalle: 'En qué momento del día se vende', nombre: 'Hora', unidades: 'Pedidos', icono: 'registro', textos: HORAS },
+    semana: { titulo: 'Ventas por día de la semana', detalle: 'Qué días conviene reforzar', nombre: 'Día', unidades: 'Pedidos', icono: 'calendario', textos: SEMANA },
+    compras: { titulo: 'Compras por proveedor', detalle: 'A quién le compras más', nombre: 'Proveedor', unidades: 'Prendas', icono: 'proveedor' },
+    gastos: { titulo: 'Gastos por rubro', detalle: 'En qué se fue el dinero', nombre: 'Rubro', unidades: 'Pagos', icono: 'recibo', textos: RUBROS },
   },
   ajustes: [
     { clave: 'tienda_nombre', titulo: 'Nombre de la tienda', obligatorio: true },
