@@ -49,6 +49,14 @@ export default function Dia({ dia, recargar }) {
           <ul className="grid gap-3">{dia.comunicados.map((n) => <li key={n.id}><Link to={`${raiz}/comunicados/${n.id}`} className="block hover:underline"><b className="font-semibold">{n.titulo}</b></Link><p className="line-clamp-2">{n.texto}</p><small className="text-[color:var(--p-gris)]">{n.persona}, {fecha(n.fecha)}</small></li>)}</ul>
         </section>
       )}
+      {(dia.reunion || !modulos.caja.oculto) && (
+        <section className="p-carta grid content-start gap-4">
+          {!modulos.caja.oculto && (
+            <div><h2 className="mb-2">Caja</h2><p className="mb-2">{dia.caja ? `Abierta por ${dia.caja.persona}` : 'Está cerrada: el efectivo de hoy no se está contando.'}</p><Link className="underline underline-offset-4" to={`${raiz}/caja/${dia.caja ? dia.caja.id : 'nuevo'}`}>{dia.caja ? 'Ver el turno' : 'Abrir la caja'}</Link></div>
+          )}
+          {dia.reunion && <div><h2 className="mb-2">Próxima reunión</h2><Link className="font-semibold hover:underline" to={`${raiz}/reuniones/${dia.reunion.id}`}>{dia.reunion.titulo}</Link><p className="text-[color:var(--p-gris)]">{fecha(dia.reunion.dia)} a las {dia.reunion.hora}{dia.reunion.lugar && `, ${dia.reunion.lugar}`}</p></div>}
+        </section>
+      )}
     </div>
   );
 }
