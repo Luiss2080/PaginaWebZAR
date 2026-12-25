@@ -4,6 +4,10 @@ import { useSeo } from '../utils/seo';
 import { tituloPagina } from '../datos/tienda';
 import { zonaDe } from '../utils/look';
 import Breadcrumbs from '../componentes/ui/Breadcrumbs';
+import Galeria from '../componentes/producto/Galeria';
+import Resenas from '../componentes/producto/Resenas';
+import Vistas from '../componentes/producto/Vistas';
+import Aparecer from '../componentes/ui/Aparecer';
 import CompraProducto from '../componentes/producto/CompraProducto';
 import ProductoCard from '../componentes/ui/ProductoCard';
 import NoEncontrado from './NoEncontrado';
@@ -44,16 +48,7 @@ export default function DetalleProducto() {
       />
 
       <div className="grid gap-10 lg:grid-cols-[1.45fr_1fr] lg:gap-16 xl:gap-24">
-        <div className="-mx-5 flex snap-x snap-mandatory gap-2 overflow-x-auto [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-3">
-          {producto.imagenes.map((imagen, indice) => (
-            <img
-              key={imagen}
-              src={imagen}
-              alt={indice === 0 ? producto.nombre : `Detalle de ${producto.nombre.toLowerCase()}`}
-              className="aspect-[3/4] w-[88%] flex-none snap-center bg-gris object-cover sm:w-full"
-            />
-          ))}
-        </div>
+        <Galeria imagenes={producto.imagenes} nombre={producto.nombre} />
         <CompraProducto key={producto.id} producto={producto} />
       </div>
 
@@ -61,10 +56,12 @@ export default function DetalleProducto() {
         <section className="pt-24 lg:pt-36">
           <h2 className="titulo-seccion">Llévalo con</h2>
           <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-4 lg:gap-x-6">
-            {combinan.map((item) => <ProductoCard key={item.id} producto={item} />)}
+            {combinan.map((item, i) => <Aparecer key={item.id} orden={i}><ProductoCard producto={item} /></Aparecer>)}
           </div>
         </section>
       )}
+      <Resenas key={producto.id} productoId={producto.id} />
+      <Vistas actual={producto.id} productos={productos} />
     </div>
   );
 }

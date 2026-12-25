@@ -1,5 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useCarrito } from '../../contextos/contextos';
+import { apiActiva, obtenerExistencias } from '../../servicios/api';
+import { unidades } from '../../utils/pedido';
 import { TABLAS } from '../../utils/tallas';
 import { calcularDescuento, formatearPrecio } from '../../utils/formato';
 import { abrirWhatsapp } from '../../utils/whatsapp';
@@ -7,6 +9,7 @@ import LogoWhatsapp from '../atencion/LogoWhatsapp';
 import BotonFavorito from '../ui/BotonFavorito';
 import SelectorCantidad from '../ui/SelectorCantidad';
 import DatosProducto from './DatosProducto';
+import { BotonComparar } from './Comparador';
 import ModalTalla from './ModalTalla';
 
 export default function CompraProducto({ producto }) {
@@ -17,6 +20,16 @@ export default function CompraProducto({ producto }) {
   const [cantidad, setCantidad] = useState(1);
   const [error, setError] = useState('');
   const [modal, setModal] = useState(false);
+  const [existencias, setExistencias] = useState(null);
+  const quedan = talla ? unidades(existencias, talla, color) : null;
+
+  useEffect(() => {
+    if (!apiActiva) return undefined;
+    let activo = true;
+    obtenerExistencias(producto.id).then((datos) => activo && setExistencias(datos)).catch(() => {});
+    return () => { activo = false; };
+  }, [producto.id]);
+
   const descuento = calcularDescuento(producto.precio, producto.precioAnterior);
   // El buscador solo ayuda si la prenda usa las tallas de la tabla (no números de calzado o vaquero).
   const tabla = TABLAS[producto.categoria];
@@ -32,7 +45,11 @@ export default function CompraProducto({ producto }) {
       setError('Elige una talla para añadirla al carrito.');
       return;
     }
-    agregar(producto, { talla, color, cantidad });
+    if (quedan === 0) {
+      setError('Esa talla está agotada en este color.');
+      return;
+    }
+    agregar(producto, { talla, color, cantidad: Math.min(cantidad, quedan ?? cantidad) });
   };
 
   return (
@@ -89,7 +106,8 @@ export default function CompraProducto({ producto }) {
                 type="button"
                 onClick={() => elegirTalla(opcion)}
                 aria-pressed={talla === opcion}
-                className="opcion min-w-0 px-1"
+                className={`opcion min-w-0 px-1 ${unidades(existencias, opcion, color) === 0 ? 'line-through opacity-45' : ''}`}
+                aria-label={unidades(existencias, opcion, color) === 0 ? `${opcion}, agotada` : opcion}
               >
                 {opcion}
               </button>
@@ -99,12 +117,13 @@ export default function CompraProducto({ producto }) {
       )}
 
       <div className="mt-8 flex gap-3">
-        <SelectorCantidad valor={cantidad} onCambiar={setCantidad} max={10} />
-        <button type="button" onClick={anadir} className="boton-primario flex-1">Añadir al carrito</button>
+        <SelectorCantidad valor={cantidad} onCambiar={setCantidad} max={Math.max(1, Math.min(10, quedan ?? 10))} />
+        <button type="button" onClick={anadir} disabled={quedan === 0} className="boton-primario flex-1 disabled:cursor-not-allowed disabled:opacity-45">{quedan === 0 ? 'Agotada' : 'Añadir al carrito'}</button>
       </div>
-      <p role="alert" className="mt-3 min-h-6">{error}</p>
+      <p role="alert" className="mt-3 min-h-6">{error || (quedan > 0 && quedan <= 4 ? `Quedan ${quedan} en talla ${talla}.` : '')}</p>
       <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
         <BotonFavorito producto={producto} conEtiqueta className="min-h-11" />
+        <BotonComparar id={producto.id} />
         <button
           type="button"
           onClick={() => abrirWhatsapp(`Hola, quiero consultar por «${producto.nombre}»${talla ? `, talla ${talla}` : ''} (${formatearPrecio(producto.precio)}).`)}
