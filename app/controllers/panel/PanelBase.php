@@ -36,7 +36,7 @@ abstract class PanelBase {
     /** MySQL entrega los decimales como texto: se convierten para que el panel pueda sumarlos. */
     private function numeros(array $fila): array {
         foreach ($fila as $clave => $valor) {
-            if (is_string($valor) && preg_match('/^(total|precio|precio_oferta|importe|costo|valor|minimo|gratis_desde|gastado|subtotal|envio|descuento|unidades|prendas|stock)$/', $clave) && is_numeric($valor)) {
+            if (is_string($valor) && preg_match('/^(total|precio|precio_oferta|importe|costo|valor|minimo|gratis_desde|gastado|subtotal|envio|descuento|unidades|prendas|stock|fondo|ventas|abonos|entradas|retiros|esperado|contado|diferencia|abonado|saldo|pagado|debe)$/', $clave) && is_numeric($valor)) {
                 $fila[$clave] = $valor + 0;
             }
         }
