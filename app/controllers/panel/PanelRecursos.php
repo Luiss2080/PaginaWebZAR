@@ -45,7 +45,7 @@ final class PanelRecursos {
             'prendas' => [
                 'tabla' => 'products', 'nombre' => 'prenda',
                 'desde' => 'products t LEFT JOIN categories c ON c.id = t.category_id LEFT JOIN brands b ON b.id = t.brand_id',
-                'select' => 't.id, t.name AS nombre, t.sku, t.description AS descripcion, t.price AS precio, t.sale_price AS precio_oferta,
+                'select' => 't.id, t.name AS nombre, t.sku, t.description AS descripcion, t.composition AS composicion, t.price AS precio, t.sale_price AS precio_oferta,
                     t.category_id AS categoria_id, c.name AS categoria, t.brand_id AS marca_id, b.name AS marca, t.is_featured AS destacada,
                     t.is_new AS novedad, t.is_active AS visible, t.created_at AS fecha, ' . sprintf(self::FOTO, 't.id') . ' AS imagen,
                     (SELECT COALESCE(SUM(v.stock), 0) FROM product_variants v WHERE v.product_id = t.id) AS stock',
@@ -54,7 +54,7 @@ final class PanelRecursos {
                 'buscar' => ['t.name', 't.sku', 'c.name', 'b.name'], 'filtros' => ['categoria' => 't.category_id', 'marca' => 't.brand_id'],
                 'fecha' => 't.created_at', 'orden' => ['fecha' => 't.id', 'nombre' => 't.name', 'precio' => 't.price', 'stock' => 'stock'],
                 'borrar' => 'ocultar', 'slug' => true,
-                'campos' => ['nombre' => ['name', 'texto', true, 255], 'sku' => ['sku', 'texto', false, 50], 'descripcion' => ['description', 'largo', false],
+                'campos' => ['nombre' => ['name', 'texto', true, 255], 'sku' => ['sku', 'texto', false, 50], 'descripcion' => ['description', 'largo', false], 'composicion' => ['composition', 'texto', false, 255],
                     'precio' => ['price', 'decimal', true], 'precio_oferta' => ['sale_price', 'decimal', false],
                     'categoria_id' => ['category_id', 'ref', true, 'categories'], 'marca_id' => ['brand_id', 'ref', false, 'brands'],
                     'destacada' => ['is_featured', 'si', false], 'novedad' => ['is_new', 'si', false], 'visible' => ['is_active', 'si', false]],

@@ -14,7 +14,7 @@ trait PanelInformes {
     }
 
     private function opciones(): array {
-        $lista = fn($tabla) => $this->filas("SELECT id AS valor_id, name AS texto FROM $tabla ORDER BY name");
+        $lista = fn($tabla) => $this->filas("SELECT id AS valor_id, name AS texto FROM $tabla " . ($tabla === 'brands' ? '' : 'WHERE is_active = 1 ') . 'ORDER BY name');
         return ['categorias' => $lista('categories'), 'marcas' => $lista('brands'), 'prendas' => $lista('products')];
     }
 
@@ -66,7 +66,7 @@ trait PanelInformes {
             'por_cobrar' => $this->una("SELECT COALESCE(SUM(total_amount), 0) AS total, COUNT(*) AS pedidos FROM orders WHERE payment_status = 'pending' AND status <> 'cancelled'"),
             'pendientes' => $this->contadores(),
             'recientes' => $this->filas("SELECT t.id, t.order_number AS numero, TRIM(CONCAT(u.first_name, ' ', u.last_name)) AS cliente, t.total_amount AS total, t.status AS estado, t.created_at AS fecha
-                FROM orders t LEFT JOIN users u ON u.id = t.user_id ORDER BY t.id DESC LIMIT 6"),
+                FROM orders t LEFT JOIN users u ON u.id = t.user_id ORDER BY t.created_at DESC LIMIT 6"),
             'actividad' => $this->filas("SELECT user_name AS persona, action AS accion, entity AS entidad, entity_id AS entidad_id, detail AS detalle, created_at AS fecha
                 FROM audit_log WHERE action NOT LIKE 'ingreso%' ORDER BY id DESC LIMIT 7"),
         ];

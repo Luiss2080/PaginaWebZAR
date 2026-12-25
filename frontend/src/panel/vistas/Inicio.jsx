@@ -45,8 +45,8 @@ export default function Inicio() {
             ))}
           </div>
 
-          <div className="p-dos">
-            <section className="p-carta">
+          <div className="p-dos parejo">
+            <section className="p-carta flex flex-col">
               <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                 <h2>Evolución</h2>
                 <Opciones valor={serie} poner={setSerie} lista={[['ventas', 'Ventas'], ['pedidos', 'Pedidos']]} />

@@ -82,7 +82,7 @@ class PanelApi extends PanelBase {
         session_regenerate_id(true);
         $this->ejecutar('UPDATE cart_items SET session_id = ? WHERE session_id = ?', [session_id(), $anterior]);
         $_SESSION['usuario_id'] = (int)$fila['id'];
-        $_SESSION['usuario'] = ['nombre' => trim($fila['first_name'] . ' ' . $fila['last_name']), 'email' => $fila['email']];
+        $_SESSION['usuario'] = ['nombre' => trim($fila['first_name'] . ' ' . $fila['last_name']), 'email' => $fila['email'], 'equipo' => true];
         $this->ejecutar('UPDATE users SET last_login_at = NOW() WHERE id = ?', [$fila['id']]);
         $this->cargarSesion();
         $this->auditar('ingreso', 'equipo', (int)$fila['id']);

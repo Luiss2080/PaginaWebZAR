@@ -131,6 +131,7 @@ trait PanelAcciones {
             $primera = $this->valor('SELECT id FROM product_images WHERE product_id = ? ORDER BY sort_order, id LIMIT 1', [$id]);
             $primera ? $this->ejecutar('UPDATE product_images SET image_url = ? WHERE id = ?', [$foto, $primera])
                 : $this->ejecutar('INSERT INTO product_images (product_id, image_url, sort_order) VALUES (?, ?, 0)', [$id, $foto]);
+            $this->ejecutar('UPDATE products SET image = ? WHERE id = ?', [$foto, $id]);
         }
         if (!$alta) return;
         $tallas = array_slice(array_filter(array_map('trim', explode(',', (string)$this->dato('tallas', 'Única')))), 0, 12) ?: ['Única'];
