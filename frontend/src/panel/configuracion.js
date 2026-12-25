@@ -1,6 +1,8 @@
 import { pedirPanel } from '../servicios/api';
 import { acciones, estados, modulos } from './modulos';
 import { fichas } from './fichas';
+import { prepararPaso } from './fichas/pasosPedido';
+import { PRIORIDADES } from './gestion';
 
 export const configuracion = {
   raiz: '/panel',
@@ -13,22 +15,40 @@ export const configuracion = {
   fichas,
   paginas: {
     inicio: { titulo: 'Inicio', detalle: 'Cómo va la tienda', icono: 'inicio' },
-    informes: { titulo: 'Informes', detalle: 'Ventas, prendas y clientes', icono: 'grafico' },
+    avisos: { titulo: 'Avisos', detalle: 'Lo que espera respuesta', icono: 'campana' },
+    agenda: { titulo: 'Agenda', detalle: 'Vencimientos del mes', icono: 'calendario', soloVer: true },
+    informes: { titulo: 'Informes', detalle: 'Ventas, prendas y clientes', icono: 'grafico', soloVer: true },
+    mostrador: { titulo: 'Mostrador', detalle: 'Vender en la tienda', icono: 'caja' },
+    tablero: { titulo: 'Tablero', detalle: 'El trabajo por etapas', icono: 'tablero', con: ['pedidos', 'tareas'] },
+    balance: { titulo: 'Balance', detalle: 'Resultado y cierre del mes', icono: 'balance', solo: 'admin' },
+    permisos: { titulo: 'Permisos', detalle: 'Qué ve cada rol', icono: 'candado', solo: 'admin' },
     ajustes: { titulo: 'Ajustes', detalle: 'Datos y reglas de la tienda', icono: 'ajustes', solo: 'admin' },
     perfil: { titulo: 'Mi perfil', detalle: 'Tus datos y tu actividad', icono: 'equipo' },
   },
   secciones: [
-    { titulo: 'General', detalle: 'Resumen e informes', icono: 'inicio', items: ['inicio', 'informes'] },
-    { titulo: 'Ventas', detalle: 'Pedidos y entregas', icono: 'bolsa', items: ['pedidos', 'devoluciones', 'zonas'] },
+    { titulo: 'General', detalle: 'Resumen e informes', icono: 'inicio', items: ['inicio', 'avisos', 'agenda', 'informes'] },
+    { titulo: 'Ventas', detalle: 'Pedidos y entregas', icono: 'bolsa', items: ['mostrador', 'tablero', 'pedidos', 'devoluciones', 'zonas'] },
     { titulo: 'Catálogo', detalle: 'Prendas y existencias', icono: 'prenda', items: ['prendas', 'inventario', 'categorias', 'marcas'] },
     { titulo: 'Relación', detalle: 'Clientes y opiniones', icono: 'personas', items: ['clientes', 'resenas', 'mensajes', 'suscriptores'] },
     { titulo: 'Promoción', detalle: 'Cupones y anuncios', icono: 'cupon', items: ['cupones', 'anuncios'] },
-    { titulo: 'Administración', detalle: 'Equipo y ajustes', icono: 'ajustes', items: ['equipo', 'auditoria', 'ajustes'] },
+    { titulo: 'Dinero', detalle: 'Gastos y resultado', icono: 'dinero', items: ['gastos', 'balance'] },
+    { titulo: 'Organización', detalle: 'Trabajo del equipo', icono: 'tareas', items: ['tareas', 'comunicados'] },
+    { titulo: 'Administración', detalle: 'Equipo y ajustes', icono: 'ajustes', items: ['equipo', 'permisos', 'auditoria', 'ajustes'] },
   ],
-  avisosDe: [['pedidos', 'Pedidos por preparar', '?estado=pending'], ['devoluciones', 'Devoluciones en curso', ''], ['resenas', 'Reseñas por aprobar', '?estado=pending'], ['mensajes', 'Mensajes sin leer', '?estado=new'], ['inventario', 'Variantes por agotarse', '?estado=baja']],
+  avisosDe: [['pedidos', 'Pedidos por preparar', '?estado=pending'], ['devoluciones', 'Devoluciones por responder', '?estado=requested'], ['resenas', 'Reseñas por aprobar', '?estado=pending'], ['mensajes', 'Mensajes sin leer', '?estado=new'], ['inventario', 'Variantes por agotarse', '?estado=baja'], ['gastos', 'Gastos vencidos', '?estado=vencido'], ['tareas', 'Tareas pendientes', '?estado=pendiente']],
   buscarEn: [['pedidos', 'pedidos', 'bolsa'], ['prendas', 'prendas', 'prenda'], ['clientes', 'clientes', 'personas']],
-  accesoRapido: { texto: 'Nueva prenda', ruta: 'prendas/nuevo' },
-  accesos: ['pedidos', 'inventario', 'cupones', 'informes'],
+  accesoRapido: { texto: 'Vender', ruta: 'mostrador' },
+  accesos: ['mostrador', 'tablero', 'inventario', 'gastos'],
+  tablero: {
+    pedidos: {
+      etapas: ['pending', 'processing', 'shipped', 'delivered'], consulta: 'orden=fecha&sentido=desc', preparar: prepararPaso,
+      tarjeta: { titulo: 'cliente', datos: [{ clave: 'numero', titulo: 'Pedido' }, { clave: 'total', titulo: 'Total', tipo: 'dinero' }, { clave: 'fecha', titulo: 'Fecha', tipo: 'fecha' }] },
+    },
+    tareas: {
+      etapas: ['pendiente', 'en_curso', 'hecha'], consulta: 'orden=vence&sentido=asc',
+      tarjeta: { titulo: 'titulo', datos: [{ clave: 'responsable', titulo: 'Responsable' }, { clave: 'vence', titulo: 'Vence', tipo: 'fecha' }, { clave: 'prioridad', titulo: 'Prioridad', textos: Object.fromEntries(Object.entries(PRIORIDADES).map(([k, v]) => [k, `Prioridad ${v.toLowerCase()}`])) }] },
+    },
+  },
   coloresPedido: { pending: '#c07a10', processing: '#2a5f9e', shipped: '#e28a5e', delivered: '#1f8a6f', cancelled: '#a02a3c' },
   informes: {
     ventas: { titulo: 'Ventas por día', detalle: 'Pedidos e importe de cada jornada', nombre: 'Día', unidades: 'Pedidos', icono: 'grafico', dia: true },
@@ -47,5 +67,6 @@ export const configuracion = {
     { clave: 'whatsapp', titulo: 'WhatsApp', obligatorio: true, ayuda: 'Con código de país y sin espacios.' },
     { clave: 'dias_devolucion', titulo: 'Días para devolver', tipo: 'numero', obligatorio: true, ayuda: 'Plazo que se aplica a los pedidos entregados.' },
     { clave: 'stock_minimo', titulo: 'Aviso de existencias', tipo: 'numero', obligatorio: true, ayuda: 'Desde esta cantidad la variante se marca por agotarse.' },
+    { clave: 'meta_mensual', titulo: 'Meta de ventas del mes (€)', tipo: 'dinero', ayuda: 'El inicio muestra el avance. Vacía: sin meta.' },
   ],
 };
