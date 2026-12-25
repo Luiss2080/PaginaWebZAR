@@ -19,11 +19,11 @@ final class PanelRecursos {
         return [
             'pedidos' => [
                 'tabla' => 'orders', 'nombre' => 'pedido', 'desde' => 'orders t LEFT JOIN users u ON u.id = t.user_id',
-                'select' => "t.id, t.order_number AS numero, $persona AS cliente, u.email AS correo, t.total_amount AS total,
+                'select' => "t.id, t.order_number AS numero, COALESCE(NULLIF($persona, ''), t.counter_name, 'Venta en mostrador') AS cliente, u.email AS correo, t.total_amount AS total, t.channel AS canal,
                     t.payment_status AS pago, t.payment_method AS metodo, t.created_at AS fecha,
                     (SELECT COALESCE(SUM(i.quantity), 0) FROM order_items i WHERE i.order_id = t.id) AS prendas",
-                'estado' => 't.status', 'buscar' => ['t.order_number', 'u.first_name', 'u.last_name', 'u.email', 't.shipping_address'],
-                'filtros' => ['pago' => 't.payment_status', 'metodo' => 't.payment_method'], 'fecha' => 't.created_at',
+                'estado' => 't.status', 'buscar' => ['t.order_number', 'u.first_name', 'u.last_name', 'u.email', 't.shipping_address', 't.counter_name'],
+                'filtros' => ['pago' => 't.payment_status', 'metodo' => 't.payment_method', 'canal' => 't.channel'], 'fecha' => 't.created_at',
                 'orden' => ['fecha' => 't.created_at', 'total' => 't.total_amount', 'numero' => 't.order_number', 'cliente' => 'cliente'],
             ],
             'devoluciones' => [

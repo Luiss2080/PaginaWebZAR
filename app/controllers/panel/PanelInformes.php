@@ -6,16 +6,19 @@ trait PanelInformes {
         $n = fn($sql) => (int)$this->valor($sql);
         return [
             'pedidos' => $n("SELECT COUNT(*) FROM orders WHERE status = 'pending'"),
-            'devoluciones' => $n("SELECT COUNT(*) FROM order_returns WHERE status IN ('requested', 'approved', 'received')"),
+            'devoluciones' => $n("SELECT COUNT(*) FROM order_returns WHERE status = 'requested'"),
             'resenas' => $n("SELECT COUNT(*) FROM reviews WHERE status = 'pending'"),
             'mensajes' => $n("SELECT COUNT(*) FROM contact_messages WHERE status = 'new'"),
             'inventario' => $n("SELECT COUNT(*) FROM product_variants WHERE stock <= (SELECT CAST(value AS UNSIGNED) FROM settings WHERE name = 'stock_minimo')"),
+            'gastos' => $n('SELECT COUNT(*) FROM expenses WHERE is_paid = 0 AND due_on < CURDATE()'),
+            'tareas' => $n("SELECT COUNT(*) FROM tasks WHERE status = 'pendiente'"),
         ];
     }
 
     private function opciones(): array {
         $lista = fn($tabla) => $this->filas("SELECT id AS valor_id, name AS texto FROM $tabla " . ($tabla === 'brands' ? '' : 'WHERE is_active = 1 ') . 'ORDER BY name');
-        return ['categorias' => $lista('categories'), 'marcas' => $lista('brands'), 'prendas' => $lista('products')];
+        return ['categorias' => $lista('categories'), 'marcas' => $lista('brands'), 'prendas' => $lista('products'),
+            'equipo' => $this->filas("SELECT id AS valor_id, TRIM(CONCAT(first_name, ' ', last_name)) AS texto FROM users WHERE role <> 'customer' AND is_active = 1 ORDER BY first_name")];
     }
 
     private function relacionados(string $recurso, int $id): array {
@@ -64,8 +67,8 @@ trait PanelInformes {
             'categorias' => $this->ventasPor('c.name', $desde, $fin, 5), 'prendas' => $this->ventasPor('p.name', $desde, $fin, 5),
             'estados' => $this->filas('SELECT status AS estado, COUNT(*) AS cantidad FROM orders WHERE created_at >= ? AND created_at < ? GROUP BY status', [$desde, $fin]),
             'por_cobrar' => $this->una("SELECT COALESCE(SUM(total_amount), 0) AS total, COUNT(*) AS pedidos FROM orders WHERE payment_status = 'pending' AND status <> 'cancelled'"),
-            'pendientes' => $this->contadores(),
-            'recientes' => $this->filas("SELECT t.id, t.order_number AS numero, TRIM(CONCAT(u.first_name, ' ', u.last_name)) AS cliente, t.total_amount AS total, t.status AS estado, t.created_at AS fecha
+            'pendientes' => $this->contadores(), 'dia' => $this->delDia(),
+            'recientes' => !$this->puedeVer('pedidos') ? [] : $this->filas("SELECT t.id, t.order_number AS numero, COALESCE(NULLIF(TRIM(CONCAT(u.first_name, ' ', u.last_name)), ''), t.counter_name, 'Venta en mostrador') AS cliente, t.total_amount AS total, t.status AS estado, t.created_at AS fecha
                 FROM orders t LEFT JOIN users u ON u.id = t.user_id ORDER BY t.created_at DESC LIMIT 6"),
             'actividad' => $this->filas("SELECT user_name AS persona, action AS accion, entity AS entidad, entity_id AS entidad_id, detail AS detalle, created_at AS fecha
                 FROM audit_log WHERE action NOT LIKE 'ingreso%' ORDER BY id DESC LIMIT 7"),

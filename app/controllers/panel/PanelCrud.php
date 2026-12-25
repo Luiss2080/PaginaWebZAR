@@ -33,6 +33,7 @@ trait PanelCrud {
         $salto = ($pagina - 1) * $porPagina;
         $filas = $this->filas("SELECT {$d['select']}, {$d['estado']} AS estado FROM {$d['desde']} WHERE $donde
             ORDER BY $orden $sentido, t.id DESC LIMIT $porPagina OFFSET $salto", $valores);
+        $filas = array_map(fn($f) => $this->conPasos($d['tabla'], $f), $filas);
 
         [$dondeTodos, $valoresTodos] = $this->condiciones($d, false);
         $resumen = ['total' => 0];
@@ -45,8 +46,18 @@ trait PanelCrud {
 
     private function registro(array $d, int $id): array {
         $donde = $d['siempre'] ?? '1 = 1';
-        return $this->una("SELECT {$d['select']}, {$d['estado']} AS estado FROM {$d['desde']} WHERE t.id = ? AND $donde", [$id])
+        $fila = $this->una("SELECT {$d['select']}, {$d['estado']} AS estado FROM {$d['desde']} WHERE t.id = ? AND $donde", [$id])
             ?? $this->error('Ese registro ya no existe', 404);
+        return $this->conPasos($d['tabla'], $fila);
+    }
+
+    /** Las etapas a las que puede pasar: el tablero las usa y no decide por su cuenta. */
+    private function conPasos(string $tabla, array $fila): array {
+        return match ($tabla) {
+            'orders' => $fila + ['pasos' => self::PASOS_PEDIDO[$fila['estado']] ?? []],
+            'tasks' => $fila + ['pasos' => array_values(array_diff(self::ESTADOS_TAREA, [$fila['estado']]))],
+            default => $fila,
+        };
     }
 
     private function detalle(string $recurso, array $d, int $id): array {
@@ -61,13 +72,15 @@ trait PanelCrud {
     private function guardar(string $recurso, array $d, ?int $id): never {
         if (empty($d['campos'])) $this->error('Este módulo no se edita', 405);
         if ($id === null && !empty($d['sin_alta'])) $this->error('Las cuentas de cliente se crean desde la tienda', 405);
-        if ($id !== null) $this->registro($d, $id);
+        if ($id !== null) $this->protegerMes($recurso, $this->registro($d, $id));
 
         [$columnas, $errores] = $this->validar($d['campos'], $id === null);
-        $errores += $this->reglasPropias($recurso, $columnas, $id);
+        $errores += $this->reglasPropias($recurso, $columnas, $id) + $this->reglasGestion($recurso, $columnas);
         if ($errores) $this->error('Revisa los campos marcados', 422, $errores);
         if (!empty($d['slug']) && $id === null) $columnas['slug'] = $this->slugLibre($d['tabla'], $columnas['name']);
         if ($recurso === 'equipo' && ($this->cuerpo['clave'] ?? '') !== '') $columnas['password'] = password_hash($this->cuerpo['clave'], PASSWORD_DEFAULT);
+
+        if (!empty($d['autor']) && $id === null) $columnas['user_name'] = $this->yo['nombre'];
 
         $this->db->beginTransaction();
         if ($columnas) {
@@ -82,7 +95,7 @@ trait PanelCrud {
         $final = $id ?? $nuevo;
         if ($recurso === 'prendas') $this->completarPrenda($final, $id === null);
         $fila = $this->registro($d, $final);
-        $rotulo = $fila['nombre'] ?? $fila['codigo'] ?? $fila['correo'] ?? $fila['prenda'] ?? $fila['texto'] ?? "#$final";
+        $rotulo = $fila['nombre'] ?? $fila['concepto'] ?? $fila['titulo'] ?? $fila['codigo'] ?? $fila['correo'] ?? $fila['prenda'] ?? $fila['texto'] ?? "#$final";
         $this->auditar($id === null ? 'crear' : 'editar', $recurso, $final, (string)$rotulo);
         $this->db->commit();
         $this->responder(['registro' => $fila], $id === null ? 201 : 200);
@@ -134,12 +147,13 @@ trait PanelCrud {
         $modo = $d['borrar'] ?? null;
         if ($modo === null) $this->error('Este registro no se elimina', 405);
         $fila = $this->registro($d, $id);
+        $this->protegerMes($recurso, $fila);
         $uso = ['categorias' => 'category_id', 'marcas' => 'brand_id'][$recurso] ?? null;
         if ($uso && $this->valor("SELECT COUNT(*) FROM products WHERE $uso = ?", [$id])) $this->error('Tiene prendas asociadas: cámbialas antes de eliminar', 409);
         if ($modo === 'ocultar') $this->ejecutar("UPDATE {$d['tabla']} SET is_active = 0 WHERE id = ?", [$id]);
         else $this->ejecutar("DELETE FROM {$d['tabla']} WHERE id = ?", [$id]);
         if ($recurso === 'inventario') $this->sumarStock((int)$fila['prenda_id']);
-        $rotulo = $fila['nombre'] ?? $fila['codigo'] ?? $fila['correo'] ?? $fila['texto'] ?? $fila['prenda'] ?? '';
+        $rotulo = $fila['nombre'] ?? $fila['concepto'] ?? $fila['titulo'] ?? $fila['codigo'] ?? $fila['correo'] ?? $fila['texto'] ?? $fila['prenda'] ?? '';
         $this->auditar($modo === 'ocultar' ? 'ocultar' : 'eliminar', $recurso, $id, (string)$rotulo);
         $this->responder(['ok' => true]);
     }

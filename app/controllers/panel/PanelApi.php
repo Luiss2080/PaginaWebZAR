@@ -4,17 +4,21 @@ require_once __DIR__ . '/PanelRecursos.php';
 require_once __DIR__ . '/PanelCrud.php';
 require_once __DIR__ . '/PanelAcciones.php';
 require_once __DIR__ . '/PanelInformes.php';
+require_once __DIR__ . '/PanelGestion.php';
+require_once __DIR__ . '/PanelPermisos.php';
+require_once __DIR__ . '/PanelNegocio.php';
+require_once __DIR__ . '/PanelMostrador.php';
 
 /**
  * Entrada del panel: /api/panel/...
- *   GET  sesion · resumen · contadores · opciones · ajustes · informes/{clave}
- *   POST ingresar · salir · perfil · ajustes
+ *   GET  sesion · resumen · contadores · opciones · ajustes · informes/{clave} · agenda · balance · permisos · mostrador
+ *   POST ingresar · salir · perfil · ajustes · balance · permisos · mostrador
  *   GET  {modulo} · {modulo}/{id}     POST {modulo} · {modulo}/{id} · {modulo}/{id}/{accion}
  */
 class PanelApi extends PanelBase {
-    use PanelCrud, PanelAcciones, PanelInformes;
+    use PanelCrud, PanelAcciones, PanelInformes, PanelGestion, PanelPermisos, PanelNegocio, PanelMostrador;
 
-    private const SOLO_ADMIN = ['equipo', 'auditoria', 'ajustes'];
+    private const SOLO_ADMIN = ['equipo', 'auditoria', 'ajustes', 'balance', 'permisos'];
 
     public function atender(array $ruta): never {
         [$recurso, $id, $accion] = array_pad($ruta, 3, null);
@@ -29,6 +33,7 @@ class PanelApi extends PanelBase {
             if (in_array($recurso, self::SOLO_ADMIN, true) && $this->yo['rol'] !== 'admin') {
                 $this->error('Tu rol no tiene acceso a esta sección', 403);
             }
+            $this->exigirPermiso((string)$recurso, $escribe);
             $this->despachar((string)$recurso, $id, $accion, $escribe);
         } catch (PDOException $fallo) {
             error_log('Panel: ' . $fallo->getMessage());
@@ -47,9 +52,13 @@ class PanelApi extends PanelBase {
             case 'contadores': $this->responder($this->contadores());
             case 'opciones': $this->responder($this->opciones());
             case 'ajustes': $escribe ? $this->guardarAjustes() : $this->responder($this->ajustes());
+            case 'agenda': $this->responder($this->agenda());
+            case 'balance': $escribe ? $this->cambiarCierre() : $this->responder($this->balance($_GET['anio'] ?? null));
+            case 'permisos': $escribe ? $this->guardarPermisos() : $this->responder($this->permisos());
+            case 'mostrador': $escribe ? $this->vender() : $this->responder($this->mostrador());
             case 'informes': $this->responder($this->informe((string)$id));
         }
-        $definicion = PanelRecursos::de($recurso) ?? $this->error('Sección no encontrada', 404);
+        $definicion = self::definicion($recurso) ?? $this->error('Sección no encontrada', 404);
         if ($id !== null && !ctype_digit($id)) $this->error('Identificador no válido', 404);
         if (!$escribe) $this->responder($id === null ? $this->listar($definicion) : $this->detalle($recurso, $definicion, (int)$id));
         if ($accion === null) $this->guardar($recurso, $definicion, $id === null ? null : (int)$id);
@@ -57,12 +66,16 @@ class PanelApi extends PanelBase {
         $this->accionar($recurso, (int)$id, $accion);
     }
 
+    private static function definicion(string $recurso): ?array {
+        return self::gestion($recurso) ?? PanelRecursos::de($recurso);
+    }
+
     private function cargarSesion(): void {
         $id = $_SESSION['usuario_id'] ?? null;
         if ($id === null) return;
         $fila = $this->una("SELECT id, email AS correo, TRIM(CONCAT(first_name, ' ', last_name)) AS nombre, role AS rol
             FROM users WHERE id = ? AND is_active = 1 AND role <> 'customer'", [(int)$id]);
-        if ($fila) $fila['cargo'] = $fila['rol'] === 'admin' ? 'Administración' : 'Encargado';
+        if ($fila) $fila += ['cargo' => $fila['rol'] === 'admin' ? 'Administración' : 'Encargado'] + $this->limites($fila['rol']);
         $this->yo = $fila;
     }
 

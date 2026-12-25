@@ -4,10 +4,10 @@ trait PanelAcciones {
 
     private const PASOS_PEDIDO = ['pending' => ['processing', 'cancelled'], 'processing' => ['shipped', 'cancelled'], 'shipped' => ['delivered'], 'delivered' => [], 'cancelled' => []];
     private const PASOS_DEVOLUCION = ['requested' => ['approved', 'rejected'], 'approved' => ['received', 'rejected'], 'received' => ['refunded'], 'refunded' => [], 'rejected' => []];
-    private const AJUSTES = ['tienda_nombre' => 80, 'tienda_horario' => 120, 'dias_devolucion' => 'entero', 'stock_minimo' => 'entero', 'whatsapp' => 20];
+    private const AJUSTES = ['tienda_nombre' => 80, 'tienda_horario' => 120, 'dias_devolucion' => 'entero', 'stock_minimo' => 'entero', 'whatsapp' => 20, 'meta_mensual' => 'importe'];
 
     private function accionar(string $recurso, int $id, string $accion): never {
-        $d = PanelRecursos::de($recurso);
+        $d = self::definicion($recurso);
         $fila = $this->registro($d, $id);
         $this->db->beginTransaction();
         $this->valor("SELECT id FROM {$d['tabla']} WHERE id = ? FOR UPDATE", [$id]);
@@ -21,6 +21,9 @@ trait PanelAcciones {
             'resenas/responder' => $this->anotar('reviews', 'reply', $id, 'respuesta'),
             'mensajes/estado' => $this->cambiarEstado('contact_messages', $id, ['new', 'read', 'answered', 'archived']),
             'mensajes/nota' => $this->anotar('contact_messages', 'internal_note', $id, 'nota_interna'),
+            'gastos/pagar' => $this->pagarGasto($id, $fila),
+            'gastos/repetir' => $this->repetirGasto($fila),
+            'tareas/estado' => $this->moverTarea($id, $fila['estado']),
             default => $this->error('Acción no disponible', 404),
         };
         $this->auditar($accion, $recurso, $id, $detalle);
@@ -171,7 +174,12 @@ trait PanelAcciones {
         foreach (self::AJUSTES as $clave => $regla) {
             if (!array_key_exists($clave, $this->cuerpo)) continue;
             $v = (string)$this->dato($clave);
-            if ($regla === 'entero' ? !ctype_digit($v) : $v === '' || mb_strlen($v) > $regla) $errores[$clave] = 'Revisa este valor';
+            $valido = match ($regla) {
+                'entero' => ctype_digit($v),
+                'importe' => $v === '' || (is_numeric($v) && $v >= 0 && $v < 10000000),
+                default => $v !== '' && mb_strlen($v) <= $regla,
+            };
+            if (!$valido) $errores[$clave] = 'Revisa este valor';
             else $nuevos[$clave] = $v;
         }
         if ($errores) $this->error('Revisa los campos marcados', 422, $errores);
