@@ -17,7 +17,10 @@ $devolver->execute([$marca]);
 $pdo->prepare('DELETE m FROM stock_movements m JOIN orders o ON o.id = m.order_id WHERE o.billing_address LIKE ?')->execute([$marca]);
 $pdo->prepare('DELETE a FROM audit_log a JOIN orders o ON o.id = a.entity_id WHERE a.entity = \'pedidos\' AND o.billing_address LIKE ?')->execute([$marca]);
 // Rastros de scripts/pruebas_panel.mjs en la actividad del panel.
-$pdo->exec("DELETE FROM audit_log WHERE detail IN ('PRUEBAPANEL', 'prueba-panel@zar.test') OR (entity = 'mensajes' AND detail = 'Prueba')");
+$pdo->exec("DELETE FROM audit_log WHERE detail IN ('PRUEBAPANEL', 'prueba-panel@zar.test') OR (entity = 'mensajes' AND detail = 'Prueba')
+    OR detail LIKE 'PRUEBAPANEL%' OR (entity = 'balance' AND detail = '2020-02')");
+$pdo->exec("DELETE a FROM audit_log a LEFT JOIN expenses g ON g.id = a.entity_id WHERE a.entity = 'gastos' AND g.id IS NULL");
+$pdo->exec("DELETE a FROM audit_log a LEFT JOIN tasks t ON t.id = a.entity_id WHERE a.entity = 'tareas' AND t.id IS NULL");
 $pdo->exec('UPDATE products p SET stock_quantity = (SELECT COALESCE(SUM(v.stock), 0) FROM product_variants v WHERE v.product_id = p.id)');
 
 $items = $pdo->prepare(

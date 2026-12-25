@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 /**
- * Pruebas de integración del panel (Spec 009).  Uso: node scripts/pruebas_panel.mjs
+ * Pruebas de integración del panel (Specs 009 y 010).  Uso: node scripts/pruebas_panel.mjs
  * Usa un servidor PHP propio en el 8091 y borra lo que crea.
  */
 import { spawn, spawnSync } from 'node:child_process';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { probarGestion } from './pruebas_gestion.mjs';
 
 const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BASE = 'http://127.0.0.1:8091/api';
@@ -137,6 +138,7 @@ try {
     assert.equal((await encargado('/panel/equipo')).estado, 403);
     assert.equal((await encargado('/panel/prendas')).estado, 200);
   });
+  await probarGestion({ prueba, admin, persona, borrar });
 } finally {
   for (const [modulo, id] of borrar) await admin(`/panel/${modulo}/${id}/eliminar`, { ok: true }).catch(() => {});
   servidor.kill();
