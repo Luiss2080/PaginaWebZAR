@@ -1,6 +1,8 @@
 import { formatearPrecio } from '../utils/formato.js';
 
 export const dinero = formatearPrecio;
+/** Lo escrito a mano como importe: admite coma o punto y hasta dos decimales. */
+export const aImporte = (texto) => (/^\d+([.,]\d{1,2})?$/.test(texto.trim()) ? Number(texto.trim().replace(',', '.')) : null);
 export const numero = (valor) => new Intl.NumberFormat('es-ES').format(Number(valor) || 0);
 
 function aFecha(valor) {
