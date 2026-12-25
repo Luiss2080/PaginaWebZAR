@@ -10,6 +10,14 @@ $pdo = new PDO($dsn, $config['username'], $config['password'], $config['options'
 
 $marca = '%PRUEBA-API%';
 
+// Devuelve a cada variante lo que descontaron los pedidos de prueba.
+$devolver = $pdo->prepare('UPDATE product_variants v JOIN (SELECT m.variant_id, SUM(m.quantity) AS cambio FROM stock_movements m
+    JOIN orders o ON o.id = m.order_id WHERE o.billing_address LIKE ? GROUP BY m.variant_id) x ON x.variant_id = v.id SET v.stock = v.stock - x.cambio');
+$devolver->execute([$marca]);
+$pdo->prepare('DELETE m FROM stock_movements m JOIN orders o ON o.id = m.order_id WHERE o.billing_address LIKE ?')->execute([$marca]);
+$pdo->prepare('DELETE a FROM audit_log a JOIN orders o ON o.id = a.entity_id WHERE a.entity = \'pedidos\' AND o.billing_address LIKE ?')->execute([$marca]);
+$pdo->exec('UPDATE products p SET stock_quantity = (SELECT COALESCE(SUM(v.stock), 0) FROM product_variants v WHERE v.product_id = p.id)');
+
 $items = $pdo->prepare(
     'DELETE oi FROM order_items oi
      JOIN orders o ON o.id = oi.order_id
