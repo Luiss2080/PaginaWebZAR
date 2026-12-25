@@ -7,7 +7,7 @@
   <img src="https://img.shields.io/badge/Vite-8-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite 8" />
   <img src="https://img.shields.io/badge/Tailwind-4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind 4" />
   <img src="https://img.shields.io/badge/PHP-MVC%20legado-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP MVC" />
-  <img src="https://img.shields.io/badge/tests%20unitarios-48%20OK-brightgreen?style=for-the-badge" alt="48 tests unitarios" />
+  <img src="https://img.shields.io/badge/tests%20unitarios-68%20OK-brightgreen?style=for-the-badge" alt="68 tests unitarios" />
   <p>
     <a href="#-inicio-rápido">Inicio rápido</a> ·
     <a href="#-características">Características</a> ·
@@ -18,7 +18,7 @@
 </div>
 
 **PaginaWebZAR** es una tienda de moda de demostración. La interfaz activa es una SPA (`frontend/`) que funciona sola con un catálogo local de respaldo, o conectada a una API JSON escrita en PHP sobre MySQL (`multishop_db`) que persiste carrito, favoritos, sesión y pedidos. En la raíz sigue además una app **PHP MVC heredada** (plantilla Bootstrap "MultiShop") que se conserva como backend.
-**No es** una tienda en producción: no hay pasarela de pago, ni panel de administración, ni afiliación con ninguna marca real (la interfaz usa la marca propia **ZAR**; los datos de contacto son de ejemplo).
+**No es** una tienda en producción: no hay pasarela de pago ni afiliación con ninguna marca real (la interfaz usa la marca propia **ZAR**; los datos de contacto son de ejemplo).
 
 ## 🎬 Vista rápida
 
@@ -40,10 +40,12 @@ Capturas reales de la SPA con el catálogo local, 1280×800:
 | Carrito, favoritos y búsqueda | Contextos con `useReducer` (`CarritoProveedor`, `FavoritosProveedor`, `BusquedaProveedor`), drawer de carrito y panel de búsqueda. |
 | Cuenta de usuario | Login y registro (`CuentaProveedor`); con la API activa la contraseña se guarda con `password_hash`. |
 | Checkout e historial | Páginas `Checkout` y `Pedidos`; con API activa crea `orders` + `order_items`; sin ella el pedido se guarda en el navegador. |
+| Panel de gestión | En `/panel`: inicio con gráficas, 17 módulos (pedidos, devoluciones, zonas, prendas, inventario, clientes, reseñas, cupones, equipo, auditoría…), informes exportables, buscador con Ctrl+K y roles de administración y encargado (`frontend/src/panel/`, `app/controllers/panel/`). |
+| Compra conectada | Zonas de envío, cupones y existencias calculados por el servidor; seguimiento, devoluciones, reseñas, boletín y anuncios que llegan al panel. |
 | Doble modo de datos | Sin `frontend/.env` usa el catálogo local; con `VITE_API_BASE` consume `/api/...` y, si falla o viene vacío, cae al respaldo local y avisa (`estaUsandoRespaldo`). |
 | API JSON en PHP | `productos`, `categorias`, `marcas`, `buscar`, `carrito`, `favoritos`, `cuenta`, `pedidos` (`app/controllers/ApiControlador.php`), con consultas preparadas. |
 | Accesibilidad | Gestión de foco en overlays y menús (`utils/enfoque.js`, `servicios/accesibilidad.js`). |
-| Desarrollo con SDD | Constitución (`docs/constitution.md`) y 7 specs en `specs/`, de la tienda inicial a la transformación editorial. |
+| Desarrollo con SDD | Constitución (`docs/constitution.md`) y 9 specs en `specs/`, de la tienda inicial al panel de gestión. |
 | App PHP heredada | MVC propio (`app/core/App.php` enruta a `Inicio/Productos/Carrito/Pago/Usuario/Paginas`) sobre la plantilla Bootstrap + Owl Carousel de `public/`. |
 
 ## 🏗️ Arquitectura
@@ -70,8 +72,8 @@ frontend/            SPA (src/componentes, contextos, datos, paginas, secciones,
 app/                 Backend PHP: core/, controllers/ (incluye ApiControlador), models/, views/
 config/              app.php y database.php (credenciales locales)
 database/            schema.sql, multishop_db.sql y migrations/002_catalogo_dinamico.sql
-scripts/             migracion_catalogo.php, pruebas_api.mjs, limpiar_pruebas.php
-specs/               Especificaciones SDD 001 a 007
+scripts/             migraciones, datos_demostracion.php, pruebas_api.mjs, pruebas_panel.mjs, limpiar_pruebas.php
+specs/               Especificaciones SDD 001 a 009
 docs/                constitution.md, assets/, screenshots/
 public/              Assets de la plantilla heredada (Bootstrap, Owl Carousel)
 ```
@@ -99,10 +101,9 @@ npm run dev          # http://localhost:5173, catálogo local de respaldo
 1. Crea la base `multishop_db` e impórtala desde `database/multishop_db.sql`. La BD real usa columnas distintas de `database/schema.sql`; la API consulta el esquema real.
 2. Ajusta `config/database.php` (por defecto host `localhost`, usuario `root`, contraseña vacía).
 3. Ejecuta la migración idempotente: `php scripts/migracion_catalogo.php` (crea marcas, variantes, imágenes y un usuario demo).
-4. Arranca el backend en la raíz: `php -S localhost:8080 index.php`.
-5. Copia `frontend/.env.example` a `frontend/.env` (`VITE_API_BASE=` vacío activa el proxy de Vite a `:8080`) y ejecuta `npm run dev`.
-
-No pude ejecutar estos pasos con MySQL al preparar este README; están tomados de `AGENTS.md`, los scripts y el código.
+4. Prepara el panel: `php scripts/migracion_panel.php` (tablas y cuentas `admin@zar.test` y `encargado@zar.test`; la clave está en el propio script). Opcional: `php scripts/datos_demostracion.php` carga ventas de ejemplo y `--quitar` las borra.
+5. Arranca el backend en la raíz: `php -S localhost:8080 index.php`.
+6. Copia `frontend/.env.example` a `frontend/.env` (`VITE_API_BASE=` vacío activa el proxy de Vite a `:8080`) y ejecuta `npm run dev`.
 
 </details>
 
@@ -110,26 +111,27 @@ No pude ejecutar estos pasos con MySQL al preparar este README; están tomados d
 
 ```bash
 cd frontend
-npm test            # node --test: 48 tests unitarios, todos pasan
+npm test            # node --test: 68 tests unitarios
 npm run lint        # oxlint
 npm run build       # build de producción (verificado)
 npm run test:api    # integración de la API PHP: 19 pruebas, requieren PHP + MySQL
+node ../scripts/pruebas_panel.mjs   # integración del panel: 24 pruebas
 ```
 
-- Las 48 pruebas unitarias cubren reductores del carrito/favoritos, catálogo, capa `api.js`, foco, formato, conjuntos, tallas y plazos.
-- `npm run test:api` (`scripts/pruebas_api.mjs`) arranca el servidor PHP, recorre catálogo, carrito, favoritos, login y pedidos, y limpia sus datos. No se ejecutó en esta revisión (sin MySQL).
+- Las 68 pruebas unitarias cubren reductores del carrito/favoritos, catálogo, capa `api.js`, foco, formato, conjuntos, tallas y plazos.
+- `npm run test:api` (`scripts/pruebas_api.mjs`) arranca el servidor PHP, recorre catálogo, carrito, favoritos, login y pedidos, y limpia sus datos.
 - No hay CI configurado (no existe `.github/workflows`).
 
 ## 🔒 Seguridad
 
 - Contraseñas con `password_hash` / `password_verify`; consultas con parámetros preparados en la API.
 - **Aviso:** `config/database.php` trae credenciales de desarrollo (`root` sin contraseña). Cámbialas fuera de un entorno local.
-- La API no implementa protección CSRF ni limitación de intentos de login.
+- El panel exige una cabecera propia en cada escritura, limita los intentos de ingreso y registra cada cambio en la auditoría. La API pública de la tienda no tiene protección CSRF.
 
 ## 🚧 Lo que todavía no existe
 
 - Pasarela de pagos real: el checkout solo registra el pedido.
-- Panel de administración; el README anterior lo mencionaba como "próximamente".
+- Correo saliente y subida de archivos: las fotos se indican por dirección.
 - Autenticación, perfil y recuperación de contraseña en la app PHP heredada (la sesión real vive en la API JSON usada por la SPA).
 - Documentación anterior que afirmaba controladores `HomeController`/`CheckoutController`, rutas `/auth/*`, reseñas, reportes, correos, Discord o wiki: **no existen en el código** y se retiraron.
 - Sin CI, sin pruebas E2E y sin despliegue documentado.
