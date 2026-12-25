@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { usePanel } from '../contexto';
 import { dinero } from '../formato';
 import Icono from '../piezas/Icono';
+import { prepararPaso } from './pasosPedido';
 
 const PASOS_PEDIDO = { processing: 'Preparar', shipped: 'Marcar enviado', delivered: 'Marcar entregado', cancelled: 'Anular' };
 const PASOS_DEVOLUCION = { approved: 'Aprobar', received: 'Marcar recibida', refunded: 'Reembolsar', rejected: 'Rechazar' };
@@ -26,15 +27,8 @@ export function FichaPedido({ registro, relacionados: { lineas, extra, pasos }, 
   const { raiz, confirmar, estados } = usePanel();
   const direccion = leerDireccion(extra.direccion);
   const mover = async (estado) => {
-    const cuerpo = { estado };
-    if (estado === 'cancelled') {
-      cuerpo.motivo = await confirmar({ titulo: 'Anular el pedido', texto: 'Las prendas vuelven al inventario. Este paso no se puede deshacer.', motivo: 'Motivo', boton: 'Anular', peligro: true });
-      if (cuerpo.motivo === null) return;
-    } else if (estado === 'shipped') {
-      cuerpo.seguimiento = await confirmar({ titulo: 'Marcar como enviado', motivo: 'Código de seguimiento', opcional: true, boton: 'Marcar enviado' });
-      if (cuerpo.seguimiento === null) return;
-    }
-    accion('estado', cuerpo, `Pedido: ${estados[estado][0].toLowerCase()}`);
+    const cuerpo = await prepararPaso(estado, confirmar);
+    if (cuerpo) accion('estado', cuerpo, `Pedido: ${estados[estado][0].toLowerCase()}`);
   };
   const subtotal = lineas.reduce((suma, l) => suma + l.total, 0);
   const avance = RUTA.indexOf(registro.estado);
@@ -65,7 +59,7 @@ export function FichaPedido({ registro, relacionados: { lineas, extra, pasos }, 
       <section className="p-carta">
         <h2 className="mb-3">Entrega</h2>
         <address className="not-italic">{direccion.map((parte) => <span key={parte} className="block">{parte}</span>)}</address>
-        <p className="p-no-imprime mt-4"><Link className="underline underline-offset-4" to={`${raiz}/clientes/${extra.cliente_id}`}>Ver el historial del cliente</Link></p>
+        {extra.cliente_id && <p className="p-no-imprime mt-4"><Link className="underline underline-offset-4" to={`${raiz}/clientes/${extra.cliente_id}`}>Ver el historial del cliente</Link></p>}
       </section>
     </>
   );
