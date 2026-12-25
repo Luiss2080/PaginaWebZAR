@@ -275,3 +275,7 @@ export async function pedirPanel(ruta, cuerpo) {
   }
   return datos;
 }
+
+export function seguirPedido(datos) {
+  return pedirJsonMetodo('/api/seguimiento', 'POST', datos);
+}
