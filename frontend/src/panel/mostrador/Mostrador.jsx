@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useLectura, usePanel } from '../contexto';
 import { dinero, numero } from '../formato';
 import { Carga, Dialogo, Encabezado, Vacio } from '../piezas/Basicas';
+import Icono from '../piezas/Icono';
 import Recibo from './Recibo';
 import Ticket from './Ticket';
 
@@ -78,6 +79,7 @@ export default function Mostrador() {
         </section>
         <Ticket items={items} cuenta={cuenta} poner={setItems} vender={vender} />
       </div>
+      {items.length > 0 && <button type="button" className="p-ir-ticket" onClick={() => document.getElementById('ticket').scrollIntoView({ behavior: 'smooth' })}><Icono nombre="caja" />{numero(items.reduce((suma, i) => suma + i.cantidad, 0))} en el ticket<b className="ml-auto font-semibold">{cuenta ? dinero(cuenta.total) : '…'}</b></button>}
       {elegida && <Variante prenda={elegida} items={items} cerrar={() => setElegida(null)} agregar={agregar} />}
     </>
   );
