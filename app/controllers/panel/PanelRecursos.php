@@ -86,13 +86,13 @@ final class PanelRecursos {
                 'campos' => ['nombre' => ['name', 'texto', true, 100]],
             ],
             'clientes' => [
-                'tabla' => 'users', 'nombre' => 'cliente', 'desde' => 'users t', 'siempre' => "t.role = 'customer'",
+                'tabla' => 'users', 'nombre' => 'cliente', 'desde' => 'users t LEFT JOIN customer_notes n ON n.user_id = t.id', 'siempre' => "t.role = 'customer'",
                 'select' => "t.id, TRIM(CONCAT(t.first_name, ' ', t.last_name)) AS nombre, t.first_name AS nombres, t.last_name AS apellidos, t.email AS correo,
-                    t.phone AS telefono, t.is_active AS activo, t.created_at AS fecha, (SELECT COUNT(*) FROM orders o WHERE o.user_id = t.id) AS pedidos,
+                    t.phone AS telefono, t.is_active AS activo, t.created_at AS fecha, n.note AS nota_interna, n.tag AS etiqueta, (SELECT COUNT(*) FROM orders o WHERE o.user_id = t.id) AS pedidos,
                     (SELECT COALESCE(SUM(o.total_amount), 0) FROM orders o WHERE o.user_id = t.id AND o.status <> 'cancelled') AS gastado",
                 'estado' => "CASE WHEN t.is_active = 0 THEN 'bloqueado' WHEN (SELECT COUNT(*) FROM orders o WHERE o.user_id = t.id) > 1 THEN 'frecuente'
                     WHEN (SELECT COUNT(*) FROM orders o WHERE o.user_id = t.id) = 1 THEN 'comprador' ELSE 'sin_compras' END",
-                'buscar' => ['t.first_name', 't.last_name', 't.email', 't.phone'], 'filtros' => [], 'fecha' => 't.created_at',
+                'buscar' => ['t.first_name', 't.last_name', 't.email', 't.phone'], 'filtros' => ['etiqueta' => 'n.tag'], 'fecha' => 't.created_at',
                 'orden' => ['fecha' => 't.created_at', 'nombre' => 't.first_name', 'pedidos' => 'pedidos', 'gastado' => 'gastado'],
                 'campos' => ['nombres' => ['first_name', 'texto', true, 100], 'apellidos' => ['last_name', 'texto', false, 100],
                     'telefono' => ['phone', 'texto', false, 20], 'activo' => ['is_active', 'si', false]], 'sin_alta' => true,
