@@ -3,7 +3,8 @@
 trait PanelPermisos {
 
     private const CON_PERMISO = ['informes', 'agenda', 'mostrador', 'pedidos', 'devoluciones', 'zonas', 'prendas', 'inventario', 'categorias', 'marcas',
-        'clientes', 'resenas', 'mensajes', 'suscriptores', 'cupones', 'anuncios', 'gastos', 'tareas', 'comunicados'];
+        'clientes', 'resenas', 'mensajes', 'suscriptores', 'cupones', 'anuncios', 'gastos', 'tareas', 'comunicados',
+        'caja', 'apartados', 'libro', 'movimientos', 'compras', 'proveedores', 'documentos', 'incidencias', 'reuniones'];
 
     private function permisos(): array {
         $puestos = array_column($this->filas('SELECT module, can_view, can_edit FROM role_permissions'), null, 'module');
