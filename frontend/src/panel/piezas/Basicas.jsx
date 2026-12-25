@@ -94,7 +94,7 @@ export const Persona = ({ nombre }) => <span className="p-inicial" aria-hidden="
 export function Historial({ filas }) {
   const { acciones, estados } = usePanel();
   // El detalle guarda claves («pending > processing»): se traducen al mostrarlas.
-  const leer = (texto) => String(texto || '').replace(/[a-z_]{3,}/g, (clave) => estados[clave]?.[0] ?? clave).replace(' > ', ' → ');
+  const leer = (texto) => String(texto || '').replace(/^([a-z_]+) > ([a-z_]+)/, (_, antes, ahora) => `${estados[antes]?.[0] ?? antes} → ${estados[ahora]?.[0] ?? ahora}`);
   if (!filas.length) return <p className="text-[color:var(--p-gris)]">Todavía no hay cambios registrados.</p>;
   return (
     <ol className="p-linea-tiempo">
