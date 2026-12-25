@@ -19,7 +19,7 @@ trait PanelNegocio {
             // Un mes cerrado muestra lo que se guardó al cerrarlo.
             $entra = (float)($cierre['sales'] ?? $ventas[$mes] ?? 0);
             $sale = (float)($cierre['expenses'] ?? $gastos[$mes] ?? 0);
-            return ['mes' => $mes, 'ventas' => $entra, 'compras' => 0, 'gastos' => $sale, 'resultado' => round($entra - $sale, 2),
+            return ['mes' => $mes, 'ventas' => $entra, 'gastos' => $sale, 'resultado' => round($entra - $sale, 2),
                 'cerrado' => $cierre !== null, 'cerrado_por' => $cierre['user_name'] ?? null, 'cerrable' => $cierre === null && $mes < date('Y-m')];
         }, range(1, 12));
         $rubros = $this->filas('SELECT category AS nombre, SUM(amount) AS importe FROM expenses WHERE is_paid = 1 AND due_on >= ? AND due_on < ? GROUP BY 1 ORDER BY 2 DESC', $rango);
