@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import Layout from './componentes/layout/Layout';
@@ -24,6 +25,9 @@ import FavoritosProveedor from './contextos/FavoritosProveedor';
 import CarritoProveedor from './contextos/CarritoProveedor';
 import BusquedaProveedor from './contextos/BusquedaProveedor';
 
+// El panel se descarga solo cuando alguien del equipo entra.
+const Panel = lazy(() => import('./panel/Entrada'));
+
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
@@ -33,6 +37,7 @@ export default function App() {
           <CarritoProveedor>
             <BusquedaProveedor>
               <Routes>
+                <Route path="panel/*" element={<Suspense fallback={null}><Panel /></Suspense>} />
                 <Route element={<Layout />}>
                   <Route index element={<Inicio />} />
                   <Route path="catalogo" element={<Catalogo />} />
