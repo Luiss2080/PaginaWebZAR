@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useLectura, usePanel } from '../contexto';
 import { dinero, numero } from '../formato';
 import { Carga, Dialogo, Encabezado, Vacio } from '../piezas/Basicas';
@@ -13,7 +14,7 @@ const existencias = (prenda) => prenda.variantes.reduce((suma, v) => suma + v.st
 
 /** Venta en la tienda: elegir prendas, cobrar y entregar en el acto. */
 export default function Mostrador() {
-  const { pedir, avisar, refrescar } = usePanel();
+  const { raiz, modulos, pedir, avisar, refrescar } = usePanel();
   const { datos, error, recargar } = useLectura('mostrador');
   const [texto, setTexto] = useState('');
   const [categoria, setCategoria] = useState('');
@@ -54,7 +55,9 @@ export default function Mostrador() {
 
   return (
     <>
-      <Encabezado miga={[['Ventas'], ['Mostrador']]} titulo="Venta en" resalte="mostrador" subtitulo="Se entrega y se cobra en el momento; las existencias se descuentan solas." icono="caja" />
+      <Encabezado miga={[['Ventas'], ['Mostrador']]} titulo="Venta en" resalte="mostrador" subtitulo="Se entrega y se cobra en el momento; las existencias se descuentan solas." icono="caja">
+        {!modulos.caja.oculto && <Link className={`p-boton ${datos.caja ? '' : 'fuerte'}`} to={`${raiz}/caja/${datos.caja ? datos.caja.id : 'nuevo'}`}><Icono nombre="candado" />{datos.caja ? `Caja ${datos.caja.numero} abierta` : 'Abrir la caja'}</Link>}
+      </Encabezado>
       <div className="p-dos">
         <section className="grid gap-3">
           <div className="p-carta grid gap-3 !p-4">

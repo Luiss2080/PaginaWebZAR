@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { usePanel } from '../contexto';
-import { dinero, fechaHora } from '../formato';
+import { dinero, fecha, fechaHora } from '../formato';
 import { Encabezado } from '../piezas/Basicas';
 import Icono from '../piezas/Icono';
 import { PAGO_MOSTRADOR } from '../modulos';
@@ -9,9 +9,9 @@ export default function Recibo({ venta, otra }) {
   const { raiz, yo, marca } = usePanel();
   return (
     <>
-      <Encabezado miga={[['Ventas'], ['Mostrador']]} titulo="Venta" resalte="registrada" icono="caja">
+      <Encabezado miga={[['Ventas'], ['Mostrador']]} titulo={venta.apartar ? 'Apartado' : 'Venta'} resalte={venta.apartar ? 'registrado' : 'registrada'} icono="caja">
         <button type="button" className="p-boton" onClick={() => window.print()}><Icono nombre="imprimir" />Imprimir</button>
-        <Link className="p-boton" to={`${raiz}/pedidos/${venta.id}`}>Ver el pedido</Link>
+        <Link className="p-boton" to={`${raiz}/${venta.apartar ? 'apartados' : 'pedidos'}/${venta.id}`}>{venta.apartar ? 'Ver el apartado' : 'Ver el pedido'}</Link>
         <button type="button" className="p-boton fuerte" onClick={otra}><Icono nombre="mas" />Otra venta</button>
       </Encabezado>
       <section className="p-carta p-recibo">
@@ -23,6 +23,7 @@ export default function Recibo({ venta, otra }) {
           {venta.cliente && <div><dt>Cliente</dt><dd>{venta.cliente}</dd></div>}
           <div><dt>Atendió</dt><dd>{yo.nombre}</dd></div>
           <div className="text-xl"><dt className="!text-[color:var(--p-tinta)]">Total</dt><dd className="font-semibold">{dinero(venta.total)}</dd></div>
+          {venta.apartar && <><div><dt>Señal</dt><dd>{dinero(venta.sena)}</dd></div><div><dt>Saldo</dt><dd className="font-semibold">{dinero(venta.total - venta.sena)}</dd></div><div><dt>Fecha límite</dt><dd>{fecha(venta.vence)}</dd></div></>}
         </dl>
       </section>
     </>
