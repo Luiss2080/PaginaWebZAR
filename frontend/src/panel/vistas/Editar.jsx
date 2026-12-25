@@ -1,4 +1,4 @@
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useLectura, usePanel } from '../contexto';
 import { Carga, Encabezado, Vacio } from '../piezas/Basicas';
 import Formulario from '../piezas/Formulario';
@@ -6,9 +6,10 @@ import Formulario from '../piezas/Formulario';
 export default function Editar({ clave }) {
   const { id } = useParams();
   const { modulos } = usePanel();
+  const [dados] = useSearchParams();
   const modulo = modulos[clave];
   if (!modulo.campos || (!id && !modulo.alta)) return <Vacio titulo="Este módulo no se edita">Los registros llegan desde la tienda.</Vacio>;
-  return id ? <Existente clave={clave} id={id} modulo={modulo} /> : <Hoja clave={clave} modulo={modulo} inicial={modulo.nuevo ?? {}} />;
+  return id ? <Existente clave={clave} id={id} modulo={modulo} /> : <Hoja clave={clave} modulo={modulo} inicial={{ ...modulo.nuevo, ...Object.fromEntries(dados) }} />;
 }
 
 function Existente({ clave, id, modulo }) {
