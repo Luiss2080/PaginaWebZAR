@@ -73,11 +73,12 @@ export default function Lista({ clave }) {
       <Encabezado miga={[[modulo.grupo], [modulo.titulo]]} titulo={modulo.encabezado[0]} resalte={modulo.encabezado[1]} subtitulo={modulo.subtitulo} icono={modulo.icono}>
         <button type="button" className="p-boton" onClick={exportar} disabled={bajando}><Icono nombre="descargar" />{bajando ? 'Exportando…' : 'Exportar'}</button>
         <button type="button" className="p-boton" onClick={() => { recargar(); refrescar(); }}><Icono nombre="actualizar" />Actualizar</button>
+        {modulo.enlace && !modulo.soloLectura && <Link to={`${raiz}/${modulo.enlace[1]}`} className="p-boton fuerte"><Icono nombre="mas" />{modulo.enlace[0]}</Link>}
         {modulo.alta && <Link to={`${raiz}/${clave}/nuevo`} className="p-boton fuerte"><Icono nombre="mas" />{modulo.alta}</Link>}
       </Encabezado>
 
       <div className="p-kpis">
-        {cifras.map(([estado, titulo], i) => (
+        {modulo.cifras ? datos && modulo.cifras(datos).map(([titulo, valor, tono], i) => <Cifra key={titulo} orden={i} titulo={titulo} valor={valor} tono={tono} />) : cifras.map(([estado, titulo], i) => (
           <Cifra key={titulo} orden={i} titulo={titulo} tono={estado ? estados[estado]?.[1] : undefined} valor={numero(estado ? resumen?.[estado] ?? 0 : resumen?.total ?? 0)} parte={estado ? ((resumen?.[estado] ?? 0) / (resumen?.total || 1)) * 100 : undefined} onClick={() => poner({ estado })} />
         ))}
       </div>

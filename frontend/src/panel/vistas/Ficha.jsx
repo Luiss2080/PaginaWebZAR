@@ -16,14 +16,19 @@ export default function Ficha({ clave }) {
   const { registro, relacionados, historial } = datos;
   const nombre = registro[modulo.nombre] ?? `#${registro.id}`;
   const Propia = fichas[clave];
+  const editable = !modulo.editable || modulo.editable(registro);
 
-  /** Ejecuta una acción y deja la ficha al día. Devuelve los errores por campo, si los hay. */
-  const accion = async (cual, cuerpo, aviso = 'Cambios guardados') => {
+  /** Ejecuta una acción y deja la ficha al día. Lanza el error: lo muestra quien tiene el formulario. */
+  const enviar = async (cual, cuerpo, aviso = 'Cambios guardados') => {
+    await pedir(`${clave}/${id}/${cual}`, cuerpo);
+    avisar(aviso);
+    recargar();
+    refrescar();
+  };
+  /** Igual, pero muestra el error por su cuenta. Devuelve los errores por campo, si los hay. */
+  const accion = async (cual, cuerpo, aviso) => {
     try {
-      await pedir(`${clave}/${id}/${cual}`, cuerpo);
-      avisar(aviso);
-      recargar();
-      refrescar();
+      await enviar(cual, cuerpo, aviso);
       return null;
     } catch (fallo) {
       avisar(fallo.message, 'mal');
@@ -44,12 +49,12 @@ export default function Ficha({ clave }) {
     <>
       <Encabezado miga={[[modulo.titulo, clave], [nombre]]} titulo={nombre} subtitulo={modulo.debajo && registro[modulo.debajo] ? registro[modulo.debajo] : undefined} icono={modulo.icono}>
         <button type="button" className="p-boton" onClick={() => window.print()}><Icono nombre="imprimir" />Imprimir</button>
-        {modulo.borrar && !(modulo.ocultar && !registro.visible) && <button type="button" className="p-boton" onClick={eliminar}><Icono nombre="borrar" />{modulo.ocultar ? 'Ocultar' : 'Eliminar'}</button>}
-        {modulo.campos && <Link to={`${raiz}/${clave}/${id}/editar`} className="p-boton fuerte"><Icono nombre="editar" />Editar</Link>}
+        {modulo.borrar && editable && !(modulo.ocultar && !registro.visible) && <button type="button" className="p-boton" onClick={eliminar}><Icono nombre="borrar" />{modulo.ocultar ? 'Ocultar' : 'Eliminar'}</button>}
+        {modulo.campos && !modulo.sinEdicion && editable && <Link to={`${raiz}/${clave}/${id}/editar`} className="p-boton fuerte"><Icono nombre="editar" />Editar</Link>}
       </Encabezado>
       <div className="p-dos">
         <div className="grid gap-4">
-          {Propia && <fieldset disabled={modulo.soloLectura} className="contents"><Propia registro={registro} relacionados={relacionados} accion={accion} /></fieldset>}
+          {Propia && <fieldset disabled={modulo.soloLectura} className="contents"><Propia registro={registro} relacionados={relacionados} historial={historial} accion={accion} enviar={enviar} /></fieldset>}
           <section className="p-carta"><h2 className="mb-4">Historial</h2><Historial filas={historial} /></section>
         </div>
         <aside className="p-carta lg:order-none">

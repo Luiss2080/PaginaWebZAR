@@ -30,8 +30,9 @@ export default function Tabla({ modulo, filas, orden, ordenar, abrir, eliminar }
           </tr>
         </thead>
         <tbody>
-          {filas.map((fila) => (
-            <tr key={fila.id} className="cursor-pointer" onClick={(e) => !e.target.closest('a, button') && !window.getSelection().toString() && abrir(fila)}>
+          {filas.map((fila) => {
+            const editable = !modulo.editable || modulo.editable(fila);
+            return <tr key={fila.id} className="cursor-pointer" onClick={(e) => !e.target.closest('a, button') && !window.getSelection().toString() && abrir(fila)}>
               {columnas.map((c, i) => (
                 <td key={c.clave} data-titulo={c.titulo} className={DERECHA.includes(c.tipo) ? 'num' : ''}>
                   {i === 0 ? <Principal modulo={modulo} fila={fila} columna={c} ruta={`${raiz}/${clave}/${fila.id}`} /> : <Valor tipo={c.tipo} valor={c.textos ? c.textos[fila[c.clave]] ?? fila[c.clave] : fila[c.clave]} fila={fila} />}
@@ -40,12 +41,12 @@ export default function Tabla({ modulo, filas, orden, ordenar, abrir, eliminar }
               <td>
                 <div className="p-acciones">
                   <Link className="p-accion" to={`${raiz}/${clave}/${fila.id}`} aria-label="Ver la ficha" title="Ver"><Icono nombre="ver" /></Link>
-                  {modulo.campos && <Link className="p-accion" to={`${raiz}/${clave}/${fila.id}/editar`} aria-label="Editar" title="Editar"><Icono nombre="editar" /></Link>}
-                  {modulo.borrar && !(modulo.ocultar && !fila.visible) && <button type="button" className="p-accion mal" onClick={() => eliminar(fila)} aria-label={modulo.ocultar ? 'Ocultar' : 'Eliminar'} title={modulo.ocultar ? 'Ocultar' : 'Eliminar'}><Icono nombre="borrar" /></button>}
+                  {modulo.campos && !modulo.sinEdicion && editable && <Link className="p-accion" to={`${raiz}/${clave}/${fila.id}/editar`} aria-label="Editar" title="Editar"><Icono nombre="editar" /></Link>}
+                  {modulo.borrar && editable && !(modulo.ocultar && !fila.visible) && <button type="button" className="p-accion mal" onClick={() => eliminar(fila)} aria-label={modulo.ocultar ? 'Ocultar' : 'Eliminar'} title={modulo.ocultar ? 'Ocultar' : 'Eliminar'}><Icono nombre="borrar" /></button>}
                 </div>
               </td>
-            </tr>
-          ))}
+            </tr>;
+          })}
         </tbody>
       </table>
     </div>
