@@ -1,10 +1,11 @@
 <?php
 /**
- * Datos de demostración del panel: clientes, pedidos de los últimos 90 días, reseñas por aprobar, mensajes y campañas.
+ * Datos de demostración del panel: clientes, pedidos de los últimos 90 días, reseñas por aprobar, mensajes y campañas y operación diaria.
  * Todo queda marcado (correos @demo.zar.test, nota DEMO) y se retira con --quitar.
  * Uso:  php scripts/datos_demostracion.php [--quitar]
  */
 
+require __DIR__ . '/demostracion_operacion.php';
 $config = require __DIR__ . '/../config/database.php';
 $dsn = sprintf('mysql:host=%s;dbname=%s;charset=%s', $config['host'], $config['database'], $config['charset']);
 $pdo = new PDO($dsn, $config['username'], $config['password'], $config['options']);
@@ -23,6 +24,7 @@ foreach (['contact_messages', 'subscribers'] as $tabla) $hacer("DELETE FROM $tab
 $hacer("DELETE FROM coupons WHERE description LIKE 'Demostración%'");
 $hacer("DELETE FROM announcements WHERE text = 'Nueva temporada: abrigos y punto ya disponibles'");
 foreach (['expenses', 'tasks', 'notices'] as $tabla) $hacer("DELETE FROM $tabla WHERE user_name = 'Demostración'");
+quitar_operacion($hacer);
 $hacer("DELETE FROM settings WHERE name = 'meta_mensual' AND value IN ('', '3500')");
 $hacer("DELETE FROM users WHERE email LIKE '%@demo.zar.test' AND id NOT IN (SELECT user_id FROM orders WHERE user_id IS NOT NULL)");
 if (in_array('--quitar', $argv, true)) {
@@ -90,6 +92,7 @@ foreach ([['Contar las existencias del almacén', 'alta', 0, 'pendiente'], ['Fot
 }
 $hacer("INSERT INTO notices (title, body, is_pinned, user_name) VALUES ('Horario de fin de año', 'El 31 cerramos a las 14:00. El 1 de enero no abrimos.', 1, 'Demostración'),
     ('Cambios por talla', 'Antes de aprobar un cambio, comprueba que la talla pedida esté en el inventario.', 0, 'Demostración')");
+cargar_operacion($hacer, $pdo, $equipo, $clientes);
 // La meta solo se propone: si ya hay una, se respeta.
 $hacer("INSERT IGNORE INTO settings (name, value) VALUES ('meta_mensual', '3500')");
 $pdo->commit();
