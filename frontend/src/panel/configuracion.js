@@ -1,0 +1,51 @@
+import { pedirPanel } from '../servicios/api';
+import { acciones, estados, modulos } from './modulos';
+import { fichas } from './fichas';
+
+export const configuracion = {
+  raiz: '/panel',
+  api: pedirPanel,
+  marca: { nombre: 'ZAR', lema: 'Panel de gestión', bienvenida: 'Pedidos, catálogo, clientes y campañas de la tienda en un solo lugar.', foto: '/img/product-8.jpg' },
+  tiendaPublica: '/',
+  modulos,
+  estados,
+  acciones,
+  fichas,
+  paginas: {
+    inicio: { titulo: 'Inicio', detalle: 'Cómo va la tienda', icono: 'inicio' },
+    informes: { titulo: 'Informes', detalle: 'Ventas, prendas y clientes', icono: 'grafico' },
+    ajustes: { titulo: 'Ajustes', detalle: 'Datos y reglas de la tienda', icono: 'ajustes', solo: 'admin' },
+    perfil: { titulo: 'Mi perfil', detalle: 'Tus datos y tu actividad', icono: 'equipo' },
+  },
+  secciones: [
+    { titulo: 'General', detalle: 'Resumen e informes', icono: 'inicio', items: ['inicio', 'informes'] },
+    { titulo: 'Ventas', detalle: 'Pedidos y entregas', icono: 'bolsa', items: ['pedidos', 'devoluciones', 'zonas'] },
+    { titulo: 'Catálogo', detalle: 'Prendas y existencias', icono: 'prenda', items: ['prendas', 'inventario', 'categorias', 'marcas'] },
+    { titulo: 'Relación', detalle: 'Clientes y opiniones', icono: 'personas', items: ['clientes', 'resenas', 'mensajes', 'suscriptores'] },
+    { titulo: 'Promoción', detalle: 'Cupones y anuncios', icono: 'cupon', items: ['cupones', 'anuncios'] },
+    { titulo: 'Administración', detalle: 'Equipo y ajustes', icono: 'ajustes', items: ['equipo', 'auditoria', 'ajustes'] },
+  ],
+  avisosDe: [['pedidos', 'Pedidos por preparar', '?estado=pending'], ['devoluciones', 'Devoluciones en curso', ''], ['resenas', 'Reseñas por aprobar', '?estado=pending'], ['mensajes', 'Mensajes sin leer', '?estado=new'], ['inventario', 'Variantes por agotarse', '?estado=baja']],
+  buscarEn: [['pedidos', 'pedidos', 'bolsa'], ['prendas', 'prendas', 'prenda'], ['clientes', 'clientes', 'personas']],
+  accesoRapido: { texto: 'Nueva prenda', ruta: 'prendas/nuevo' },
+  accesos: ['pedidos', 'inventario', 'cupones', 'informes'],
+  coloresPedido: { pending: '#c07a10', processing: '#2a5f9e', shipped: '#e28a5e', delivered: '#1f8a6f', cancelled: '#a02a3c' },
+  informes: {
+    ventas: { titulo: 'Ventas por día', detalle: 'Pedidos e importe de cada jornada', nombre: 'Día', unidades: 'Pedidos', icono: 'grafico', dia: true },
+    prendas: { titulo: 'Prendas más vendidas', detalle: 'Unidades e importe por prenda', nombre: 'Prenda', icono: 'prenda' },
+    categorias: { titulo: 'Ventas por categoría', detalle: 'Qué parte del catálogo vende más', nombre: 'Categoría', icono: 'carpeta' },
+    marcas: { titulo: 'Ventas por marca', detalle: 'Comparación entre firmas', nombre: 'Marca', icono: 'etiqueta' },
+    tallas: { titulo: 'Tallas y colores', detalle: 'Las variantes que más salen', nombre: 'Variante', icono: 'cajas' },
+    clientes: { titulo: 'Mejores clientes', detalle: 'Quién compra más en el periodo', nombre: 'Cliente', unidades: 'Pedidos', icono: 'personas' },
+    pagos: { titulo: 'Métodos de pago', detalle: 'Cómo prefieren pagar', nombre: 'Método', unidades: 'Pedidos', icono: 'dinero' },
+    cupones: { titulo: 'Uso de cupones', detalle: 'Descuento entregado por código', nombre: 'Cupón', unidades: 'Pedidos', importe: 'Descuento', icono: 'cupon' },
+    inventario: { titulo: 'Valor del inventario', detalle: 'Existencias actuales a precio de venta', nombre: 'Prenda', importe: 'Valor', icono: 'tienda', fijo: true },
+  },
+  ajustes: [
+    { clave: 'tienda_nombre', titulo: 'Nombre de la tienda', obligatorio: true },
+    { clave: 'tienda_horario', titulo: 'Horario de atención', obligatorio: true, ayuda: 'Se muestra al pie de la tienda.' },
+    { clave: 'whatsapp', titulo: 'WhatsApp', obligatorio: true, ayuda: 'Con código de país y sin espacios.' },
+    { clave: 'dias_devolucion', titulo: 'Días para devolver', tipo: 'numero', obligatorio: true, ayuda: 'Plazo que se aplica a los pedidos entregados.' },
+    { clave: 'stock_minimo', titulo: 'Aviso de existencias', tipo: 'numero', obligatorio: true, ayuda: 'Desde esta cantidad la variante se marca por agotarse.' },
+  ],
+};
