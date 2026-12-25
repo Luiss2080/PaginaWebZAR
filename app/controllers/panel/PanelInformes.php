@@ -12,12 +12,18 @@ trait PanelInformes {
             'inventario' => $n("SELECT COUNT(*) FROM product_variants WHERE stock <= (SELECT CAST(value AS UNSIGNED) FROM settings WHERE name = 'stock_minimo')"),
             'gastos' => $n('SELECT COUNT(*) FROM expenses WHERE is_paid = 0 AND due_on < CURDATE()'),
             'tareas' => $n("SELECT COUNT(*) FROM tasks WHERE status = 'pendiente'"),
+            'apartados' => $n("SELECT COUNT(*) FROM layaways WHERE status = 'activo' AND due_on < CURDATE()"),
+            'compras' => $n("SELECT COUNT(*) FROM purchases WHERE status = 'pedida'"),
+            'documentos' => $n('SELECT COUNT(*) FROM documents WHERE due_on <= CURDATE() + INTERVAL 30 DAY'),
+            'incidencias' => $n("SELECT COUNT(*) FROM incidents WHERE status = 'abierta'"),
         ];
     }
 
     private function opciones(): array {
         $lista = fn($tabla) => $this->filas("SELECT id AS valor_id, name AS texto FROM $tabla " . ($tabla === 'brands' ? '' : 'WHERE is_active = 1 ') . 'ORDER BY name');
-        return ['categorias' => $lista('categories'), 'marcas' => $lista('brands'), 'prendas' => $lista('products'),
+        return ['proveedores' => $this->filas('SELECT name AS valor_id, name AS texto FROM vendors WHERE is_active = 1 ORDER BY name'),
+            'variantes' => $this->filas("SELECT id AS valor_id, product_id AS prenda_id, CONCAT(size, ', ', color_name) AS texto FROM product_variants ORDER BY id"),
+            'categorias' => $lista('categories'), 'marcas' => $lista('brands'), 'prendas' => $lista('products'),
             'equipo' => $this->filas("SELECT id AS valor_id, TRIM(CONCAT(first_name, ' ', last_name)) AS texto FROM users WHERE role <> 'customer' AND is_active = 1 ORDER BY first_name")];
     }
 
@@ -42,9 +48,10 @@ trait PanelInformes {
             'clientes' => [
                 'pedidos' => $this->filas('SELECT id, order_number AS numero, status AS estado, total_amount AS total, created_at AS fecha FROM orders WHERE user_id = ? ORDER BY id DESC LIMIT 20', [$id]),
                 'resenas' => $this->filas('SELECT r.id, p.name AS prenda, r.rating AS nota, r.status AS estado FROM reviews r JOIN products p ON p.id = r.product_id WHERE r.user_id = ? ORDER BY r.id DESC LIMIT 10', [$id]),
+                'apartados' => $this->filas("SELECT id, CONCAT('A-', id) AS numero, total, due_on AS vence FROM layaways WHERE status = 'activo' AND REPLACE(phone, ' ', '') = (SELECT REPLACE(phone, ' ', '') FROM users WHERE id = ?) ORDER BY due_on", [$id]),
             ],
             'cupones' => ['pedidos' => $this->filas('SELECT id, order_number AS numero, status AS estado, total_amount AS total, created_at AS fecha FROM orders WHERE coupon_code = (SELECT code FROM coupons WHERE id = ?) ORDER BY id DESC LIMIT 20', [$id])],
-            default => [],
+            default => $this->relacionCaja($recurso, $id) ?? $this->relacionDinero($recurso, $id) ?? $this->relacionOrganizacion($recurso, $id) ?? [],
         };
     }
 
@@ -87,7 +94,13 @@ trait PanelInformes {
         $fin = date('Y-m-d', strtotime("$hasta +1 day"));
         $rango = [$desde, $fin];
         $pedidos = "FROM orders WHERE status <> 'cancelled' AND created_at >= ? AND created_at < ?";
+        if ($clave === 'gastos' && !$this->puedeVer('gastos') || $clave === 'compras' && !$this->puedeVer('compras')) $this->error('Tu rol no tiene acceso a esta sección', 403);
         $filas = match ($clave) {
+            'horas' => $this->filas("SELECT HOUR(created_at) AS nombre, COUNT(*) AS unidades, SUM(total_amount) AS importe $pedidos GROUP BY 1 ORDER BY 1", $rango),
+            'semana' => $this->filas("SELECT WEEKDAY(created_at) AS nombre, COUNT(*) AS unidades, SUM(total_amount) AS importe $pedidos GROUP BY 1 ORDER BY 1", $rango),
+            'gastos' => $this->filas('SELECT category AS nombre, COUNT(*) AS unidades, SUM(amount) AS importe FROM expenses WHERE is_paid = 1 AND due_on >= ? AND due_on < ? GROUP BY 1 ORDER BY 3 DESC', $rango),
+            'compras' => $this->filas("SELECT p.vendor AS nombre, SUM(i.quantity) AS unidades, SUM(i.quantity * i.cost) AS importe FROM purchases p JOIN purchase_items i ON i.purchase_id = p.id
+                WHERE p.status = 'recibida' AND p.received_on >= ? AND p.received_on < ? GROUP BY 1 ORDER BY 3 DESC", $rango),
             'ventas' => $this->filas("SELECT DATE_FORMAT(created_at, '%Y-%m-%d') AS nombre, COUNT(*) AS unidades, SUM(total_amount) AS importe $pedidos GROUP BY 1 ORDER BY 1", $rango),
             'prendas' => $this->ventasPor('p.name', $desde, $fin, 100),
             'categorias' => $this->ventasPor('c.name', $desde, $fin, 100),
