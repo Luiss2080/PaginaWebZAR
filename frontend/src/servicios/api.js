@@ -225,3 +225,53 @@ export function crearPedido(datos) {
 export function obtenerPedidos() {
   return pedirJson('/api/pedidos');
 }
+
+/** Lo que el panel decide y la tienda muestra: zonas de envío, anuncios y plazos. */
+export function obtenerTienda() {
+  return pedirJson('/api/tienda');
+}
+
+export function obtenerTotales({ zona = '', cupon = '' } = {}) {
+  return pedirJson(`/api/totales?${new URLSearchParams({ zona, cupon })}`);
+}
+
+export function obtenerExistencias(productoId) {
+  return pedirJson(`/api/existencias/${productoId}`);
+}
+
+export function obtenerResenas(productoId) {
+  return pedirJson(`/api/resenas/${productoId}`);
+}
+
+export function enviarResena(productoId, datos) {
+  return pedirJsonMetodo(`/api/resenas/${productoId}`, 'POST', datos);
+}
+
+export function pedirDevolucion(datos) {
+  return pedirJsonMetodo('/api/devoluciones', 'POST', datos);
+}
+
+export function enviarContacto(datos) {
+  return pedirJsonMetodo('/api/contacto', 'POST', datos);
+}
+
+export function suscribir(email) {
+  return pedirJsonMetodo('/api/suscribir', 'POST', { email });
+}
+
+/** Panel de gestión: sin `cuerpo` lee; con `cuerpo` escribe. El error trae `status` y `campos`. */
+export async function pedirPanel(ruta, cuerpo) {
+  const respuesta = await fetch(`${BASE}/api/panel/${ruta}`, {
+    method: cuerpo === undefined ? 'GET' : 'POST',
+    headers: { 'Content-Type': 'application/json', 'X-Panel': '1' },
+    body: cuerpo === undefined ? undefined : JSON.stringify(cuerpo),
+  });
+  const datos = await respuesta.json().catch(() => null);
+  if (!respuesta.ok || datos === null) {
+    const error = new Error(datos?.error ?? 'No hay conexión con el servidor');
+    error.status = respuesta.status;
+    error.campos = datos?.campos ?? {};
+    throw error;
+  }
+  return datos;
+}
