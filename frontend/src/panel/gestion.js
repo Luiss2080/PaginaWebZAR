@@ -8,12 +8,12 @@ export const gestion = {
   gastos: {
     titulo: 'Gastos', singular: 'gasto', detalle: 'Pagos del negocio', icono: 'recibo', grupo: 'Dinero', nombre: 'concepto', debajo: 'proveedor', borrar: true, alta: 'Nuevo gasto',
     encabezado: ['Gastos del', 'negocio'], subtitulo: 'Lo pagado se descuenta en el balance del mes.', busca: 'Concepto, proveedor o nota', estados: ['vencido', 'por_pagar', 'pagado'], orden: ['dia', 'desc'], porFecha: true,
-    filtros: [{ clave: 'rubro', titulo: 'Rubro', opciones: pares(RUBROS) }],
+    filtros: [{ clave: 'rubro', titulo: 'Rubro', opciones: pares(RUBROS) }, { clave: 'proveedor', titulo: 'Proveedor', origen: 'proveedores' }],
     columnas: [{ clave: 'concepto', titulo: 'Concepto', orden: 'concepto' }, { clave: 'rubro', titulo: 'Rubro', textos: RUBROS }, { clave: 'dia', titulo: 'Fecha', tipo: 'fecha', orden: 'dia' }, { clave: 'importe', titulo: 'Importe', tipo: 'dinero', orden: 'importe' }, ESTADO],
     datos: [{ clave: 'rubro', titulo: 'Rubro', textos: RUBROS }, { clave: 'dia', titulo: 'Fecha', tipo: 'fecha' }, { clave: 'proveedor', titulo: 'Proveedor' }, { clave: 'importe', titulo: 'Importe', tipo: 'dinero' }, { clave: 'persona', titulo: 'Lo cargó' }],
     campos: [
       { clave: 'concepto', titulo: 'Concepto', obligatorio: true, maximo: 160 }, { clave: 'rubro', titulo: 'Rubro', tipo: 'lista', opciones: pares(RUBROS), obligatorio: true }, { clave: 'importe', titulo: 'Importe (€)', tipo: 'dinero', obligatorio: true },
-      { clave: 'dia', titulo: 'Fecha de pago', tipo: 'fecha', obligatorio: true }, { clave: 'proveedor', titulo: 'Proveedor', maximo: 160 }, { clave: 'pagado', titulo: 'Ya está pagado', tipo: 'si' }, { clave: 'nota', titulo: 'Nota', tipo: 'largo', ancho: true }
+      { clave: 'dia', titulo: 'Fecha de pago', tipo: 'fecha', obligatorio: true }, { clave: 'proveedor', titulo: 'Proveedor', origen: 'proveedores', maximo: 160 }, { clave: 'pagado', titulo: 'Ya está pagado', tipo: 'si' }, { clave: 'nota', titulo: 'Nota', tipo: 'largo', ancho: true }
     ],
     vacio: 'Registra el alquiler, los sueldos o los servicios para ver el resultado del mes.'
   },
