@@ -41,7 +41,9 @@ trait PanelCrud {
             $resumen[$grupo['estado']] = (int)$grupo['n'];
             $resumen['total'] += (int)$grupo['n'];
         }
-        return compact('filas', 'total', 'pagina', 'paginas', 'resumen');
+        $salida = compact('filas', 'total', 'pagina', 'paginas', 'resumen');
+        if (isset($d['sumar'])) $salida['importes'] = (object)array_map('floatval', array_column($this->filas("SELECT {$d['estado']} AS estado, SUM({$d['sumar']}) AS total FROM {$d['desde']} WHERE $dondeTodos GROUP BY 1", $valoresTodos), 'total', 'estado'));
+        return $salida;
     }
 
     private function registro(array $d, int $id): array {
@@ -52,10 +54,12 @@ trait PanelCrud {
     }
 
     /** Las etapas a las que puede pasar: el tablero las usa y no decide por su cuenta. */
-    private function conPasos(string $tabla, array $fila): array {
+    private function conPasos(?string $tabla, array $fila): array {
         return match ($tabla) {
             'orders' => $fila + ['pasos' => self::PASOS_PEDIDO[$fila['estado']] ?? []],
             'tasks' => $fila + ['pasos' => array_values(array_diff(self::ESTADOS_TAREA, [$fila['estado']]))],
+            'incidents' => $fila + ['pasos' => self::PASOS_INCIDENCIA[$fila['estado']]],
+            'purchases' => $fila + ['pasos' => self::PASOS_COMPRA[$fila['estado']]],
             default => $fila,
         };
     }
@@ -72,10 +76,12 @@ trait PanelCrud {
     private function guardar(string $recurso, array $d, ?int $id): never {
         if (empty($d['campos'])) $this->error('Este módulo no se edita', 405);
         if ($id === null && !empty($d['sin_alta'])) $this->error('Las cuentas de cliente se crean desde la tienda', 405);
-        if ($id !== null) $this->protegerMes($recurso, $this->registro($d, $id));
+        if ($id !== null && !empty($d['sin_edicion'])) $this->error('Este registro no se puede modificar', 405);
+        $previo = $id === null ? null : $this->registro($d, $id);
+        if ($previo) { $this->protegerMes($recurso, $previo); $this->protegerOperacion($recurso, $previo); }
 
         [$columnas, $errores] = $this->validar($d['campos'], $id === null);
-        $errores += $this->reglasPropias($recurso, $columnas, $id) + $this->reglasGestion($recurso, $columnas);
+        $errores += $this->reglasPropias($recurso, $columnas, $id) + $this->reglasGestion($recurso, $columnas) + $this->reglasOperacion($recurso, $columnas, $id);
         if ($errores) $this->error('Revisa los campos marcados', 422, $errores);
         if (!empty($d['slug']) && $id === null) $columnas['slug'] = $this->slugLibre($d['tabla'], $columnas['name']);
         if ($recurso === 'equipo' && ($this->cuerpo['clave'] ?? '') !== '') $columnas['password'] = password_hash($this->cuerpo['clave'], PASSWORD_DEFAULT);
@@ -94,8 +100,9 @@ trait PanelCrud {
         }
         $final = $id ?? $nuevo;
         if ($recurso === 'prendas') $this->completarPrenda($final, $id === null);
+        $this->renombrarProveedor($recurso, $previo, $columnas);
         $fila = $this->registro($d, $final);
-        $rotulo = $fila['nombre'] ?? $fila['concepto'] ?? $fila['titulo'] ?? $fila['codigo'] ?? $fila['correo'] ?? $fila['prenda'] ?? $fila['texto'] ?? "#$final";
+        $rotulo = $fila['nombre'] ?? $fila['concepto'] ?? $fila['titulo'] ?? $fila['codigo'] ?? $fila['correo'] ?? $fila['prenda'] ?? $fila['texto'] ?? $fila['numero'] ?? "#$final";
         $this->auditar($id === null ? 'crear' : 'editar', $recurso, $final, (string)$rotulo);
         $this->db->commit();
         $this->responder(['registro' => $fila], $id === null ? 201 : 200);
@@ -124,6 +131,8 @@ trait PanelCrud {
                 'decimal' => is_numeric($v) && $v >= 0 && $v < 1000000 ? null : 'Escribe un importe de 0 o más',
                 'entero' => ctype_digit((string)$v) ? null : 'Escribe un número entero',
                 'fecha' => preg_match('/^\d{4}-\d{2}-\d{2}$/', (string)$v) && strtotime((string)$v) ? null : 'La fecha no es válida',
+                'hora' => preg_match('/^([01]\d|2[0-3]):[0-5]\d$/', (string)$v) ? null : 'Escribe la hora como 18:30',
+                'enlace' => preg_match('#^https://\S+$#', (string)$v) && strlen((string)$v) <= 1000 ? null : 'Usa una dirección que empiece por https://',
                 'color' => preg_match('/^#[0-9a-fA-F]{6}$/', (string)$v) ? null : 'Usa un color como #1a1a1a',
                 'ruta' => preg_match('#^/(?!/)#', (string)$v) ? null : 'Usa una dirección de la tienda, como /novedades',
                 'lista' => in_array($v, $extra, true) ? null : 'Elige una opción de la lista',
@@ -148,6 +157,7 @@ trait PanelCrud {
         if ($modo === null) $this->error('Este registro no se elimina', 405);
         $fila = $this->registro($d, $id);
         $this->protegerMes($recurso, $fila);
+        $this->protegerOperacion($recurso, $fila);
         $uso = ['categorias' => 'category_id', 'marcas' => 'brand_id'][$recurso] ?? null;
         if ($uso && $this->valor("SELECT COUNT(*) FROM products WHERE $uso = ?", [$id])) $this->error('Tiene prendas asociadas: cámbialas antes de eliminar', 409);
         if ($modo === 'ocultar') $this->ejecutar("UPDATE {$d['tabla']} SET is_active = 0 WHERE id = ?", [$id]);

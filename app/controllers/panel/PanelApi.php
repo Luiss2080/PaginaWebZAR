@@ -8,6 +8,9 @@ require_once __DIR__ . '/PanelGestion.php';
 require_once __DIR__ . '/PanelPermisos.php';
 require_once __DIR__ . '/PanelNegocio.php';
 require_once __DIR__ . '/PanelMostrador.php';
+require_once __DIR__ . '/PanelCaja.php';
+require_once __DIR__ . '/PanelDinero.php';
+require_once __DIR__ . '/PanelOrganizacion.php';
 
 /**
  * Entrada del panel: /api/panel/...
@@ -16,9 +19,10 @@ require_once __DIR__ . '/PanelMostrador.php';
  *   GET  {modulo} · {modulo}/{id}     POST {modulo} · {modulo}/{id} · {modulo}/{id}/{accion}
  */
 class PanelApi extends PanelBase {
-    use PanelCrud, PanelAcciones, PanelInformes, PanelGestion, PanelPermisos, PanelNegocio, PanelMostrador;
+    use PanelCrud, PanelAcciones, PanelInformes, PanelGestion, PanelPermisos, PanelNegocio, PanelMostrador, PanelCaja, PanelDinero, PanelOrganizacion;
 
     private const SOLO_ADMIN = ['equipo', 'auditoria', 'ajustes', 'balance', 'permisos'];
+    private const INTENTOS = 8;
 
     public function atender(array $ruta): never {
         [$recurso, $id, $accion] = array_pad($ruta, 3, null);
@@ -67,7 +71,7 @@ class PanelApi extends PanelBase {
     }
 
     private static function definicion(string $recurso): ?array {
-        return self::gestion($recurso) ?? PanelRecursos::de($recurso);
+        return self::gestion($recurso) ?? self::modulosCaja($recurso) ?? self::modulosDinero($recurso) ?? self::modulosOrganizacion($recurso) ?? PanelRecursos::de($recurso);
     }
 
     private function cargarSesion(): void {
@@ -79,11 +83,15 @@ class PanelApi extends PanelBase {
         $this->yo = $fila;
     }
 
+    /** Intentos fallidos que todavía cuentan: los del último cuarto de hora, desde el último desbloqueo. */
+    private function fallosDe(string $correo): int {
+        return (int)$this->valor("SELECT COUNT(*) FROM audit_log WHERE action = 'ingreso_fallido' AND detail = ? AND created_at > NOW() - INTERVAL 15 MINUTE
+            AND id > (SELECT COALESCE(MAX(b.id), 0) FROM audit_log b WHERE b.action = 'desbloquear' AND b.detail = ?)", [$correo, $correo]);
+    }
+
     private function ingresar(): never {
         $correo = strtolower((string)$this->dato('correo'));
-        $fallos = (int)$this->valor("SELECT COUNT(*) FROM audit_log WHERE action = 'ingreso_fallido' AND detail = ?
-            AND created_at > NOW() - INTERVAL 15 MINUTE", [$correo]);
-        if ($fallos >= 8) $this->error('Demasiados intentos. Prueba de nuevo en 15 minutos', 429);
+        if ($this->fallosDe($correo) >= self::INTENTOS) $this->error('Demasiados intentos. Prueba de nuevo en 15 minutos', 429);
 
         $fila = $this->una("SELECT id, password, email, first_name, last_name FROM users
             WHERE email = ? AND is_active = 1 AND role <> 'customer'", [$correo]);

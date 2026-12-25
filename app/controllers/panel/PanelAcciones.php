@@ -8,7 +8,8 @@ trait PanelAcciones {
 
     private function accionar(string $recurso, int $id, string $accion): never {
         $d = self::definicion($recurso);
-        $fila = $this->registro($d, $id);
+        if (empty($d['tabla'])) $this->error('Acción no disponible', 404);
+        $this->registro($d, $id);
         $this->db->beginTransaction();
         $this->valor("SELECT id FROM {$d['tabla']} WHERE id = ? FOR UPDATE", [$id]);
         $fila = $this->registro($d, $id);
@@ -24,7 +25,8 @@ trait PanelAcciones {
             'gastos/pagar' => $this->pagarGasto($id, $fila),
             'gastos/repetir' => $this->repetirGasto($fila),
             'tareas/estado' => $this->moverTarea($id, $fila['estado']),
-            default => $this->error('Acción no disponible', 404),
+            default => $this->accionCaja("$recurso/$accion", $id, $fila) ?? $this->accionDinero("$recurso/$accion", $id, $fila) ?? $this->accionOrganizacion("$recurso/$accion", $id, $fila)
+                ?? $this->error('Acción no disponible', 404),
         };
         $this->auditar($accion, $recurso, $id, $detalle);
         $this->db->commit();
