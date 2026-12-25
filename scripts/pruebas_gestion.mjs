@@ -36,7 +36,7 @@ export async function probarGestion({ prueba, admin, persona, borrar }) {
     const gasto = await crear('gastos', { concepto: 'PRUEBAPANEL cierre', rubro: 'otros', importe: 40, dia: `${mes}-03`, pagado: true });
     const de = (respuesta) => respuesta.datos.meses.find((m) => m.mes === mes);
     const antes = de(await admin('/panel/balance?anio=2020'));
-    assert.equal(antes.resultado, antes.ventas - antes.gastos);
+    assert.equal(antes.resultado, antes.ventas - antes.compras - antes.gastos + antes.otros);
     assert.ok(antes.gastos >= 40);
     try {
       assert.equal(de(await admin('/panel/balance', { mes })).cerrado, true);
