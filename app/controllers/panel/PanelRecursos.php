@@ -112,7 +112,7 @@ final class PanelRecursos {
             ],
             'suscriptores' => [
                 'tabla' => 'subscribers', 'nombre' => 'suscriptor', 'desde' => 'subscribers t',
-                'select' => 't.id, t.email AS correo, t.is_active AS activo, t.created_at AS fecha', 'estado' => "IF(t.is_active, 'activo', 'baja')",
+                'select' => 't.id, t.email AS correo, t.is_active AS activo, t.created_at AS fecha', 'estado' => "IF(t.is_active, 'activo', 'retirado')",
                 'buscar' => ['t.email'], 'filtros' => [], 'fecha' => 't.created_at', 'orden' => ['fecha' => 't.created_at', 'correo' => 't.email'],
                 'borrar' => 'fila', 'campos' => ['correo' => ['email', 'correo', true], 'activo' => ['is_active', 'si', false]],
             ],

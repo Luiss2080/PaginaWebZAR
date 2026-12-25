@@ -62,6 +62,7 @@ class PanelApi extends PanelBase {
         if ($id === null) return;
         $fila = $this->una("SELECT id, email AS correo, TRIM(CONCAT(first_name, ' ', last_name)) AS nombre, role AS rol
             FROM users WHERE id = ? AND is_active = 1 AND role <> 'customer'", [(int)$id]);
+        if ($fila) $fila['cargo'] = $fila['rol'] === 'admin' ? 'Administración' : 'Encargado';
         $this->yo = $fila;
     }
 
