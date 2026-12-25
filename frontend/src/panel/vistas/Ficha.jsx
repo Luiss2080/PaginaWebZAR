@@ -49,7 +49,7 @@ export default function Ficha({ clave }) {
       </Encabezado>
       <div className="p-dos">
         <div className="grid gap-4">
-          {Propia && <Propia registro={registro} relacionados={relacionados} accion={accion} />}
+          {Propia && <fieldset disabled={modulo.soloLectura} className="contents"><Propia registro={registro} relacionados={relacionados} accion={accion} /></fieldset>}
           <section className="p-carta"><h2 className="mb-4">Historial</h2><Historial filas={historial} /></section>
         </div>
         <aside className="p-carta lg:order-none">

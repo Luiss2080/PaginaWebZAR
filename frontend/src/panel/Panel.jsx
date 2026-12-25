@@ -7,6 +7,7 @@ import Buscador from './marco/Buscador';
 import Lateral from './marco/Lateral';
 import { Carga, Dialogo, Vacio } from './piezas/Basicas';
 import Icono from './piezas/Icono';
+import { segunPermisos } from './permisos';
 import Ingreso from './vistas/Ingreso';
 import Lista from './vistas/Lista';
 import Ficha from './vistas/Ficha';
@@ -17,7 +18,7 @@ const SIN_MODULO = { titulo: 'Panel', detalle: '', icono: 'inicio' };
 
 /** Armazón común. `configuracion` aporta módulos, textos y vistas propias de cada panel. */
 export default function Panel({ configuracion }) {
-  const { api, raiz, modulos } = configuracion;
+  const { api, raiz } = configuracion;
   const { pathname } = useLocation();
   const [yo, setYo] = useState(undefined);
   const [contadores, setContadores] = useState({});
@@ -72,9 +73,8 @@ export default function Panel({ configuracion }) {
     return () => window.removeEventListener('keydown', atajo);
   }, []);
 
-  const secciones = useMemo(() => configuracion.secciones
-    .map((s) => ({ ...s, items: s.items.map((i) => ({ clave: i, ...configuracion.paginas[i], ...modulos[i] })).filter((i) => !i.solo || i.solo === yo?.rol) }))
-    .filter((s) => s.items.length), [configuracion, modulos, yo]);
+  const propia = useMemo(() => segunPermisos(configuracion, yo), [configuracion, yo]);
+  const { modulos, secciones } = propia;
 
   const segmento = pathname.slice(raiz.length + 1).split('/')[0] || 'inicio';
   const actual = modulos[segmento] ?? configuracion.paginas[segmento] ?? SIN_MODULO;
@@ -82,9 +82,9 @@ export default function Panel({ configuracion }) {
   useEffect(() => { document.title = titulo; }, [titulo]);
 
   const valor = useMemo(() => ({
-    ...configuracion, secciones, yo, contadores, opciones, pedir, avisar, confirmar, refrescar, setYo,
+    ...propia, yo, contadores, opciones, pedir, avisar, confirmar, refrescar, setYo,
     salir: () => pedir('salir', {}).catch(() => {}).then(() => setYo(null)),
-  }), [configuracion, secciones, yo, contadores, opciones, pedir, avisar, confirmar, refrescar]);
+  }), [propia, yo, contadores, opciones, pedir, avisar, confirmar, refrescar]);
 
   if (yo === undefined) return <div className={`panel ${configuracion.tema ?? ''} grid place-items-center`}><div className="w-72"><Carga alto={90} /></div></div>;
 
