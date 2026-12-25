@@ -83,6 +83,8 @@ trait ApiPedidos {
                     billing_address, shipping_address, payment_method, payment_status, coupon_code) VALUES (?, ?, ?, ?, ?, 0, ?, ?, ?, ?, ?, ?)',
                 [$usuarioId, $numero, 'pending', $cuenta['total'], $cuenta['envio'], $cuenta['descuento'], $direccion, $direccion, $metodo, 'pending', $cuenta['cupon']]);
             $pedido = (int)$db->lastInsertId();
+            // Siempre en el mismo orden: dos compras a la vez esperan su turno y no se bloquean entre sí.
+            usort($lineas, fn($a, $b) => $a['productoId'] <=> $b['productoId']);
             foreach ($lineas as $linea) {
                 $this->descontar($hacer, $linea, $pedido);
                 $hacer('INSERT INTO order_items (order_id, product_id, quantity, price, total, size, color_name) VALUES (?, ?, ?, ?, ?, ?, ?)',
@@ -102,6 +104,7 @@ trait ApiPedidos {
     }
 
     private function descontar($hacer, $linea, $pedido) {
+        $hacer('SELECT id FROM products WHERE id = ? FOR UPDATE', [$linea['productoId']]);
         $variante = $hacer('SELECT id, stock FROM product_variants WHERE product_id = ? AND size = ? AND color_name = ? LIMIT 1 FOR UPDATE',
             [$linea['productoId'], $linea['talla'], $linea['color']])->fetch();
         $nombre = "{$linea['nombre']} ({$linea['talla']}, {$linea['color']})";
