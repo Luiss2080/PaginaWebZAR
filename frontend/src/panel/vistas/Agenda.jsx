@@ -31,10 +31,10 @@ export default function Agenda() {
 
   const eventos = datos?.eventos ?? [];
   const delDia = eventos.filter((e) => e.dia === elegido);
-  const usados = ['tareas', 'gastos', 'cupones', 'anuncios'].filter((clave) => modulos[clave] && !modulos[clave].oculto);
+  const usados = ['tareas', 'reuniones', 'gastos', 'documentos', 'apartados', 'compras', 'cupones', 'anuncios'].filter((clave) => modulos[clave] && !modulos[clave].oculto);
   return (
     <>
-      <Encabezado miga={[['Agenda']]} titulo="Agenda de" resalte={fecha(`${mes}-01`, { month: 'long', year: 'numeric' })} subtitulo="Vencimientos de tareas, gastos y campañas." icono="calendario">
+      <Encabezado miga={[['Agenda']]} titulo="Agenda de" resalte={fecha(`${mes}-01`, { month: 'long', year: 'numeric' })} subtitulo="Reuniones, tareas, vencimientos y campañas." icono="calendario">
         <button type="button" className="p-boton" onClick={() => mover(-1)} aria-label="Mes anterior"><Icono nombre="izquierda" /></button>
         <button type="button" className="p-boton" onClick={() => { setMes(dia().slice(0, 7)); setElegido(dia()); }}>Hoy</button>
         <button type="button" className="p-boton" onClick={() => mover(1)} aria-label="Mes siguiente"><Icono nombre="derecha" /></button>
