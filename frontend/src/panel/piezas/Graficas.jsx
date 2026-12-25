@@ -61,7 +61,7 @@ export function Area({ puntos, clave, formato, titulo }) {
 export function Barras({ filas, clave, formato }) {
   const maximo = Math.max(...filas.map((f) => Number(f[clave])), 1);
   return (
-    <ul className="grid gap-3.5">
+    <ul className="grid grid-cols-1 gap-3.5">
       {filas.map((fila, i) => (
         <li key={fila.nombre}>
           <div className="flex justify-between gap-3"><span className="p-corte">{fila.nombre || 'Sin dato'}</span><b className="flex-none font-semibold">{formato(fila[clave])}</b></div>

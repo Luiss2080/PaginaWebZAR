@@ -75,6 +75,7 @@ export function Dialogo({ titulo, alCerrar, children }) {
   useEffect(() => {
     const dialogo = ref.current;
     dialogo.showModal();
+    dialogo.querySelector('input, textarea')?.focus();
     return () => dialogo.close();
   }, []);
   return (

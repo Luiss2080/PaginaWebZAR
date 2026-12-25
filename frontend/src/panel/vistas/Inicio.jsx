@@ -38,7 +38,7 @@ export default function Inicio() {
       </div>
 
       {!datos ? <Carga alto={620} /> : (
-        <div className={`grid gap-4 transition-opacity ${cargando ? 'opacity-60' : ''}`}>
+        <div className={`grid grid-cols-1 gap-4 transition-opacity ${cargando ? 'opacity-60' : ''}`}>
           <div className="p-kpis">
             {[['Ventas', 'total', dinero, 'ok'], ['Pedidos', 'pedidos', numero, 'curso'], ['Prendas vendidas', 'unidades', numero, 'otro'], ['Clientes que compraron', 'clientes', numero, 'espera']].map(([titulo, clave, formato, tono], i) => (
               <Cifra key={clave} orden={i} titulo={titulo} valor={formato(datos.actual[clave])} tono={tono}><Cambio valor={variacion(datos.actual[clave], datos.anterior[clave])} /></Cifra>
