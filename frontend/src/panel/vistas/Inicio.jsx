@@ -5,6 +5,7 @@ import { dia, dinero, fecha, hace, numero, variacion } from '../formato';
 import { Carga, Cifra, Encabezado, Insignia, Persona, Vacio } from '../piezas/Basicas';
 import { Area, Barras, Dona } from '../piezas/Graficas';
 import Icono from '../piezas/Icono';
+import Dia from './Dia';
 
 const RANGOS = [[7, '7 días'], [30, '30 días'], [90, '90 días'], [365, '12 meses']];
 
@@ -45,6 +46,8 @@ export default function Inicio() {
             ))}
           </div>
 
+          <Dia dia={datos.dia} recargar={recargar} />
+
           <div className="p-dos parejo">
             <section className="p-carta flex flex-col">
               <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
@@ -79,12 +82,12 @@ export default function Inicio() {
           </div>
 
           <div className="p-dos">
-            <section className="p-carta overflow-x-auto">
+            {!modulos.pedidos.oculto && <section className="p-carta overflow-x-auto">
               <h2 className="mb-3">Últimos pedidos</h2>
               <table className="p-tabla fichas"><thead><tr><th>Pedido</th><th>Cliente</th><th>Estado</th><th className="num">Total</th></tr></thead>
                 <tbody>{datos.recientes.map((p) => <tr key={p.id}><td><Link className="font-semibold hover:underline" to={`${raiz}/pedidos/${p.id}`}>{p.numero}</Link><small className="block text-[color:var(--p-gris)]">{hace(p.fecha)}</small></td><td data-titulo="Cliente">{p.cliente}</td><td data-titulo="Estado"><Insignia estado={p.estado} /></td><td data-titulo="Total" className="num">{dinero(p.total)}</td></tr>)}</tbody>
               </table>
-            </section>
+            </section>}
             <section className="p-carta">
               <h2 className="mb-4">Actividad reciente</h2>
               {!datos.actividad.length && <p className="text-[color:var(--p-gris)]">Los cambios del equipo aparecerán aquí.</p>}
