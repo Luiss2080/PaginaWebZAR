@@ -137,6 +137,7 @@ try {
   });
 
   const productoId = primerProducto.id;
+  const { talla, color } = (await pedir(`/api/existencias/${productoId}`)).datos.find((v) => v.stock > 0);
 
   console.log('\nCarrito (RF-71)');
   await prueba('el carrito empieza vacío', async () => {
@@ -147,7 +148,7 @@ try {
   await prueba('agregar crea la línea con cantidad', async () => {
     const { datos } = await pedir('/api/carrito/agregar', {
       method: 'POST',
-      body: { productoId, talla: 'M', color: 'Negro', cantidad: 2 },
+      body: { productoId, talla, color, cantidad: 2 },
     });
     assert.equal(datos.length, 1);
     assert.equal(datos[0].cantidad, 2);
@@ -155,7 +156,7 @@ try {
   await prueba('agregar la misma variante agrupa la cantidad', async () => {
     const { datos } = await pedir('/api/carrito/agregar', {
       method: 'POST',
-      body: { productoId, talla: 'M', color: 'Negro', cantidad: 2 },
+      body: { productoId, talla, color, cantidad: 2 },
     });
     assert.equal(datos.length, 1);
     assert.equal(datos[0].cantidad, 4);
@@ -218,7 +219,7 @@ try {
   await prueba('crear pedido desde el carrito', async () => {
     await pedir('/api/carrito/agregar', {
       method: 'POST',
-      body: { productoId, talla: 'M', color: 'Negro', cantidad: 1 },
+      body: { productoId, talla, color, cantidad: 1 },
     });
     const { status, datos } = await pedir('/api/pedidos/crear', {
       method: 'POST',

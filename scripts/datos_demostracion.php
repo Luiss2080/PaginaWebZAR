@@ -37,7 +37,7 @@ foreach ($personas as $i => [$nombre, $apellido]) {
         [$correo, password_hash(bin2hex(random_bytes(12)), PASSWORD_DEFAULT), $nombre, $apellido, '600 000 1' . sprintf('%02d', $i), 95 - $i * 8]);
     $clientes[] = [(int)$pdo->lastInsertId(), "$nombre $apellido", $correo];
 }
-$prendas = $pdo->query('SELECT p.id, COALESCE(p.sale_price, p.price) AS precio, v.size, v.color_name FROM products p JOIN product_variants v ON v.product_id = p.id')->fetchAll();
+$prendas = $pdo->query('SELECT p.id, COALESCE(p.sale_price, p.price) AS precio, v.size, v.color_name FROM products p JOIN product_variants v ON v.product_id = p.id WHERE p.is_active = 1')->fetchAll();
 $ciudades = [['Madrid', '28004'], ['Valencia', '46002'], ['Sevilla', '41001'], ['Bilbao', '48009'], ['Zaragoza', '50003']];
 
 for ($n = 0; $n < 64; $n++) {
@@ -61,10 +61,11 @@ for ($n = 0; $n < 64; $n++) {
     if ($estado === 'delivered' && $n % 13 === 1) $hacer('INSERT INTO order_returns (order_id, user_id, reason, detail) VALUES (?, ?, ?, ?)', [$pedido, $cliente, 'No me queda bien', 'Me gustaría una talla más.']);
 }
 // Las opiniones de muestra quedan sin aprobar: no se publican en la tienda.
-foreach ([[0, 1, 5, 'Cae muy bien', 'La tela tiene peso y no se transparenta. Pedí mi talla de siempre.'], [2, 3, 4, 'Buen vaquero', 'Ajusta en la cintura, conviene probar una talla más.'], [4, 8, 5, null, 'Abriga de verdad y el bolsillo interior es muy práctico.'], [6, 7, 3, 'Correctas', 'Cómodas, aunque el color es algo más claro que en la foto.']] as [$c, $prenda, $nota, $titulo, $texto]) {
-    $hacer('INSERT INTO reviews (product_id, user_id, author, rating, title, body) VALUES (?, ?, ?, ?, ?, ?)', [$prenda, $clientes[$c][0], $clientes[$c][1], $nota, $titulo, $texto]);
+foreach ([[0, 'abrigo-de-pano-con-cinturon', 5, 'Cae muy bien', 'El paño tiene peso y no se arruga. Pedí mi talla de siempre.'], [2, 'vestido-camisero-vaquero', 4, 'Buen vestido', 'Ajusta en la cintura, conviene probar una talla más.'], [4, 'cazadora-bomber', 5, null, 'Abriga de verdad y el bolsillo interior es muy práctico.'], [6, 'mochila-urbana', 3, 'Correcta', 'Cómoda, aunque el color es algo más claro que en la foto.']] as [$c, $prenda, $nota, $titulo, $texto]) {
+    $prenda = $hacer('SELECT id FROM products WHERE slug = ?', [$prenda])->fetchColumn();
+    if ($prenda) $hacer('INSERT INTO reviews (product_id, user_id, author, rating, title, body) VALUES (?, ?, ?, ?, ?, ?)', [$prenda, $clientes[$c][0], $clientes[$c][1], $nota, $titulo, $texto]);
 }
-foreach ([[1, 'Una talla', 'Mido 1,78 y dudo entre la M y la L de la chaqueta de invierno. ¿Cuál recomiendan?', 'new'], [3, 'Un pedido', '¿Puedo cambiar la dirección de entrega antes de que salga?', 'new'], [5, 'Otra cosa', '¿Tienen previsto traer más colores del bolso?', 'read']] as [$c, $asunto, $texto, $estado]) {
+foreach ([[1, 'Una talla', 'Mido 1,78 y dudo entre la M y la L de la americana negra. ¿Cuál recomiendan?', 'new'], [3, 'Un pedido', '¿Puedo cambiar la dirección de entrega antes de que salga?', 'new'], [5, 'Otra cosa', '¿Tienen previsto traer más colores del bolso trenzado?', 'read']] as [$c, $asunto, $texto, $estado]) {
     $hacer('INSERT INTO contact_messages (name, email, subject, body, status) VALUES (?, ?, ?, ?, ?)', [$clientes[$c][1], $clientes[$c][2], $asunto, $texto, $estado]);
 }
 foreach ([0, 2, 4, 6, 7] as $c) $hacer('INSERT INTO subscribers (email) VALUES (?)', [$clientes[$c][2]]);

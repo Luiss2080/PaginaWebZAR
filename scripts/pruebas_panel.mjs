@@ -98,8 +98,7 @@ try {
   });
   await prueba('compra con cupón, pasos del pedido y anulación con motivo', async () => {
     const [prenda] = (await cliente('/productos')).datos;
-    const talla = prenda.tallas[0];
-    const color = prenda.colores[0].nombre;
+    const { talla, color } = (await cliente(`/existencias/${prenda.id}`)).datos.find((v) => v.stock >= 2);
     const stock = async () => (await cliente(`/existencias/${prenda.id}`)).datos.find((v) => v.talla === talla && v.color === color).stock;
     const antes = await stock();
     await cliente('/carrito/agregar', { productoId: prenda.id, talla, color, cantidad: 2 });
@@ -119,6 +118,9 @@ try {
     await cliente('/carrito/agregar', { productoId: prenda.id, talla, color, cantidad: 99 });
     assert.equal((await cliente('/pedidos/crear', direccion)).estado, 409);
     await cliente('/carrito/vaciar', {});
+    const seguido = await cliente('/seguimiento', { numero: compra.datos.pedido.numero, email: 'demo@zara.test' });
+    assert.equal(seguido.datos.estado, 'cancelled');
+    assert.equal((await cliente('/seguimiento', { numero: compra.datos.pedido.numero, email: 'otra@zar.test' })).estado, 404);
   });
   await prueba('el contacto y la suscripción llegan al panel', async () => {
     await cliente('/contacto', { nombre: 'Prueba', email: 'prueba-panel@zar.test', asunto: 'Una talla', mensaje: 'Mensaje de prueba del panel' });
