@@ -10,8 +10,8 @@ export default function MenuCuenta({ usuario, cerrarSesion }) {
   const cerrar = () => setAbierto(false);
   const ref = useCierreExterior(abierto, cerrar);
   const opciones = usuario
-    ? [['/cuenta', 'Mi cuenta'], ['/pedidos', 'Mis pedidos'], ['/favoritos', 'Mis favoritos']]
-    : [['/login', 'Iniciar sesión'], ['/registro', 'Crear cuenta']];
+    ? [...(usuario.equipo ? [['/panel', 'Panel de gestión']] : []), ['/cuenta', 'Mi cuenta'], ['/pedidos', 'Mis pedidos'], ['/favoritos', 'Mis favoritos']]
+    : [['/login', 'Iniciar sesión'], ['/registro', 'Crear cuenta'], ['/seguimiento', 'Seguir un pedido']];
 
   return (
     <div

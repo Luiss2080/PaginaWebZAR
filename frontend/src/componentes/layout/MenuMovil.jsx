@@ -11,6 +11,7 @@ export default function MenuMovil({ abierto, cerrar, categorias, usuario, totalF
     ...categorias.map((categoria) => [`/catalogo?categoria=${categoria.slug}`, categoria.nombre]),
     ['/colecciones', 'Colecciones'],
     ['/lookbook', 'Lookbook'],
+    ['/rebajas', 'Rebajas'],
   ];
 
   return (
@@ -57,6 +58,7 @@ export default function MenuMovil({ abierto, cerrar, categorias, usuario, totalF
               {usuario ? 'Mi cuenta' : 'Iniciar sesión'}
             </Link>
           </li>
+          <li><Link to="/seguimiento" onClick={cerrar}>Seguir un pedido</Link></li>
           <li><Link to="/pagina/contacto" onClick={cerrar}>Contacto</Link></li>
           <li><Link to="/maleta" onClick={cerrar}>Maleta de viaje</Link></li>
           <li><Link to="/cuidados" onClick={cerrar}>Cuidado de prendas</Link></li>

@@ -7,6 +7,7 @@ import Footer from './Footer';
 import DrawerCarrito from '../ui/DrawerCarrito';
 import PanelBusqueda from '../ui/PanelBusqueda';
 import Atencion from '../atencion/Atencion';
+import { BarraComparar } from '../producto/Comparador';
 import { suscribirRespaldo } from '../../servicios/api';
 
 export default function Layout() {
@@ -63,6 +64,7 @@ export default function Layout() {
       <Footer />
       <DrawerCarrito />
       <PanelBusqueda />
+      <BarraComparar />
       <Atencion />
     </div>
   );

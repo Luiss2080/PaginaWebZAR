@@ -1,4 +1,6 @@
 import { Link } from 'react-router-dom';
+import { useTienda } from '../../servicios/useTienda';
+import Boletin from './Boletin';
 import { TIENDA } from '../../datos/tienda';
 
 const columnas = [
@@ -7,6 +9,7 @@ const columnas = [
     enlaces: [
       ['Novedades', '/novedades'],
       ['Colecciones', '/colecciones'],
+      ['Rebajas', '/rebajas'],
       ['Mujer', '/catalogo?categoria=mujer'],
       ['Hombre', '/catalogo?categoria=hombre'],
       ['Niños', '/catalogo?categoria=ninos'],
@@ -31,7 +34,9 @@ const columnas = [
     enlaces: [
       ['Mi cuenta', '/cuenta'],
       ['Mis pedidos', '/pedidos'],
+      ['Seguir un pedido', '/seguimiento'],
       ['Favoritos', '/favoritos'],
+      ['Comparar prendas', '/comparar'],
       ['Términos', '/pagina/terminos'],
       ['Privacidad', '/pagina/privacidad'],
     ],
@@ -39,6 +44,7 @@ const columnas = [
 ];
 
 export default function Footer() {
+  const { horario } = useTienda();
   return (
     <footer className="overflow-hidden bg-tinta text-blanco">
       <div className="contenedor grid gap-14 pb-14 pt-20 lg:grid-cols-[1.1fr_1.6fr] lg:pt-28">
@@ -46,10 +52,11 @@ export default function Footer() {
           <p className="max-w-md font-titulo text-3xl leading-tight sm:text-4xl">
             ¿Dudas con una talla o un pedido?
           </p>
-          <p className="mt-4 text-blanco/75">{TIENDA.horario}</p>
+          <p className="mt-4 text-blanco/75">{horario}</p>
           <a href={`mailto:${TIENDA.correo}`} className="enlace mt-6">
             {TIENDA.correo}
           </a>
+          <Boletin />
         </div>
         <div className="grid grid-cols-2 gap-10 sm:grid-cols-3">
           {columnas.map((columna) => (

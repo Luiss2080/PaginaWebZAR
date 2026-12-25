@@ -68,9 +68,16 @@ export default function Header() {
                 Lookbook
               </Link>
               <Link
+                to="/rebajas"
+                onMouseEnter={cerrarPanel}
+                className="subraya py-6 text-base text-vino"
+              >
+                Rebajas
+              </Link>
+              <Link
                 to="/colecciones"
                 onMouseEnter={cerrarPanel}
-                className="subraya hidden py-6 text-base xl:block"
+                className="subraya hidden py-6 text-base 2xl:block"
               >
                 Colecciones
               </Link>

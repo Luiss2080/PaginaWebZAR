@@ -12,6 +12,9 @@ import Estatica from './paginas/Estatica';
 import NoEncontrado from './paginas/NoEncontrado';
 import Checkout from './paginas/Checkout';
 import Pedidos from './paginas/Pedidos';
+import Seguimiento from './paginas/Seguimiento';
+import Rebajas from './paginas/Rebajas';
+import Comparar from './paginas/Comparar';
 import Lookbook from './paginas/Lookbook';
 import Novedades from './paginas/Novedades';
 import Colecciones from './paginas/Colecciones';
@@ -53,6 +56,9 @@ export default function App() {
                   <Route path="favoritos" element={<Favoritos />} />
                   <Route path="checkout" element={<Checkout />} />
                   <Route path="pedidos" element={<Pedidos />} />
+                  <Route path="seguimiento" element={<Seguimiento />} />
+                  <Route path="rebajas" element={<Rebajas />} />
+                  <Route path="comparar" element={<Comparar />} />
                   <Route path="login" element={<Login />} />
                   <Route path="registro" element={<Registro />} />
                   <Route path="pagina/:slug" element={<Estatica />} />
