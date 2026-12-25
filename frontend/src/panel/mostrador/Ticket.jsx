@@ -22,10 +22,10 @@ export default function Ticket({ items, cuenta, poner, vender }) {
     try { await vender({ metodo, cliente, telefono }); } catch (fallo) { avisar(fallo.message, 'mal'); setOcupado(false); }
   };
   return (
-    <form id="ticket" onSubmit={cobrar} className="p-carta p-ticket scroll-mt-24">
+    <form id="ticket" onSubmit={cobrar} className="p-carta p-ticket scroll-mb-24">
       <div className="mb-3 flex items-center justify-between"><h2>Ticket</h2>{items.length > 0 && <button type="button" className="underline underline-offset-4" onClick={() => poner([])}>Vaciar</button>}</div>
       {!items.length && <p className="bg-[color:var(--p-suave)] px-4 py-8 text-center text-[color:var(--p-gris)]">Toca una prenda para sumarla.</p>}
-      <ul className="grid gap-3">
+      <ul className="grid grid-cols-1 gap-3">
         {items.map((i, n) => (
           <li key={i.variante.id} className="p-linea">
             <p className="min-w-0 flex-1"><b className="p-corte block font-semibold">{i.prenda.nombre}</b><small className="text-[color:var(--p-gris)]">{`Talla ${i.variante.talla}, ${i.variante.color}, ${dinero(i.prenda.precio)}`}</small></p>
