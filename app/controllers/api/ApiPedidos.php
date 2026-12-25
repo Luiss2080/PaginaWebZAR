@@ -134,6 +134,17 @@ trait ApiPedidos {
         ], $filas);
     }
 
+    /** POST /api/seguimiento { numero, email }: estado de un pedido sin iniciar sesión y sin datos personales. */
+    public function seguimiento() {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') $this->error('Método no permitido', 405);
+        $fila = $this->uno('SELECT o.order_number, o.status, o.tracking_code, o.cancel_reason, o.created_at, o.updated_at, (SELECT SUM(quantity) FROM order_items WHERE order_id = o.id) AS prendas
+            FROM orders o JOIN users u ON u.id = o.user_id WHERE o.order_number = ? AND u.email = ?',
+            [strtoupper(trim((string)$this->entrada('numero', ''))), $this->correoValido()]);
+        if (!$fila) $this->error('No hay ningún pedido con ese número y ese correo', 404);
+        $this->json(['numero' => $fila['order_number'], 'estado' => $fila['status'], 'seguimiento' => $fila['tracking_code'], 'motivo' => $fila['cancel_reason'],
+            'fecha' => $fila['created_at'], 'actualizado' => $fila['updated_at'], 'prendas' => (int)$fila['prendas']]);
+    }
+
     /** POST /api/devoluciones  { numero, motivo, detalle } */
     public function devoluciones() {
         if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') $this->error('Método no permitido', 405);

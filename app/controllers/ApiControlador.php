@@ -45,7 +45,7 @@ class ApiControlador extends BaseController {
         $imagenes = $this->imagenesPorProducto();
         $variantes = $this->variantesPorProducto();
 
-        $campos = 'id, name, slug, description, price, sale_price, category_id,
+        $campos = 'id, name, slug, description, composition, price, sale_price, category_id,
                    brand_id, image, is_featured, is_new';
 
         if ($id !== null) {
@@ -68,14 +68,15 @@ class ApiControlador extends BaseController {
 
     public function categorias() {
         $filas = $this->consultar(
-            'SELECT id, name, slug, description FROM categories WHERE is_active = 1 ORDER BY name'
+            'SELECT id, name, slug, description, image FROM categories WHERE is_active = 1
+             ORDER BY FIELD(slug, "accesorios", "ninos", "hombre", "mujer") DESC, id'
         );
         $datos = array_map(fn($fila) => [
             'id' => (int)$fila['id'],
             'nombre' => $fila['name'],
             'slug' => $fila['slug'],
             'descripcion' => $fila['description'] ?? '',
-            'imagen' => '/img/cat-' . ((((int)$fila['id'] - 1) % 4) + 1) . '.jpg',
+            'imagen' => $this->esDireccion($fila['image']) ? $fila['image'] : '/img/cat-' . ((((int)$fila['id'] - 1) % 4) + 1) . '.jpg',
         ], $filas);
         $this->json($datos);
     }
@@ -102,7 +103,7 @@ class ApiControlador extends BaseController {
         $variantes = $this->variantesPorProducto();
 
         $filas = $this->consultar(
-            'SELECT id, name, slug, description, price, sale_price, category_id, brand_id,
+            'SELECT id, name, slug, description, composition, price, sale_price, category_id, brand_id,
                     image, is_featured, is_new
              FROM products
              WHERE is_active = 1 AND (name LIKE ? OR description LIKE ?)
@@ -384,6 +385,7 @@ class ApiControlador extends BaseController {
             'nombre' => $fila['name'],
             'slug' => $fila['slug'],
             'descripcion' => $fila['description'] ?? '',
+            'composicion' => $fila['composition'] ?? '',
             'precio' => $tieneOferta ? $oferta : $precio,
             'precioAnterior' => $tieneOferta ? $precio : null,
             'categoria' => $categorias[(int)$fila['category_id']] ?? '',
@@ -439,6 +441,7 @@ class ApiControlador extends BaseController {
         $_SESSION['usuario'] = [
             'nombre' => $nombre !== '' ? $nombre : $usuario['email'],
             'email' => $usuario['email'],
+            'equipo' => ($this->uno('SELECT role FROM users WHERE id = ?', [(int)$usuario['id']])['role'] ?? 'customer') !== 'customer',
         ];
         $this->ejecutar(
             'UPDATE cart_items SET user_id = ? WHERE session_id = ? AND user_id IS NULL',
@@ -451,10 +454,17 @@ class ApiControlador extends BaseController {
     }
 
     private function imagenProducto($id, $archivo) {
+        if ($this->esDireccion($archivo)) {
+            return $archivo;
+        }
         if (!empty($archivo)) {
             return '/img/' . ltrim($archivo, '/');
         }
         return '/img/product-' . ((($id - 1) % 9) + 1) . '.jpg';
+    }
+
+    private function esDireccion($valor) {
+        return (bool)preg_match('#^(https://|/)#', (string)$valor);
     }
 
     private function productoActivo($id) {
