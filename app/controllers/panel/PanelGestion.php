@@ -11,7 +11,7 @@ trait PanelGestion {
                 'tabla' => 'expenses', 'nombre' => 'gasto', 'desde' => 'expenses t', 'autor' => true,
                 'select' => 't.id, t.concept AS concepto, t.category AS rubro, t.amount AS importe, t.due_on AS dia, t.is_paid AS pagado, t.vendor AS proveedor, t.note AS nota, t.user_name AS persona, t.created_at AS fecha',
                 'estado' => "CASE WHEN t.is_paid = 1 THEN 'pagado' WHEN t.due_on < CURDATE() THEN 'vencido' ELSE 'por_pagar' END",
-                'buscar' => ['t.concept', 't.vendor', 't.note'], 'filtros' => ['rubro' => 't.category'], 'fecha' => 't.due_on',
+                'buscar' => ['t.concept', 't.vendor', 't.note'], 'filtros' => ['rubro' => 't.category', 'proveedor' => 't.vendor'], 'fecha' => 't.due_on',
                 'orden' => ['dia' => 't.due_on', 'importe' => 't.amount', 'concepto' => 't.concept'], 'borrar' => 'fila',
                 'campos' => ['concepto' => ['concept', 'texto', true, 160], 'rubro' => ['category', 'lista', true, self::RUBROS], 'importe' => ['amount', 'decimal', true],
                     'dia' => ['due_on', 'fecha', true], 'proveedor' => ['vendor', 'texto', false, 160], 'pagado' => ['is_paid', 'si', false], 'nota' => ['note', 'largo', false]],

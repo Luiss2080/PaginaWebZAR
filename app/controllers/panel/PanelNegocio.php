@@ -12,14 +12,19 @@ trait PanelNegocio {
         $ventas = $porMes("SELECT DATE_FORMAT(created_at, '%Y-%m') AS mes, SUM(total_amount) AS total FROM orders
             WHERE payment_status = 'paid' AND status <> 'cancelled' AND created_at >= ? AND created_at < ? GROUP BY 1");
         $gastos = $porMes("SELECT DATE_FORMAT(due_on, '%Y-%m') AS mes, SUM(amount) AS total FROM expenses WHERE is_paid = 1 AND due_on >= ? AND due_on < ? GROUP BY 1");
-        $cierres = array_column($this->filas('SELECT month, sales, expenses, user_name FROM monthly_closings WHERE month LIKE ?', ["$anio-%"]), null, 'month');
-        $meses = array_map(function ($n) use ($anio, $ventas, $gastos, $cierres) {
+        $compras = $porMes("SELECT DATE_FORMAT(p.received_on, '%Y-%m') AS mes, SUM(i.quantity * i.cost) AS total FROM purchases p JOIN purchase_items i ON i.purchase_id = p.id
+            WHERE p.status = 'recibida' AND p.received_on >= ? AND p.received_on < ? GROUP BY 1");
+        $otros = $porMes("SELECT DATE_FORMAT(entry_on, '%Y-%m') AS mes, SUM(IF(type = 'ingreso', amount, -amount)) AS total FROM ledger_entries WHERE is_void = 0 AND entry_on >= ? AND entry_on < ? GROUP BY 1");
+        $cierres = array_column($this->filas('SELECT month, sales, purchases, expenses, other, user_name FROM monthly_closings WHERE month LIKE ?', ["$anio-%"]), null, 'month');
+        $meses = array_map(function ($n) use ($anio, $ventas, $compras, $gastos, $otros, $cierres) {
             $mes = sprintf('%d-%02d', $anio, $n);
             $cierre = $cierres[$mes] ?? null;
             // Un mes cerrado muestra lo que se guardó al cerrarlo.
             $entra = (float)($cierre['sales'] ?? $ventas[$mes] ?? 0);
             $sale = (float)($cierre['expenses'] ?? $gastos[$mes] ?? 0);
-            return ['mes' => $mes, 'ventas' => $entra, 'gastos' => $sale, 'resultado' => round($entra - $sale, 2),
+            $compra = (float)($cierre['purchases'] ?? $compras[$mes] ?? 0);
+            $otro = (float)($cierre['other'] ?? $otros[$mes] ?? 0);
+            return ['mes' => $mes, 'ventas' => $entra, 'compras' => $compra, 'gastos' => $sale, 'otros' => $otro, 'resultado' => round($entra - $compra - $sale + $otro, 2),
                 'cerrado' => $cierre !== null, 'cerrado_por' => $cierre['user_name'] ?? null, 'cerrable' => $cierre === null && $mes < date('Y-m')];
         }, range(1, 12));
         $rubros = $this->filas('SELECT category AS nombre, SUM(amount) AS importe FROM expenses WHERE is_paid = 1 AND due_on >= ? AND due_on < ? GROUP BY 1 ORDER BY 2 DESC', $rango);
@@ -35,7 +40,7 @@ trait PanelNegocio {
         $fila = $this->balance($anio)['meses'][(int)substr($mes, 5) - 1];
         if ($fila['cerrado'] !== $reabrir) $this->error($reabrir ? 'Ese mes no está cerrado' : 'Ese mes ya está cerrado', 409);
         if ($reabrir) $this->ejecutar('DELETE FROM monthly_closings WHERE month = ?', [$mes]);
-        else $this->ejecutar('INSERT INTO monthly_closings (month, sales, expenses, user_name) VALUES (?, ?, ?, ?)', [$mes, $fila['ventas'], $fila['gastos'], $this->yo['nombre']]);
+        else $this->ejecutar('INSERT INTO monthly_closings (month, sales, purchases, expenses, other, user_name) VALUES (?, ?, ?, ?, ?, ?)', [$mes, $fila['ventas'], $fila['compras'], $fila['gastos'], $fila['otros'], $this->yo['nombre']]);
         $this->auditar($reabrir ? 'reabrir' : 'cerrar', 'balance', null, $mes);
         $this->responder($this->balance($anio));
     }
@@ -46,6 +51,10 @@ trait PanelNegocio {
         $fuentes = [
             'tareas' => ['SELECT id, due_on AS dia, title AS titulo, status AS estado FROM tasks WHERE due_on'],
             'gastos' => ["SELECT id, due_on AS dia, concept AS titulo, IF(is_paid, 'pagado', IF(due_on < CURDATE(), 'vencido', 'por_pagar')) AS estado FROM expenses WHERE due_on"],
+            'reuniones' => ["SELECT id, held_on AS dia, CONCAT(held_at, ' ', title) AS titulo, status AS estado FROM meetings WHERE held_on"],
+            'documentos' => ["SELECT id, due_on AS dia, CONCAT('Vence ', title) AS titulo, '' AS estado FROM documents WHERE due_on"],
+            'apartados' => ["SELECT id, due_on AS dia, CONCAT('Límite de ', customer) AS titulo, '' AS estado FROM layaways WHERE status = 'activo' AND due_on"],
+            'compras' => ["SELECT id, expected_on AS dia, CONCAT('Llega de ', vendor) AS titulo, '' AS estado FROM purchases WHERE status = 'pedida' AND expected_on"],
             'cupones' => [$vigencia('coupons', 'code', 'starts_at', 'Empieza'), $vigencia('coupons', 'code', 'ends_at', 'Termina')],
             'anuncios' => [$vigencia('announcements', 'text', 'starts_at', 'Empieza'), $vigencia('announcements', 'text', 'ends_at', 'Termina')],
         ];
@@ -69,6 +78,8 @@ trait PanelNegocio {
                 WHERE status <> 'hecha' ORDER BY COALESCE(due_on, '9999-12-31'), id LIMIT 5") : [],
             'comunicados' => $this->puedeVer('comunicados') ? $this->filas('SELECT id, title AS titulo, body AS texto, user_name AS persona, created_at AS fecha
                 FROM notices ORDER BY is_pinned DESC, id DESC LIMIT 2') : [],
+            'caja' => $this->puedeVer('caja') ? $this->cajaAbierta() : null,
+            'reunion' => $this->puedeVer('reuniones') ? $this->una("SELECT id, title AS titulo, held_on AS dia, held_at AS hora, place AS lugar FROM meetings WHERE status = 'programada' AND held_on >= CURDATE() ORDER BY held_on, held_at LIMIT 1") : null,
         ];
     }
 }
