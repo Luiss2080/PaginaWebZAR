@@ -16,9 +16,9 @@ export default function Balance() {
   if (error) return <Vacio titulo="No se pudo cargar el balance">{error}</Vacio>;
   if (!datos) return <Carga alto={620} />;
 
-  const columnas = [['ventas', 'Ventas cobradas'], ['gastos', 'Gastos'], ['resultado', 'Resultado']];
+  const columnas = [['ventas', 'Ventas cobradas'], ['compras', 'Compras'], ['gastos', 'Gastos'], ['otros', 'Otros movimientos'], ['resultado', 'Resultado']];
   const suma = (clave) => datos.meses.reduce((total, m) => total + m[clave], 0);
-  const visibles = datos.meses.filter((m) => m.mes === datos.hoy || m.cerrado || m.ventas || m.gastos);
+  const visibles = datos.meses.filter((m) => m.mes === datos.hoy || m.cerrado || m.ventas || m.gastos || m.compras || m.otros);
   const cambiar = async (mes, reabrir) => {
     const texto = reabrir ? 'Se podrán volver a cambiar sus gastos y los importes se calcularán de nuevo.' : 'Los importes quedan guardados y sus gastos ya no se pueden cambiar. Puedes reabrirlo más adelante.';
     if (!(await confirmar({ titulo: `${reabrir ? 'Reabrir' : 'Cerrar'} ${nombreMes(mes)}`, texto, boton: reabrir ? 'Reabrir' : 'Cerrar el mes' }))) return;
@@ -36,19 +36,20 @@ export default function Balance() {
       <Encabezado miga={[['Dinero'], ['Balance']]} titulo="Balance de" resalte={datos.anio} subtitulo="Lo cobrado menos lo pagado, mes a mes." icono="balance">
         <button type="button" className="p-boton" disabled={datos.anio <= 2020} onClick={() => setAnio(datos.anio - 1)}><Icono nombre="izquierda" />{datos.anio - 1}</button>
         {datos.anio < datos.actual && <button type="button" className="p-boton" onClick={() => setAnio(datos.anio + 1)}>{datos.anio + 1}<Icono nombre="derecha" /></button>}
+        <Link className="p-boton" to={`${raiz}/libro?desde=${datos.anio}-01-01&hasta=${datos.anio}-12-31`}><Icono nombre="libro" />Ver el libro</Link>
         <button type="button" className="p-boton fuerte" onClick={bajar}><Icono nombre="descargar" />Descargar</button>
       </Encabezado>
       <div className={`grid grid-cols-1 gap-4 transition-opacity ${cargando ? 'opacity-60' : ''}`}>
         <div className="p-kpis">
           <Cifra titulo="Ventas cobradas" valor={dinero(suma('ventas'))} tono="ok" />
-          <Cifra titulo="Gastos" valor={dinero(suma('gastos'))} tono="espera" orden={2} />
+          <Cifra titulo="Compras y gastos" valor={dinero(suma('compras') + suma('gastos'))} tono="espera" orden={2} />
           <Cifra titulo="Resultado" valor={dinero(suma('resultado'))} tono={suma('resultado') < 0 ? 'mal' : 'ok'} orden={3} />
           <Cifra titulo="Meses cerrados" valor={numero(datos.meses.filter((m) => m.cerrado).length)} orden={4} />
         </div>
         <div className="p-dos">
           <section className="p-carta">
             <h2 className="mb-4">Ingresos y egresos</h2>
-            <Columnas grupos={datos.meses.map((m) => ({ clave: m.mes, nombre: nombreMes(m.mes), corto: fecha(`${m.mes}-01`, { month: 'short' }), valores: [m.ventas, m.gastos] }))} series={[['Ingresos', 'var(--p-serie-a)'], ['Egresos', 'var(--p-serie-b)']]} formato={dinero} />
+            <Columnas grupos={datos.meses.map((m) => ({ clave: m.mes, nombre: nombreMes(m.mes), corto: fecha(`${m.mes}-01`, { month: 'short' }), valores: [m.ventas + Math.max(0, m.otros), m.compras + m.gastos + Math.max(0, -m.otros)] }))} series={[['Ingresos', 'var(--p-serie-a)'], ['Egresos', 'var(--p-serie-b)']]} formato={dinero} />
           </section>
           <section className="p-carta">
             <h2 className="mb-5">En qué se gasta</h2>
