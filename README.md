@@ -11,9 +11,10 @@
   <p>
     <a href="#-inicio-rápido">Inicio rápido</a> ·
     <a href="#-características">Características</a> ·
-    <a href="#-arquitectura">Arquitectura</a> ·
+    <a href="#️-arquitectura">Arquitectura</a> ·
     <a href="#-pruebas">Pruebas</a> ·
-    <a href="#-lo-que-todavía-no-existe">Limitaciones</a>
+    <a href="#-lo-que-todavía-no-existe">Limitaciones</a> ·
+    <a href="#-contribuir">Contribuir</a>
   </p>
 </div>
 
@@ -27,6 +28,34 @@ Capturas reales de la SPA con el catálogo local, 1280×800:
 | Inicio | Catálogo con filtros | Detalle de producto | Lookbook |
 |:---:|:---:|:---:|:---:|
 | <img src="docs/screenshots/inicio.png" alt="Página de inicio de la tienda con banner y categorías" width="300" /> | <img src="docs/screenshots/catalogo.png" alt="Catálogo con filtros por categoría, prenda y talla" width="300" /> | <img src="docs/screenshots/producto.png" alt="Ficha de detalle de un producto" width="300" /> | <img src="docs/screenshots/lookbook.png" alt="Lookbook con tres días de ropa" width="300" /> |
+
+### 📱 Más capturas
+
+En estas capturas, a 1366×820 y 390×844, las fotos remotas del catálogo se sustituyeron por una ilustración neutra de percha. Los datos del cliente son ficticios. Pulsa una imagen para verla en grande.
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="100%"><a href="docs/screenshots/catalogo-filtrado.png"><img src="docs/screenshots/catalogo-filtrado.png" width="100%" alt="Catálogo filtrado por Mujer y ordenado por precio, con cinco productos" /></a><br /><sub>Categoría Mujer ordenada de menor a mayor precio</sub></td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="50%"><a href="docs/screenshots/carrito-lateral.png"><img src="docs/screenshots/carrito-lateral.png" width="100%" alt="Panel lateral del carrito con dos prendas y subtotal" /></a><br /><sub>Carrito lateral con cantidades y subtotal</sub></td>
+    <td align="center" valign="top" width="50%"><a href="docs/screenshots/favoritos.png"><img src="docs/screenshots/favoritos.png" width="100%" alt="Página de favoritos con tres prendas" /></a><br /><sub>Favoritos guardados</sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="50%"><a href="docs/screenshots/busqueda.png"><img src="docs/screenshots/busqueda.png" width="100%" alt="Panel de búsqueda con el resultado Camisa de popelín" /></a><br /><sub>Búsqueda en vivo</sub></td>
+    <td align="center" valign="top" width="50%"><a href="docs/screenshots/checkout.png"><img src="docs/screenshots/checkout.png" width="100%" alt="Formulario de envío con datos ficticios y resumen del pedido" /></a><br /><sub>Checkout con pago simulado</sub></td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="74%"><a href="docs/screenshots/pedido-confirmado.png"><img src="docs/screenshots/pedido-confirmado.png" width="100%" alt="Mensaje de pedido confirmado con un número DEMO" /></a><br /><sub>Confirmación en modo local, con número <code>DEMO-…</code></sub></td>
+    <td align="center" valign="top" width="26%"><a href="docs/screenshots/movil.png"><img src="docs/screenshots/movil.png" width="100%" alt="Ficha de producto en pantalla de móvil" /></a><br /><sub>Ficha de producto en el móvil</sub></td>
+  </tr>
+</table>
 
 ## ✨ Características
 
@@ -130,12 +159,18 @@ node ../scripts/pruebas_panel.mjs   # integración del panel: 24 pruebas
 
 ## 🚧 Lo que todavía no existe
 
+- La confirmación dice «Te hemos enviado un correo», pero la app **no envía ningún correo**.
+- En modo local el pedido no se guarda: «Mis pedidos» sigue vacío después de confirmar.
 - Pasarela de pagos real: el checkout solo registra el pedido.
 - Correo saliente y subida de archivos: las fotos se indican por dirección.
 - Autenticación, perfil y recuperación de contraseña en la app PHP heredada (la sesión real vive en la API JSON usada por la SPA).
 - Documentación anterior que afirmaba controladores `HomeController`/`CheckoutController`, rutas `/auth/*`, reseñas, reportes, correos, Discord o wiki: **no existen en el código** y se retiraron.
 - Sin CI, sin pruebas E2E y sin despliegue documentado.
 - Dos copias de librerías en `public/lib` y `public/libs`.
+
+## 🤝 Contribuir
+
+¡Las contribuciones son bienvenidas! Para errores o ideas, abre un [issue](../../issues/new). Para cambios de código, haz un fork, crea una rama y envía un pull request explicando qué cambia y cómo lo probaste.
 
 ## 📄 Licencia
 
