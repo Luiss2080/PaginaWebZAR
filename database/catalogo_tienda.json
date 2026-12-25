@@ -1,0 +1,1121 @@
+{
+ "categorias": [
+  {
+   "id": 1,
+   "nombre": "Mujer",
+   "slug": "mujer",
+   "descripcion": "Abrigos con cinturón, vestidos con caída y pantalones de pierna ancha.",
+   "imagen": "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&h=1200&q=80"
+  },
+  {
+   "id": 2,
+   "nombre": "Hombre",
+   "slug": "hombre",
+   "descripcion": "Americanas, denim y básicos de algodón que se combinan entre sí.",
+   "imagen": "https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=900&h=1200&q=80"
+  },
+  {
+   "id": 3,
+   "nombre": "Niños",
+   "slug": "ninos",
+   "descripcion": "Ropa para moverse, mancharse y volver a la lavadora.",
+   "imagen": "https://images.unsplash.com/photo-1503919545889-aef636e10ad4?auto=format&fit=crop&w=900&h=1200&q=80"
+  },
+  {
+   "id": 4,
+   "nombre": "Accesorios",
+   "slug": "accesorios",
+   "descripcion": "Bolsos, zapatos y piezas pequeñas que terminan el conjunto.",
+   "imagen": "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=900&h=1200&q=80"
+  }
+ ],
+ "marcas": [
+  {
+   "id": 1,
+   "nombre": "ZAR",
+   "slug": "zar"
+  },
+  {
+   "id": 2,
+   "nombre": "ZAR Estudio",
+   "slug": "zar-estudio"
+  },
+  {
+   "id": 3,
+   "nombre": "ZAR Básicos",
+   "slug": "zar-basicos"
+  }
+ ],
+ "productos": [
+  {
+   "id": 1,
+   "nombre": "Abrigo de paño con cinturón",
+   "slug": "abrigo-de-pano-con-cinturon",
+   "descripcion": "Abrigo por debajo de la rodilla con solapa ancha. El cinturón del mismo paño marca la cintura y se puede llevar suelto.",
+   "precio": 119.95,
+   "precioAnterior": 149.95,
+   "categoria": "mujer",
+   "marca": "zar-estudio",
+   "composicion": "70% lana, 30% poliamida",
+   "imagenes": [
+    "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=900&h=1200&q=80",
+    "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.45&fp-z=2&w=900&h=1200&q=80"
+   ],
+   "tallas": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "colores": [
+    {
+     "nombre": "Camel",
+     "hex": "#b98a4b"
+    }
+   ],
+   "destacado": true,
+   "novedad": true
+  },
+  {
+   "id": 2,
+   "nombre": "Vestido cruzado de flores",
+   "slug": "vestido-cruzado-de-flores",
+   "descripcion": "Vestido cruzado con lazada lateral y abertura delantera. Tejido ligero que se mueve al caminar.",
+   "precio": 49.95,
+   "precioAnterior": 59.95,
+   "categoria": "mujer",
+   "marca": "zar",
+   "composicion": "100% viscosa",
+   "imagenes": [
+    "https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=900&h=1200&q=80",
+    "https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&crop=focalpoint&fp-x=0.45&fp-y=0.35&fp-z=2&w=900&h=1200&q=80"
+   ],
+   "tallas": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "colores": [
+    {
+     "nombre": "Crudo estampado",
+     "hex": "#efe6d3"
+    }
+   ],
+   "destacado": true,
+   "novedad": true
+  },
+  {
+   "id": 3,
+   "nombre": "Vestido camisero vaquero",
+   "slug": "vestido-camisero-vaquero",
+   "descripcion": "Vestido de manga corta en denim lavado, abotonado de arriba abajo y con falda de vuelo.",
+   "precio": 45.95,
+   "precioAnterior": null,
+   "categoria": "mujer",
+   "marca": "zar",
+   "composicion": "100% algodón",
+   "imagenes": [
+    "https://images.unsplash.com/photo-1591369822096-ffd140ec948f?auto=format&fit=crop&w=900&h=1200&q=80",
+    "https://images.unsplash.com/photo-1591369822096-ffd140ec948f?auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.25&fp-z=2&w=900&h=1200&q=80"
+   ],
+   "tallas": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "colores": [
+    {
+     "nombre": "Azul lavado",
+     "hex": "#6f8fb0"
+    }
+   ],
+   "destacado": false,
+   "novedad": true
+  },
+  {
+   "id": 4,
+   "nombre": "Vestido rojo con cinturón",
+   "slug": "vestido-rojo-con-cinturon",
+   "descripcion": "Vestido midi con escote en pico, manga con volante y cinturón ancho incluido.",
+   "precio": 55.95,
+   "precioAnterior": 69.95,
+   "categoria": "mujer",
+   "marca": "zar",
+   "composicion": "100% viscosa",
+   "imagenes": [
+    "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&w=900&h=1200&q=80",
+    "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.45&fp-z=2&w=900&h=1200&q=80"
+   ],
+   "tallas": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "colores": [
+    {
+     "nombre": "Rojo",
+     "hex": "#c4272e"
+    }
+   ],
+   "destacado": true,
+   "novedad": false
+  },
+  {
+   "id": 5,
+   "nombre": "Vestido largo de fiesta",
+   "slug": "vestido-largo-de-fiesta",
+   "descripcion": "Vestido hasta los pies con cuerpo ajustado y falda de gran vuelo.",
+   "precio": 89.95,
+   "precioAnterior": null,
+   "categoria": "mujer",
+   "marca": "zar-estudio",
+   "composicion": "100% poliéster reciclado",
+   "imagenes": [
+    "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=900&h=1200&q=80",
+    "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.35&fp-z=2&w=900&h=1200&q=80"
+   ],
+   "tallas": [
+    "XS",
+    "S",
+    "M",
+    "L"
+   ],
+   "colores": [
+    {
+     "nombre": "Rojo",
+     "hex": "#b3202c"
+    }
+   ],
+   "destacado": false,
+   "novedad": true
+  },
+  {
+   "id": 6,
+   "nombre": "Camisa de rayas con lazada",
+   "slug": "camisa-de-rayas-con-lazada",
+   "descripcion": "Camisa de rayas finas con cuello alto anudado y puño ancho. Se lleva por dentro o suelta.",
+   "precio": 32.95,
+   "precioAnterior": null,
+   "categoria": "mujer",
+   "marca": "zar",
+   "composicion": "100% algodón",
+   "imagenes": [
+    "https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?auto=format&fit=crop&crop=focalpoint&fp-x=0.45&fp-y=0.3&fp-z=1.5&w=900&h=1200&q=80",
+    "https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?auto=format&fit=crop&w=900&h=1200&q=80"
+   ],
+   "tallas": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "colores": [
+    {
+     "nombre": "Blanco y negro",
+     "hex": "#e9e9ea"
+    }
+   ],
+   "destacado": false,
+   "novedad": true
+  },
+  {
+   "id": 7,
+   "nombre": "Falda corta con vuelo",
+   "slug": "falda-corta-con-vuelo",
+   "descripcion": "Falda por encima de la rodilla, de cintura alta y pliegues abiertos. Cremallera lateral invisible.",
+   "precio": 29.95,
+   "precioAnterior": 35.95,
+   "categoria": "mujer",
+   "marca": "zar",
+   "composicion": "65% poliéster, 35% viscosa",
+   "imagenes": [
+    "https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?auto=format&fit=crop&crop=focalpoint&fp-x=0.45&fp-y=0.78&fp-z=1.5&w=900&h=1200&q=80",
+    "https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?auto=format&fit=crop&w=900&h=1200&q=80"
+   ],
+   "tallas": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "colores": [
+    {
+     "nombre": "Negro",
+     "hex": "#141414"
+    }
+   ],
+   "destacado": true,
+   "novedad": false
+  },
+  {
+   "id": 8,
+   "nombre": "Falda plisada midi",
+   "slug": "falda-plisada-midi",
+   "descripcion": "Falda plisada con cintura elástica. El pliegue fijo no necesita plancha.",
+   "precio": 39.95,
+   "precioAnterior": null,
+   "categoria": "mujer",
+   "marca": "zar",
+   "composicion": "100% poliéster satinado",
+   "imagenes": [
+    "https://images.unsplash.com/photo-1577900232427-18219b9166a0?auto=format&fit=crop&w=900&h=1200&q=80",
+    "https://images.unsplash.com/photo-1577900232427-18219b9166a0?auto=format&fit=crop&crop=focalpoint&fp-x=0.6&fp-y=0.35&fp-z=2&w=900&h=1200&q=80"
+   ],
+   "tallas": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "colores": [
+    {
+     "nombre": "Rosa palo",
+     "hex": "#d9bfc0"
+    }
+   ],
+   "destacado": true,
+   "novedad": false
+  },
+  {
+   "id": 9,
+   "nombre": "Pantalón fluido con puño",
+   "slug": "pantalon-fluido-con-puno",
+   "descripcion": "Pantalón de tiro alto con caída suave, bolsillos delanteros y puño ajustado al tobillo.",
+   "precio": 35.95,
+   "precioAnterior": 42.95,
+   "categoria": "mujer",
+   "marca": "zar",
+   "composicion": "100% lyocell",
+   "imagenes": [
+    "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=900&h=1200&q=80",
+    "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.2&fp-z=2&w=900&h=1200&q=80"
+   ],
+   "tallas": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "colores": [
+    {
+     "nombre": "Rosa empolvado",
+     "hex": "#c99a92"
+    }
+   ],
+   "destacado": false,
+   "novedad": false
+  },
+  {
+   "id": 10,
+   "nombre": "Pantalón ancho de rayas",
+   "slug": "pantalon-ancho-de-rayas",
+   "descripcion": "Pantalón de pierna muy ancha con raya vertical que alarga la figura.",
+   "precio": 45.95,
+   "precioAnterior": null,
+   "categoria": "mujer",
+   "marca": "zar-estudio",
+   "composicion": "60% viscosa, 40% poliéster",
+   "imagenes": [
+    "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=900&h=1200&q=80",
+    "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&crop=focalpoint&fp-x=0.45&fp-y=0.65&fp-z=1.7&w=900&h=1200&q=80"
+   ],
+   "tallas": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "colores": [
+    {
+     "nombre": "Negro y blanco",
+     "hex": "#1b1b1d"
+    }
+   ],
+   "destacado": false,
+   "novedad": true
+  },
+  {
+   "id": 11,
+   "nombre": "Jersey de rombos",
+   "slug": "jersey-de-rombos",
+   "descripcion": "Jersey amplio de punto grueso con dibujo geométrico y hombro caído.",
+   "precio": 45.95,
+   "precioAnterior": 55.95,
+   "categoria": "mujer",
+   "marca": "zar",
+   "composicion": "50% lana, 50% acrílico",
+   "imagenes": [
+    "https://images.unsplash.com/photo-1475180098004-ca77a66827be?auto=format&fit=crop&w=900&h=1200&q=80",
+    "https://images.unsplash.com/photo-1475180098004-ca77a66827be?auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.35&fp-z=2.2&w=900&h=1200&q=80"
+   ],
+   "tallas": [
+    "XS",
+    "S",
+    "M",
+    "L"
+   ],
+   "colores": [
+    {
+     "nombre": "Crudo y tostado",
+     "hex": "#d9b48a"
+    }
+   ],
+   "destacado": true,
+   "novedad": false
+  },
+  {
+   "id": 12,
+   "nombre": "Poncho de punto con flecos",
+   "slug": "poncho-de-punto-con-flecos",
+   "descripcion": "Poncho de punto abierto con escote en pico y fleco en todo el bajo. Talla única.",
+   "precio": 39.95,
+   "precioAnterior": null,
+   "categoria": "mujer",
+   "marca": "zar",
+   "composicion": "100% algodón",
+   "imagenes": [
+    "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=900&h=1200&q=80",
+    "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.75&fp-z=2&w=900&h=1200&q=80"
+   ],
+   "tallas": [
+    "Única"
+   ],
+   "colores": [
+    {
+     "nombre": "Crudo",
+     "hex": "#e8dfcf"
+    }
+   ],
+   "destacado": false,
+   "novedad": false
+  },
+  {
+   "id": 13,
+   "nombre": "Cazadora de campo",
+   "slug": "cazadora-de-campo",
+   "descripcion": "Cazadora amplia con cuatro bolsillos y cuello camisero. Pensada para llevar capas debajo.",
+   "precio": 69.95,
+   "precioAnterior": 85.95,
+   "categoria": "mujer",
+   "marca": "zar",
+   "composicion": "100% algodón encerado",
+   "imagenes": [
+    "https://images.unsplash.com/photo-1544022613-e87ca75a784a?auto=format&fit=crop&w=900&h=1200&q=80",
+    "https://images.unsplash.com/photo-1544022613-e87ca75a784a?auto=format&fit=crop&crop=focalpoint&fp-x=0.55&fp-y=0.45&fp-z=2&w=900&h=1200&q=80"
+   ],
+   "tallas": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "colores": [
+    {
+     "nombre": "Verde oliva",
+     "hex": "#5b5a3c"
+    }
+   ],
+   "destacado": false,
+   "novedad": false
+  },
+  {
+   "id": 20,
+   "nombre": "Camiseta de algodón",
+   "slug": "camiseta-de-algodon",
+   "descripcion": "Camiseta de cuello redondo y corte recto, con algodón de 180 g que no se transparenta.",
+   "precio": 15.95,
+   "precioAnterior": null,
+   "categoria": "hombre",
+   "marca": "zar-basicos",
+   "composicion": "100% algodón peinado",
+   "imagenes": [
+    "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&h=1200&q=80",
+    "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.3&fp-z=2&w=900&h=1200&q=80"
+   ],
+   "tallas": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "colores": [
+    {
+     "nombre": "Blanco",
+     "hex": "#ffffff"
+    }
+   ],
+   "destacado": true,
+   "novedad": false
+  },
+  {
+   "id": 21,
+   "nombre": "Sudadera sin capucha",
+   "slug": "sudadera-sin-capucha",
+   "descripcion": "Sudadera de felpa por dentro con cuello, puños y bajo de canalé.",
+   "precio": 29.95,
+   "precioAnterior": null,
+   "categoria": "hombre",
+   "marca": "zar-basicos",
+   "composicion": "80% algodón, 20% poliéster",
+   "imagenes": [
+    "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=900&h=1200&q=80",
+    "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.3&fp-z=2&w=900&h=1200&q=80"
+   ],
+   "tallas": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "colores": [
+    {
+     "nombre": "Blanco roto",
+     "hex": "#f3f1ef"
+    }
+   ],
+   "destacado": false,
+   "novedad": true
+  },
+  {
+   "id": 22,
+   "nombre": "Sudadera con capucha",
+   "slug": "sudadera-con-capucha",
+   "descripcion": "Sudadera con capucha forrada, bolsillo canguro y puños de canalé.",
+   "precio": 35.95,
+   "precioAnterior": 42.95,
+   "categoria": "hombre",
+   "marca": "zar-basicos",
+   "composicion": "80% algodón, 20% poliéster",
+   "imagenes": [
+    "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&h=1200&q=80",
+    "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&crop=focalpoint&fp-x=0.45&fp-y=0.35&fp-z=1.8&w=900&h=1200&q=80"
+   ],
+   "tallas": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "colores": [
+    {
+     "nombre": "Gris jaspeado",
+     "hex": "#9aa3a8"
+    }
+   ],
+   "destacado": true,
+   "novedad": false
+  },
+  {
+   "id": 23,
+   "nombre": "Camisa de algodón tupido",
+   "slug": "camisa-de-algodon-tupido",
+   "descripcion": "Camisa de cuello clásico con bolsillo en el pecho. Disponible en tres tonos lisos.",
+   "precio": 32.95,
+   "precioAnterior": null,
+   "categoria": "hombre",
+   "marca": "zar",
+   "composicion": "100% algodón",
+   "imagenes": [
+    "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=900&h=1200&q=80",
+    "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&crop=focalpoint&fp-x=0.55&fp-y=0.45&fp-z=1.8&w=900&h=1200&q=80"
+   ],
+   "tallas": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "colores": [
+    {
+     "nombre": "Gris",
+     "hex": "#5a5a60"
+    },
+    {
+     "nombre": "Crudo",
+     "hex": "#e4dcc8"
+    },
+    {
+     "nombre": "Burdeos",
+     "hex": "#5c1f36"
+    }
+   ],
+   "destacado": false,
+   "novedad": true
+  },
+  {
+   "id": 24,
+   "nombre": "Americana de cuadros",
+   "slug": "americana-de-cuadros",
+   "descripcion": "Americana entallada de dos botones con cuadro ventana. Se vende por separado del pantalón.",
+   "precio": 109.95,
+   "precioAnterior": 139.95,
+   "categoria": "hombre",
+   "marca": "zar-estudio",
+   "composicion": "65% lana, 35% poliéster",
+   "imagenes": [
+    "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=900&h=1200&q=80",
+    "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.3&fp-z=1.8&w=900&h=1200&q=80"
+   ],
+   "tallas": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "colores": [
+    {
+     "nombre": "Azul",
+     "hex": "#44597c"
+    }
+   ],
+   "destacado": true,
+   "novedad": true
+  },
+  {
+   "id": 25,
+   "nombre": "Americana negra",
+   "slug": "americana-negra",
+   "descripcion": "Americana lisa de un botón. Con camiseta para diario y con camisa para una cena.",
+   "precio": 99.95,
+   "precioAnterior": null,
+   "categoria": "hombre",
+   "marca": "zar-estudio",
+   "composicion": "65% lana, 35% poliéster",
+   "imagenes": [
+    "https://images.unsplash.com/photo-1617127365659-c47fa864d8bc?auto=format&fit=crop&w=900&h=1200&q=80",
+    "https://images.unsplash.com/photo-1617127365659-c47fa864d8bc?auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&fp-z=1.8&w=900&h=1200&q=80"
+   ],
+   "tallas": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "colores": [
+    {
+     "nombre": "Negro",
+     "hex": "#121212"
+    }
+   ],
+   "destacado": true,
+   "novedad": false
+  },
+  {
+   "id": 26,
+   "nombre": "Cazadora vaquera",
+   "slug": "cazadora-vaquera",
+   "descripcion": "Cazadora de denim oscuro con cuello de pana en contraste y botones metálicos.",
+   "precio": 59.95,
+   "precioAnterior": 74.95,
+   "categoria": "hombre",
+   "marca": "zar",
+   "composicion": "100% algodón",
+   "imagenes": [
+    "https://images.unsplash.com/photo-1611312449408-fcece27cdbb7?auto=format&fit=crop&w=900&h=1200&q=80",
+    "https://images.unsplash.com/photo-1611312449408-fcece27cdbb7?auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.25&fp-z=2&w=900&h=1200&q=80"
+   ],
+   "tallas": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "colores": [
+    {
+     "nombre": "Azul oscuro",
+     "hex": "#2a3650"
+    }
+   ],
+   "destacado": true,
+   "novedad": false
+  },
+  {
+   "id": 27,
+   "nombre": "Cazadora bomber",
+   "slug": "cazadora-bomber",
+   "descripcion": "Bomber ligera con cremallera, bolsillos con broche y canalé en cuello y puños.",
+   "precio": 55.95,
+   "precioAnterior": null,
+   "categoria": "hombre",
+   "marca": "zar",
+   "composicion": "100% poliamida",
+   "imagenes": [
+    "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&h=1200&q=80",
+    "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.45&fp-z=2&w=900&h=1200&q=80"
+   ],
+   "tallas": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "colores": [
+    {
+     "nombre": "Teja",
+     "hex": "#a9583a"
+    }
+   ],
+   "destacado": false,
+   "novedad": true
+  },
+  {
+   "id": 28,
+   "nombre": "Cazadora de piel",
+   "slug": "cazadora-de-piel",
+   "descripcion": "Cazadora motera con cierre cruzado y hombreras. La piel cede y se adapta con el uso.",
+   "precio": 149.95,
+   "precioAnterior": 189.95,
+   "categoria": "hombre",
+   "marca": "zar-estudio",
+   "composicion": "100% piel ovina",
+   "imagenes": [
+    "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=900&h=1200&q=80",
+    "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&crop=focalpoint&fp-x=0.45&fp-y=0.45&fp-z=1.8&w=900&h=1200&q=80"
+   ],
+   "tallas": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "colores": [
+    {
+     "nombre": "Negro",
+     "hex": "#171717"
+    }
+   ],
+   "destacado": false,
+   "novedad": false
+  },
+  {
+   "id": 29,
+   "nombre": "Pantalón recto",
+   "slug": "pantalon-recto",
+   "descripcion": "Pantalón de cinco bolsillos y pierna recta en sarga oscura con un punto de elasticidad.",
+   "precio": 39.95,
+   "precioAnterior": null,
+   "categoria": "hombre",
+   "marca": "zar",
+   "composicion": "98% algodón, 2% elastano",
+   "imagenes": [
+    "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=900&h=1200&q=80",
+    "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.15&fp-z=2&w=900&h=1200&q=80"
+   ],
+   "tallas": [
+    "28",
+    "30",
+    "32",
+    "34",
+    "36"
+   ],
+   "colores": [
+    {
+     "nombre": "Azul noche",
+     "hex": "#262c37"
+    }
+   ],
+   "destacado": true,
+   "novedad": false
+  },
+  {
+   "id": 30,
+   "nombre": "Vaquero de cinco bolsillos",
+   "slug": "vaquero-de-cinco-bolsillos",
+   "descripcion": "Vaquero de corte recto en cuatro lavados, del azul claro al casi negro.",
+   "precio": 34.95,
+   "precioAnterior": 41.95,
+   "categoria": "hombre",
+   "marca": "zar-basicos",
+   "composicion": "99% algodón, 1% elastano",
+   "imagenes": [
+    "https://images.unsplash.com/photo-1604176354204-9268737828e4?auto=format&fit=crop&w=900&h=1200&q=80",
+    "https://images.unsplash.com/photo-1604176354204-9268737828e4?auto=format&fit=crop&crop=focalpoint&fp-x=0.55&fp-y=0.45&fp-z=2&w=900&h=1200&q=80"
+   ],
+   "tallas": [
+    "28",
+    "30",
+    "32",
+    "34",
+    "36"
+   ],
+   "colores": [
+    {
+     "nombre": "Azul claro",
+     "hex": "#8fb0dc"
+    },
+    {
+     "nombre": "Azul medio",
+     "hex": "#3f5f9b"
+    },
+    {
+     "nombre": "Azul oscuro",
+     "hex": "#232a3c"
+    }
+   ],
+   "destacado": false,
+   "novedad": true
+  },
+  {
+   "id": 40,
+   "nombre": "Impermeable con capucha",
+   "slug": "impermeable-con-capucha",
+   "descripcion": "Impermeable hasta la rodilla con capucha y costuras selladas. Se seca con un paño.",
+   "precio": 39.95,
+   "precioAnterior": 49.95,
+   "categoria": "ninos",
+   "marca": "zar",
+   "composicion": "100% poliéster recubierto",
+   "imagenes": [
+    "https://images.unsplash.com/photo-1503919545889-aef636e10ad4?auto=format&fit=crop&w=900&h=1200&q=80",
+    "https://images.unsplash.com/photo-1503919545889-aef636e10ad4?auto=format&fit=crop&crop=focalpoint&fp-x=0.45&fp-y=0.6&fp-z=2.4&w=900&h=1200&q=80"
+   ],
+   "tallas": [
+    "2-3",
+    "4-5",
+    "6-7",
+    "8-9",
+    "10-11"
+   ],
+   "colores": [
+    {
+     "nombre": "Amarillo",
+     "hex": "#e0a51f"
+    }
+   ],
+   "destacado": true,
+   "novedad": true
+  },
+  {
+   "id": 41,
+   "nombre": "Blusa de lunares",
+   "slug": "blusa-de-lunares",
+   "descripcion": "Blusa amplia de manga larga con lunares grandes y botones en la espalda.",
+   "precio": 19.95,
+   "precioAnterior": null,
+   "categoria": "ninos",
+   "marca": "zar",
+   "composicion": "100% algodón",
+   "imagenes": [
+    "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?auto=format&fit=crop&w=900&h=1200&q=80",
+    "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.6&fp-z=2&w=900&h=1200&q=80"
+   ],
+   "tallas": [
+    "2-3",
+    "4-5",
+    "6-7",
+    "8-9",
+    "10-11"
+   ],
+   "colores": [
+    {
+     "nombre": "Blanco y negro",
+     "hex": "#f0f0f0"
+    }
+   ],
+   "destacado": false,
+   "novedad": true
+  },
+  {
+   "id": 42,
+   "nombre": "Conjunto de cárdigan y bermuda",
+   "slug": "conjunto-de-cardigan-y-bermuda",
+   "descripcion": "Cárdigan de punto fino y bermuda a juego para celebraciones.",
+   "precio": 34.95,
+   "precioAnterior": 42.95,
+   "categoria": "ninos",
+   "marca": "zar-estudio",
+   "composicion": "100% algodón",
+   "imagenes": [
+    "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=900&h=1200&q=80",
+    "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.4&fp-z=1.8&w=900&h=1200&q=80"
+   ],
+   "tallas": [
+    "2-3",
+    "4-5",
+    "6-7",
+    "8-9",
+    "10-11"
+   ],
+   "colores": [
+    {
+     "nombre": "Azul",
+     "hex": "#27408f"
+    }
+   ],
+   "destacado": true,
+   "novedad": false
+  },
+  {
+   "id": 43,
+   "nombre": "Camiseta de algodón infantil",
+   "slug": "camiseta-de-algodon-infantil",
+   "descripcion": "Camiseta de cuello redondo que aguanta lavados frecuentes a 40 grados.",
+   "precio": 9.95,
+   "precioAnterior": null,
+   "categoria": "ninos",
+   "marca": "zar-basicos",
+   "composicion": "100% algodón",
+   "imagenes": [
+    "https://images.unsplash.com/photo-1471286174890-9c112ffca5b4?auto=format&fit=crop&w=900&h=1200&q=80",
+    "https://images.unsplash.com/photo-1471286174890-9c112ffca5b4?auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.65&fp-z=1.8&w=900&h=1200&q=80"
+   ],
+   "tallas": [
+    "2-3",
+    "4-5",
+    "6-7",
+    "8-9",
+    "10-11"
+   ],
+   "colores": [
+    {
+     "nombre": "Frambuesa",
+     "hex": "#c81f45"
+    }
+   ],
+   "destacado": false,
+   "novedad": false
+  },
+  {
+   "id": 44,
+   "nombre": "Mono de borreguito",
+   "slug": "mono-de-borreguito",
+   "descripcion": "Mono con capucha de orejas y cremallera de arriba abajo para cambiar sin desvestir.",
+   "precio": 27.95,
+   "precioAnterior": null,
+   "categoria": "ninos",
+   "marca": "zar",
+   "composicion": "100% poliéster reciclado",
+   "imagenes": [
+    "https://images.unsplash.com/photo-1522771930-78848d9293e8?auto=format&fit=crop&w=900&h=1200&q=80",
+    "https://images.unsplash.com/photo-1522771930-78848d9293e8?auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.6&fp-z=1.8&w=900&h=1200&q=80"
+   ],
+   "tallas": [
+    "3-6 m",
+    "6-12 m",
+    "12-18 m"
+   ],
+   "colores": [
+    {
+     "nombre": "Pardo",
+     "hex": "#75685f"
+    }
+   ],
+   "destacado": true,
+   "novedad": false
+  },
+  {
+   "id": 60,
+   "nombre": "Bolso de mano con candado",
+   "slug": "bolso-de-mano-con-candado",
+   "descripcion": "Bolso rígido de asa corta con bandolera extraíble y cierre metálico.",
+   "precio": 79.95,
+   "precioAnterior": 99.95,
+   "categoria": "accesorios",
+   "marca": "zar-estudio",
+   "composicion": "Piel vacuna",
+   "imagenes": [
+    "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=900&h=1200&q=80",
+    "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.65&fp-z=2&w=900&h=1200&q=80"
+   ],
+   "tallas": [
+    "Única"
+   ],
+   "colores": [
+    {
+     "nombre": "Coral",
+     "hex": "#d5452f"
+    }
+   ],
+   "destacado": true,
+   "novedad": false
+  },
+  {
+   "id": 61,
+   "nombre": "Bolso trenzado",
+   "slug": "bolso-trenzado",
+   "descripcion": "Bolso con cuerpo trenzado, tapa de piel y asa superior.",
+   "precio": 89.95,
+   "precioAnterior": null,
+   "categoria": "accesorios",
+   "marca": "zar-estudio",
+   "composicion": "Fibra natural y piel",
+   "imagenes": [
+    "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=900&h=1200&q=80",
+    "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.65&fp-z=2&w=900&h=1200&q=80"
+   ],
+   "tallas": [
+    "Única"
+   ],
+   "colores": [
+    {
+     "nombre": "Naranja",
+     "hex": "#d9692c"
+    }
+   ],
+   "destacado": false,
+   "novedad": true
+  },
+  {
+   "id": 62,
+   "nombre": "Mochila urbana",
+   "slug": "mochila-urbana",
+   "descripcion": "Mochila de líneas limpias con compartimento acolchado para portátil de 15 pulgadas.",
+   "precio": 44.95,
+   "precioAnterior": 54.95,
+   "categoria": "accesorios",
+   "marca": "zar",
+   "composicion": "100% poliéster reciclado",
+   "imagenes": [
+    "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&h=1200&q=80",
+    "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&crop=focalpoint&fp-x=0.45&fp-y=0.5&fp-z=2&w=900&h=1200&q=80"
+   ],
+   "tallas": [
+    "Única"
+   ],
+   "colores": [
+    {
+     "nombre": "Azul marino",
+     "hex": "#262c47"
+    }
+   ],
+   "destacado": false,
+   "novedad": true
+  },
+  {
+   "id": 63,
+   "nombre": "Reloj de correa de piel",
+   "slug": "reloj-de-correa-de-piel",
+   "descripcion": "Reloj de esfera blanca con índices finos y caja de tono rosado.",
+   "precio": 59.95,
+   "precioAnterior": null,
+   "categoria": "accesorios",
+   "marca": "zar",
+   "composicion": "Acero y piel",
+   "imagenes": [
+    "https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=900&h=1200&q=80",
+    "https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.45&fp-z=1.6&w=900&h=1200&q=80"
+   ],
+   "tallas": [
+    "Única"
+   ],
+   "colores": [
+    {
+     "nombre": "Tostado",
+     "hex": "#6d5848"
+    }
+   ],
+   "destacado": true,
+   "novedad": false
+  },
+  {
+   "id": 64,
+   "nombre": "Cartera de piel",
+   "slug": "cartera-de-piel",
+   "descripcion": "Cartera plegable con seis ranuras para tarjetas y espacio para billetes.",
+   "precio": 29.95,
+   "precioAnterior": null,
+   "categoria": "accesorios",
+   "marca": "zar",
+   "composicion": "Piel vacuna",
+   "imagenes": [
+    "https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=900&h=1200&q=80",
+    "https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.45&fp-z=1.8&w=900&h=1200&q=80"
+   ],
+   "tallas": [
+    "Única"
+   ],
+   "colores": [
+    {
+     "nombre": "Marrón",
+     "hex": "#6b3a28"
+    }
+   ],
+   "destacado": false,
+   "novedad": false
+  },
+  {
+   "id": 65,
+   "nombre": "Zapato de ante con cordones",
+   "slug": "zapato-de-ante-con-cordones",
+   "descripcion": "Zapato bajo de cordones con pespunte visible y suela en contraste.",
+   "precio": 74.95,
+   "precioAnterior": 89.95,
+   "categoria": "accesorios",
+   "marca": "zar-estudio",
+   "composicion": "Ante y goma",
+   "imagenes": [
+    "https://images.unsplash.com/photo-1560343090-f0409e92791a?auto=format&fit=crop&w=900&h=1200&q=80",
+    "https://images.unsplash.com/photo-1560343090-f0409e92791a?auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.55&fp-z=2&w=900&h=1200&q=80"
+   ],
+   "tallas": [
+    "38",
+    "39",
+    "40",
+    "41",
+    "42",
+    "43",
+    "44"
+   ],
+   "colores": [
+    {
+     "nombre": "Verde",
+     "hex": "#2f7a68"
+    }
+   ],
+   "destacado": false,
+   "novedad": true
+  },
+  {
+   "id": 66,
+   "nombre": "Zapato de tacón estampado",
+   "slug": "zapato-de-tacon-estampado",
+   "descripcion": "Zapato de salón con tacón fino de 9 cm y estampado de flores.",
+   "precio": 64.95,
+   "precioAnterior": null,
+   "categoria": "accesorios",
+   "marca": "zar-estudio",
+   "composicion": "Textil y piel",
+   "imagenes": [
+    "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=900&h=1200&q=80",
+    "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&crop=focalpoint&fp-x=0.35&fp-y=0.65&fp-z=2&w=900&h=1200&q=80"
+   ],
+   "tallas": [
+    "36",
+    "37",
+    "38",
+    "39",
+    "40",
+    "41"
+   ],
+   "colores": [
+    {
+     "nombre": "Azul estampado",
+     "hex": "#2c5fa8"
+    }
+   ],
+   "destacado": false,
+   "novedad": true
+  }
+ ]
+}
