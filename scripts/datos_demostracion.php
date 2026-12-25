@@ -22,7 +22,7 @@ $hacer("DELETE FROM reviews WHERE user_id IN (SELECT id FROM users WHERE email L
 foreach (['contact_messages', 'subscribers'] as $tabla) $hacer("DELETE FROM $tabla WHERE email LIKE '%@demo.zar.test'");
 $hacer("DELETE FROM coupons WHERE description LIKE 'Demostración%'");
 $hacer("DELETE FROM announcements WHERE text = 'Nueva temporada: abrigos y punto ya disponibles'");
-$hacer("DELETE FROM users WHERE email LIKE '%@demo.zar.test' AND id NOT IN (SELECT user_id FROM orders)");
+$hacer("DELETE FROM users WHERE email LIKE '%@demo.zar.test' AND id NOT IN (SELECT user_id FROM orders WHERE user_id IS NOT NULL)");
 if (in_array('--quitar', $argv, true)) {
     $pdo->commit();
     exit('Datos de demostración retirados' . PHP_EOL);
