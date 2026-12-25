@@ -22,6 +22,8 @@ $hacer("DELETE FROM reviews WHERE user_id IN (SELECT id FROM users WHERE email L
 foreach (['contact_messages', 'subscribers'] as $tabla) $hacer("DELETE FROM $tabla WHERE email LIKE '%@demo.zar.test'");
 $hacer("DELETE FROM coupons WHERE description LIKE 'Demostración%'");
 $hacer("DELETE FROM announcements WHERE text = 'Nueva temporada: abrigos y punto ya disponibles'");
+foreach (['expenses', 'tasks', 'notices'] as $tabla) $hacer("DELETE FROM $tabla WHERE user_name = 'Demostración'");
+$hacer("DELETE FROM settings WHERE name = 'meta_mensual' AND value = '9000'");
 $hacer("DELETE FROM users WHERE email LIKE '%@demo.zar.test' AND id NOT IN (SELECT user_id FROM orders WHERE user_id IS NOT NULL)");
 if (in_array('--quitar', $argv, true)) {
     $pdo->commit();
@@ -71,5 +73,24 @@ foreach ([[1, 'Una talla', 'Mido 1,78 y dudo entre la M y la L de la americana n
 foreach ([0, 2, 4, 6, 7] as $c) $hacer('INSERT INTO subscribers (email) VALUES (?)', [$clientes[$c][2]]);
 $hacer("INSERT IGNORE INTO coupons (code, description, type, value, min_amount, max_uses, ends_at) VALUES ('BIENVENIDA10', 'Demostración: primera compra', 'percent', 10, 40, 200, CURDATE() + INTERVAL 60 DAY), ('ENVIOZAR', 'Demostración: envío sin costo', 'shipping', 0, 0, NULL, NULL), ('OTONO15', 'Demostración: campaña cerrada', 'amount', 15, 90, 50, CURDATE() - INTERVAL 12 DAY)");
 $hacer("INSERT INTO announcements (text, link) VALUES ('Nueva temporada: abrigos y punto ya disponibles', '/novedades')");
+
+$gasto = [['Alquiler del local', 'alquiler', 1200, 5, 'Inmobiliaria Salamanca'], ['Sueldos', 'sueldos', 2900, 28, null], ['Luz e internet', 'servicios', 185.4, 12, null],
+    ['Anuncios en redes', 'publicidad', 240, 18, null], ['Bolsas y etiquetas', 'insumos', 96.5, 20, 'Imprenta Chamberí']];
+foreach ([3, 2, 1, 0] as $atras) {
+    foreach ($gasto as [$concepto, $rubro, $importe, $numero, $proveedor]) {
+        $dia = date('Y-m-', strtotime(date('Y-m-01') . " -$atras months")) . sprintf('%02d', $numero);
+        $hacer("INSERT INTO expenses (concept, category, amount, due_on, vendor, is_paid, user_name) VALUES (?, ?, ?, ?, ?, ?, 'Demostración')",
+            [$concepto, $rubro, $importe, $dia, $proveedor, $dia < date('Y-m-d', strtotime('-6 days')) ? 1 : 0]);
+    }
+}
+$equipo = $hacer("SELECT id FROM users WHERE role <> 'customer' AND is_active = 1 ORDER BY id")->fetchAll(PDO::FETCH_COLUMN);
+foreach ([['Contar las existencias del almacén', 'alta', 0, 'pendiente'], ['Fotografiar la nueva temporada', 'media', 3, 'en_curso'], ['Responder las devoluciones', 'alta', 1, 'pendiente'],
+    ['Cambiar el escaparate', 'baja', 9, 'pendiente'], ['Revisar la guía de tallas', 'media', -4, 'hecha']] as $n => [$titulo, $prioridad, $dias, $estado]) {
+    $hacer("INSERT INTO tasks (title, priority, status, due_on, assignee_id, user_name) VALUES (?, ?, ?, CURDATE() + INTERVAL ? DAY, ?, 'Demostración')", [$titulo, $prioridad, $estado, $dias, $equipo[$n % count($equipo)]]);
+}
+$hacer("INSERT INTO notices (title, body, is_pinned, user_name) VALUES ('Horario de fin de año', 'El 31 cerramos a las 14:00. El 1 de enero no abrimos.', 1, 'Demostración'),
+    ('Cambios por talla', 'Antes de aprobar un cambio, comprobad que la talla pedida esté en el inventario.', 0, 'Demostración')");
+// La meta solo se propone: si ya hay una, se respeta.
+$hacer("INSERT IGNORE INTO settings (name, value) VALUES ('meta_mensual', '9000')");
 $pdo->commit();
 echo 'Datos de demostración cargados: 64 pedidos y 9 clientes' . PHP_EOL;
