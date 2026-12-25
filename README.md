@@ -101,8 +101,7 @@ npm run dev          # http://localhost:5173, catálogo local de respaldo
 1. Crea la base `multishop_db` e impórtala desde `database/multishop_db.sql`. La BD real usa columnas distintas de `database/schema.sql`; la API consulta el esquema real.
 2. Ajusta `config/database.php` (por defecto host `localhost`, usuario `root`, contraseña vacía).
 3. Ejecuta la migración idempotente: `php scripts/migracion_catalogo.php` (crea marcas, variantes, imágenes y un usuario demo).
-4. Prepara el panel: `php scripts/migracion_panel.php` (tablas y cuentas `admin@zar.test` y `encargado@zar.test`; la clave está en el propio script). Opcional: `php scripts/datos_demostracion.php` carga ventas de ejemplo y `--quitar` las borra.
-php scripts/migracion_gestion.php   # Gastos, tareas, permisos y mostrador
+4. Prepara el panel: `php scripts/migracion_panel.php` (tablas y cuentas `admin@zar.test` y `encargado@zar.test`; la clave está en el propio script) y luego `php scripts/migracion_gestion.php` (gastos, tareas, permisos y mostrador). Opcional: `php scripts/datos_demostracion.php` carga ventas de ejemplo y `--quitar` las borra.
 5. Arranca el backend en la raíz: `php -S localhost:8080 index.php`.
 6. Copia `frontend/.env.example` a `frontend/.env` (`VITE_API_BASE=` vacío activa el proxy de Vite a `:8080`) y ejecuta `npm run dev`.
 
