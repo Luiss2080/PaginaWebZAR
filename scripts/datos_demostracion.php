@@ -9,6 +9,8 @@ require __DIR__ . '/demostracion_operacion.php';
 $config = require __DIR__ . '/../config/database.php';
 $dsn = sprintf('mysql:host=%s;dbname=%s;charset=%s', $config['host'], $config['database'], $config['charset']);
 $pdo = new PDO($dsn, $config['username'], $config['password'], $config['options']);
+require __DIR__ . '/../app/controllers/panel/PanelBase.php';
+PanelBase::mismaHora($pdo);
 $hacer = function (string $sql, array $valores = []) use ($pdo) {
     $consulta = $pdo->prepare($sql);
     $consulta->execute($valores);
