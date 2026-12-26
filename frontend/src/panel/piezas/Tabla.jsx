@@ -55,7 +55,8 @@ export default function Tabla({ modulo, filas, orden, ordenar, abrir, eliminar }
 
 /** Primera columna: foto, iniciales o ícono, con el dato que identifica la fila. */
 function Principal({ modulo, fila, columna, ruta }) {
-  const debajo = modulo.debajo && fila[modulo.debajo];
+  const abajo = modulo.debajo && fila[modulo.debajo];
+  const debajo = modulo.textosDebajo?.[abajo] ?? abajo;
   return (
     <span className="flex min-w-[190px] items-center gap-3">
       {'imagen' in fila ? (fila.imagen ? <img src={fila.imagen} alt="" loading="lazy" /> : <span className="p-cuadro suave"><Icono nombre={modulo.icono} /></span>)

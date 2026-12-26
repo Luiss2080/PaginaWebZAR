@@ -13,7 +13,7 @@ const PERSONA = { clave: 'persona', titulo: 'Lo cargó' };
 
 export const operacion = {
   libro: {
-    titulo: 'Libro', singular: 'asiento', soloVer: true, detalle: 'Todo lo que entra y sale', icono: 'libro', grupo: 'Dinero', nombre: 'concepto', debajo: 'detalle',
+    titulo: 'Libro', singular: 'asiento', soloVer: true, detalle: 'Todo lo que entra y sale', icono: 'libro', grupo: 'Dinero', nombre: 'concepto', debajo: 'detalle', textosDebajo: CATEGORIAS,
     encabezado: ['Libro de ingresos y', 'egresos'], subtitulo: 'Ventas cobradas, compras, gastos pagados y movimientos manuales, en un solo lugar.', busca: 'Concepto o detalle', estados: ['ingreso', 'egreso'], orden: ['dia', 'desc'], porFecha: true,
     filtros: [{ clave: 'origen', titulo: 'Origen', opciones: pares(ORIGENES) }],
     cifras: ({ resumen, importes: { ingreso = 0, egreso = 0 } }) => [['Asientos', numero(resumen.total)], ['Ingresos', dinero(ingreso), 'ok'], ['Egresos', dinero(egreso), 'espera'], ['Resultado', dinero(ingreso - egreso), ingreso < egreso ? 'mal' : 'curso']],

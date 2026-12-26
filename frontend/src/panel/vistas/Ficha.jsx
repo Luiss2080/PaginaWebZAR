@@ -47,7 +47,7 @@ export default function Ficha({ clave }) {
 
   return (
     <>
-      <Encabezado miga={[[modulo.titulo, clave], [nombre]]} titulo={nombre} subtitulo={modulo.debajo && registro[modulo.debajo] ? registro[modulo.debajo] : undefined} icono={modulo.icono}>
+      <Encabezado miga={[[modulo.titulo, clave], [nombre]]} titulo={nombre} subtitulo={(modulo.textosDebajo?.[registro[modulo.debajo]] ?? registro[modulo.debajo]) || undefined} icono={modulo.icono}>
         <button type="button" className="p-boton" onClick={() => window.print()}><Icono nombre="imprimir" />Imprimir</button>
         {modulo.borrar && editable && !(modulo.ocultar && !registro.visible) && <button type="button" className="p-boton" onClick={eliminar}><Icono nombre="borrar" />{modulo.ocultar ? 'Ocultar' : 'Eliminar'}</button>}
         {modulo.campos && !modulo.sinEdicion && editable && <Link to={`${raiz}/${clave}/${id}/editar`} className="p-boton fuerte"><Icono nombre="editar" />Editar</Link>}
