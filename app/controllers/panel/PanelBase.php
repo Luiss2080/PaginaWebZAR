@@ -9,6 +9,13 @@ abstract class PanelBase {
     public function __construct(PDO $db, array $cuerpo) {
         $this->db = $db;
         $this->cuerpo = $cuerpo;
+        self::mismaHora($db);
+    }
+
+    /** PHP usa la hora de la base: si no, «hoy» cambiaría de día antes en uno que en otro. */
+    public static function mismaHora(PDO $db): void {
+        $horas = (float)$db->query('SELECT TIMESTAMPDIFF(MINUTE, UTC_TIMESTAMP(), NOW()) / 60')->fetchColumn();
+        if ($horas === round($horas)) date_default_timezone_set('Etc/GMT' . sprintf('%+d', -$horas));
     }
 
     protected function filas(string $sql, array $parametros = []): array {
