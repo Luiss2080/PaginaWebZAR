@@ -30,7 +30,7 @@ export default function Dia({ dia, recargar }) {
       </section>
       {!modulos.tareas.oculto && (
         <section className="p-carta">
-          <div className="mb-2 flex items-center justify-between gap-3"><h2>Próximas tareas</h2><Link to={`${raiz}/tareas`} className="underline underline-offset-4">Ver todas</Link></div>
+          <div className="mb-2 flex items-center justify-between gap-3"><h2>Próximas tareas</h2><Link to={`${raiz}/tareas`} className="flex-none underline underline-offset-4">Ver todas</Link></div>
           {!dia.tareas.length && <p className="text-[color:var(--p-gris)]">No queda ninguna pendiente.</p>}
           <ul>
             {dia.tareas.map((t) => (
@@ -44,7 +44,7 @@ export default function Dia({ dia, recargar }) {
       )}
       {!modulos.comunicados.oculto && (
         <section className="p-carta">
-          <div className="mb-2 flex items-center justify-between gap-3"><h2>Comunicados</h2><Link to={`${raiz}/comunicados`} className="underline underline-offset-4">Ver todos</Link></div>
+          <div className="mb-2 flex items-center justify-between gap-3"><h2>Comunicados</h2><Link to={`${raiz}/comunicados`} className="flex-none underline underline-offset-4">Ver todos</Link></div>
           {!dia.comunicados.length && <p className="text-[color:var(--p-gris)]">No hay comunicados.</p>}
           <ul className="grid gap-3">{dia.comunicados.map((n) => <li key={n.id}><Link to={`${raiz}/comunicados/${n.id}`} className="block hover:underline"><b className="font-semibold">{n.titulo}</b></Link><p className="line-clamp-2">{n.texto}</p><small className="text-[color:var(--p-gris)]">{n.persona}, {fecha(n.fecha)}</small></li>)}</ul>
         </section>
