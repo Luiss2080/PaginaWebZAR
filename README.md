@@ -69,12 +69,12 @@ En estas capturas, a 1366×820 y 390×844, las fotos remotas del catálogo se su
 | Carrito, favoritos y búsqueda | Contextos con `useReducer` (`CarritoProveedor`, `FavoritosProveedor`, `BusquedaProveedor`), drawer de carrito y panel de búsqueda. |
 | Cuenta de usuario | Login y registro (`CuentaProveedor`); con la API activa la contraseña se guarda con `password_hash`. |
 | Checkout e historial | Páginas `Checkout` y `Pedidos`; con API activa crea `orders` + `order_items`; sin ella el pedido se guarda en el navegador. |
-| Panel de gestión | En `/panel`: inicio con gráficas, 17 módulos (pedidos, devoluciones, zonas, prendas, inventario, clientes, reseñas, cupones, equipo, auditoría…), informes exportables, buscador con Ctrl+K y roles de administración y encargado (`frontend/src/panel/`, `app/controllers/panel/`). |
+| Panel de gestión | En `/panel`: inicio con gráficas, 27 módulos (pedidos, apartados, caja, compras, inventario, clientes, libro, reuniones, incidencias, documentos, auditoría…), informes exportables, buscador con Ctrl+K y roles de administración y encargado (`frontend/src/panel/`, `app/controllers/panel/`). |
 | Compra conectada | Zonas de envío, cupones y existencias calculados por el servidor; seguimiento, devoluciones, reseñas, boletín y anuncios que llegan al panel. |
 | Doble modo de datos | Sin `frontend/.env` usa el catálogo local; con `VITE_API_BASE` consume `/api/...` y, si falla o viene vacío, cae al respaldo local y avisa (`estaUsandoRespaldo`). |
 | API JSON en PHP | `productos`, `categorias`, `marcas`, `buscar`, `carrito`, `favoritos`, `cuenta`, `pedidos` (`app/controllers/ApiControlador.php`), con consultas preparadas. |
 | Accesibilidad | Gestión de foco en overlays y menús (`utils/enfoque.js`, `servicios/accesibilidad.js`). |
-| Desarrollo con SDD | Constitución (`docs/constitution.md`) y 9 specs en `specs/`, de la tienda inicial al panel de gestión. |
+| Desarrollo con SDD | Constitución (`docs/constitution.md`) y 11 specs en `specs/`, de la tienda inicial al panel de gestión. |
 | App PHP heredada | MVC propio (`app/core/App.php` enruta a `Inicio/Productos/Carrito/Pago/Usuario/Paginas`) sobre la plantilla Bootstrap + Owl Carousel de `public/`. |
 
 ## 🏗️ Arquitectura
@@ -102,7 +102,7 @@ app/                 Backend PHP: core/, controllers/ (incluye ApiControlador), 
 config/              app.php y database.php (credenciales locales)
 database/            schema.sql, multishop_db.sql y migrations/002_catalogo_dinamico.sql
 scripts/             migraciones, datos_demostracion.php, pruebas_api.mjs, pruebas_panel.mjs, limpiar_pruebas.php
-specs/               Especificaciones SDD 001 a 009
+specs/               Especificaciones SDD 001 a 011
 docs/                constitution.md, assets/, screenshots/
 public/              Assets de la plantilla heredada (Bootstrap, Owl Carousel)
 ```
@@ -130,7 +130,7 @@ npm run dev          # http://localhost:5173, catálogo local de respaldo
 1. Crea la base `multishop_db` e impórtala desde `database/multishop_db.sql`. La BD real usa columnas distintas de `database/schema.sql`; la API consulta el esquema real.
 2. Ajusta `config/database.php` (por defecto host `localhost`, usuario `root`, contraseña vacía).
 3. Ejecuta la migración idempotente: `php scripts/migracion_catalogo.php` (crea marcas, variantes, imágenes y un usuario demo).
-4. Prepara el panel: `php scripts/migracion_panel.php` (tablas y cuentas `admin@zar.test` y `encargado@zar.test`; la clave está en el propio script) y luego `php scripts/migracion_gestion.php` (gastos, tareas, permisos y mostrador). Opcional: `php scripts/datos_demostracion.php` carga ventas de ejemplo y `--quitar` las borra.
+4. Prepara el panel: `php scripts/migracion_panel.php` (tablas y cuentas `admin@zar.test` y `encargado@zar.test`; la clave está en el propio script) y luego `php scripts/migracion_gestion.php` (gastos, tareas, permisos y mostrador) y `php scripts/migracion_operacion.php` (caja, apartados, libro, compras, proveedores, documentos, incidencias y reuniones). Opcional: `php scripts/datos_demostracion.php` carga ventas de ejemplo y `--quitar` las borra.
 5. Arranca el backend en la raíz: `php -S localhost:8080 index.php`.
 6. Copia `frontend/.env.example` a `frontend/.env` (`VITE_API_BASE=` vacío activa el proxy de Vite a `:8080`) y ejecuta `npm run dev`.
 
@@ -140,14 +140,14 @@ npm run dev          # http://localhost:5173, catálogo local de respaldo
 
 ```bash
 cd frontend
-npm test            # node --test: 68 tests unitarios
+npm test            # node --test: 71 tests unitarios
 npm run lint        # oxlint
 npm run build       # build de producción (verificado)
 npm run test:api    # integración de la API PHP: 19 pruebas, requieren PHP + MySQL
-node ../scripts/pruebas_panel.mjs   # integración del panel: 24 pruebas
+node ../scripts/pruebas_panel.mjs   # integración del panel: 43 pruebas, sin ninguna caja abierta
 ```
 
-- Las 68 pruebas unitarias cubren reductores del carrito/favoritos, catálogo, capa `api.js`, foco, formato, conjuntos, tallas y plazos.
+- Las 71 pruebas unitarias cubren reductores del carrito/favoritos, catálogo, capa `api.js`, foco, formato, conjuntos, tallas y plazos.
 - `npm run test:api` (`scripts/pruebas_api.mjs`) arranca el servidor PHP, recorre catálogo, carrito, favoritos, login y pedidos, y limpia sus datos.
 - No hay CI configurado (no existe `.github/workflows`).
 
