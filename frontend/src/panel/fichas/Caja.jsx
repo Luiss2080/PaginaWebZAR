@@ -19,7 +19,7 @@ const redondo = (importe) => Math.round(importe * 100) / 100;
 export default function FichaCaja({ registro, relacionados: { movimientos }, enviar }) {
   const { raiz, modulos } = usePanel();
   const abierta = registro.estado === 'abierta' && !modulos.caja.soloLectura;
-  const cuentas = [['Fondo inicial', registro.fondo], ['Ventas en efectivo', registro.ventas], ['Abonos en efectivo', registro.abonos], ['Entradas', registro.entradas], ['Retiros y gastos', -registro.retiros]];
+  const cuentas = [['Fondo inicial', registro.fondo], ['Ventas en efectivo', registro.ventas], ['Abonos en efectivo', registro.abonos], ['Entradas', registro.entradas], ['Retiros y gastos', 0 - registro.retiros]];
   const otros = pares(movimientos.filter((m) => m.metodo !== 'efectivo').reduce((suma, m) => ({ ...suma, [m.metodo]: (suma[m.metodo] ?? 0) + m.importe }), {}));
   return (
     <>
